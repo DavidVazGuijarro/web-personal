@@ -239,6 +239,7 @@
   "in_s2": "Open it from Applications. If macOS says it cannot verify the app, go to System Settings › Privacy & Security, scroll to the Órbita notice and click “Open Anyway”.",
   "in_s3": "On macOS 14 or earlier, right-click › Open also works. You only need to do this the first time: Órbita is not yet notarized by Apple.",
   "in_vh": "Check your download",
-  "in_vp": "To verify the file has not been altered, compare these checksums with those of your copy. In Terminal:"
+  "in_vp": "To verify the file has not been altered, compare these checksums with those of your copy. In Terminal:",
+  "soon": "Coming soon"
  }
 }

@@ -22,3 +22,4 @@ footer .brand img{width:28px;height:28px;max-width:none;object-fit:contain}
 .install .steps{margin:0 0 10px;padding-left:22px;color:#2b2f4a}.install .steps li{padding:4px 0}.install .muted{color:#686d89;font-size:14px;margin:0 0 24px}.install h3{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}.install p{color:#4a5070}
 .sums{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:14px 0}.sums dt{font-weight:700;color:#2a1d7a}.sums dd{margin:0}.sums code,.install .cmd{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1efff;border-radius:10px}.sums code{display:block;padding:8px 12px;word-break:break-all;user-select:all}.install .cmd{margin:0;padding:12px 14px;overflow:auto;color:#2b2f4a}
 @media(max-width:700px){.sums{grid-template-columns:minmax(0,1fr)}}
+.btn.soon{background:#ece9fb;color:#5a4fa6;border-color:transparent;cursor:default;pointer-events:none}

@@ -239,6 +239,7 @@
   "in_s2": "Öffne die App aus „Programme“. Meldet macOS, dass sie nicht überprüft werden kann, gehe zu Systemeinstellungen › Datenschutz & Sicherheit, scrolle zum Hinweis zu Órbita und klicke auf „Trotzdem öffnen“.",
   "in_s3": "Unter macOS 14 oder älter funktioniert auch Rechtsklick › Öffnen. Das ist nur beim ersten Start nötig: Órbita ist noch nicht von Apple notarisiert.",
   "in_vh": "Download prüfen",
-  "in_vp": "Um zu prüfen, dass die Datei nicht verändert wurde, vergleiche diese Prüfsummen mit denen deiner Kopie. Im Terminal:"
+  "in_vp": "Um zu prüfen, dass die Datei nicht verändert wurde, vergleiche diese Prüfsummen mit denen deiner Kopie. Im Terminal:",
+  "soon": "Demnächst"
  }
 }

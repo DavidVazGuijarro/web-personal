@@ -2,6 +2,7 @@
 declare(strict_types=1);
 // Canje de licencias de campaña (regalo Pro) y reseñas de Órbita. Registro en SQLite fuera de la raíz web.
 require_once __DIR__ . '/promo-db.php';
+require_once __DIR__ . '/releases.php';
 require_once dirname(__DIR__) . '/_site.php';
 
 function promo_rate(string $bucket, int $max): bool {
@@ -76,8 +77,11 @@ function promo_campaign_left(): int {
     } catch (Throwable $e) { return 0; }
 }
 
-/** Sumas de comprobación del instalador publicado (null si no está subido). Se recalculan solo cuando cambia el archivo. */
+/** Sumas de comprobación del instalador publicado (null si no hay ninguno). Salen de la versión actual registrada en el panel. */
 function promo_dmg_sums(): ?array {
+    $r = release_current();
+    if ($r !== null) return ['sha256' => (string)$r['sha256'], 'md5' => (string)$r['md5'], 'version' => (string)$r['version']];
+    // Archivo subido a mano por FTP (método anterior): se calculan y se guardan en caché según su fecha.
     $file = __DIR__ . '/Orbita.dmg';
     if (!is_file($file) || (int)filesize($file) < 1000000) return null;
     $cache = sys_get_temp_dir() . '/orbita-dmg-' . (int)filemtime($file) . '-' . (int)filesize($file) . '.json';
@@ -87,4 +91,23 @@ function promo_dmg_sums(): ?array {
     if ($c['sha256'] === '' || $c['md5'] === '') return null;
     @file_put_contents($cache, json_encode($c), LOCK_EX);
     return $c;
+}
+
+/** ZarpaFTP está disponible cuando tiene enlace de App Store válido y la fecha de lanzamiento ya ha llegado. */
+function promo_zarpa_url(string $lang): ?string {
+    $dir = dirname(__DIR__) . '/zarpaftp';
+    $file = is_file($dir . '/data/config.json') ? $dir . '/data/config.json' : null;
+    $c = $file !== null ? json_decode((string)@file_get_contents($file), true) : null;
+    if (!is_array($c)) return null;
+    $store = (string)($c['appstore'] ?? '');
+    $day = DateTimeImmutable::createFromFormat('!Y-m-d', (string)($c['launch_date'] ?? ''), new DateTimeZone('Europe/Madrid'));
+    $launch = $day ? $day->getTimestamp() : false;
+    if (!preg_match('~^https://apps[.]apple[.]com/[^?#]*id[0-9]+(?:[/?#]|$)~D', $store) || $launch === false || $launch > time()) return null;
+    $url = 'https://davidvazguijarro.es/proyectos/zarpaftp/';
+    // Solo los idiomas que ZarpaFTP ya tiene activos en su versión actual; si no, la portada en español.
+    $langs = json_decode((string)@file_get_contents($dir . '/data/languages.json'), true);
+    foreach (is_array($langs) ? $langs : [] as $l) {
+        if (($l['code'] ?? '') === $lang && $lang !== 'es' && version_compare((string)($c['version'] ?? '1.0.0'), (string)($l['since'] ?? '999'), '>=') && is_file($dir . '/lang/' . $lang . '.json')) $url .= $lang . '/';
+    }
+    return $url;
 }

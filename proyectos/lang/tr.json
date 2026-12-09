@@ -239,6 +239,7 @@
   "in_s2": "Uygulamalar klasöründen açın. macOS uygulamayı doğrulayamadığını söylerse Sistem Ayarları › Gizlilik ve Güvenlik bölümüne gidin, Órbita uyarısına kadar kaydırın ve “Yine de Aç”a tıklayın.",
   "in_s3": "macOS 14 ve öncesinde sağ tık › Aç da işe yarar. Yalnızca ilk seferde gerekir: Órbita henüz Apple tarafından notarize edilmedi.",
   "in_vh": "İndirmeyi doğrulayın",
-  "in_vp": "Dosyanın değiştirilmediğini doğrulamak için bu sağlama toplamlarını kendi kopyanızınkilerle karşılaştırın. Terminal’de:"
+  "in_vp": "Dosyanın değiştirilmediğini doğrulamak için bu sağlama toplamlarını kendi kopyanızınkilerle karşılaştırın. Terminal’de:",
+  "soon": "Çok yakında"
  }
 }

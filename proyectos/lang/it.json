@@ -239,6 +239,7 @@
   "in_s2": "Aprila da Applicazioni. Se macOS dice di non poterla verificare, vai in Impostazioni di Sistema › Privacy e sicurezza, scorri fino all'avviso su Órbita e fai clic su «Apri comunque».",
   "in_s3": "Su macOS 14 o precedente va bene anche clic destro › Apri. Serve solo la prima volta: Órbita non è ancora notarizzata da Apple.",
   "in_vh": "Verifica il download",
-  "in_vp": "Per verificare che il file non sia stato alterato, confronta questi checksum con quelli della tua copia. Nel Terminale:"
+  "in_vp": "Per verificare che il file non sia stato alterato, confronta questi checksum con quelli della tua copia. Nel Terminale:",
+  "soon": "In arrivo"
  }
 }

@@ -239,6 +239,7 @@
   "in_s2": "Uruchom ją z folderu Aplikacje. Jeśli macOS poinformuje, że nie może jej zweryfikować, przejdź do Ustawienia systemowe › Prywatność i ochrona, przewiń do komunikatu o Órbita i kliknij „Otwórz mimo to”.",
   "in_s3": "W macOS 14 lub starszym działa też kliknięcie prawym przyciskiem › Otwórz. Wystarczy to zrobić raz: Órbita nie jest jeszcze notaryzowana przez Apple.",
   "in_vh": "Sprawdź pobrany plik",
-  "in_vp": "Aby upewnić się, że plik nie został zmieniony, porównaj te sumy kontrolne z sumami swojej kopii. W Terminalu:"
+  "in_vp": "Aby upewnić się, że plik nie został zmieniony, porównaj te sumy kontrolne z sumami swojej kopii. W Terminalu:",
+  "soon": "Wkrótce"
  }
 }

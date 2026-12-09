@@ -239,6 +239,7 @@
   "in_s2": "Abra-o a partir de Aplicações. Se o macOS indicar que não o consegue verificar, aceda a Definições do Sistema › Privacidade e segurança, desça até ao aviso do Órbita e clique em «Abrir mesmo assim».",
   "in_s3": "No macOS 14 ou anterior, também funciona clique com o botão direito › Abrir. Só é preciso na primeira vez: o Órbita ainda não está notarizado pela Apple.",
   "in_vh": "Verifique a transferência",
-  "in_vp": "Para verificar que o ficheiro não foi alterado, compare estas somas com as da sua cópia. No Terminal:"
+  "in_vp": "Para verificar que o ficheiro não foi alterado, compare estas somas com as da sua cópia. No Terminal:",
+  "soon": "Em breve"
  }
 }

@@ -8,10 +8,14 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 </IfModule>
 
-<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|promo(-db)?\.php|[^/]*\.sqlite[^/]*|\.env|composer\.(json|lock))$">
+<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|promo(-db)?\.php|releases\.php|[^/]*\.sqlite[^/]*|\.env|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
 RewriteEngine On
+
+# Instalador: si no hay un archivo físico, lo sirve el script desde la carpeta privada (versión actual)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Orbita\.dmg$ descargar.php [L]
 
 # Antiguas URLs estáticas -> nuevas
 RewriteRule ^privacidad\.html$ /proyectos/orbita/privacidad [R=301,L]

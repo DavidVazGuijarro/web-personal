@@ -239,6 +239,7 @@
   "in_s2": "Obre-la des d'Aplicacions. Si el macOS diu que no la pot verificar, ves a Configuració del Sistema › Privadesa i seguretat, baixa fins a l'avís d'Órbita i prem «Obre igualment».",
   "in_s3": "A macOS 14 o anterior també val clic dret › Obre. Només cal fer-ho la primera vegada: Órbita encara no està notaritzada per Apple.",
   "in_vh": "Comprova la baixada",
-  "in_vp": "Per verificar que el fitxer no s'ha alterat, compara aquestes sumes amb les de la teva còpia. Al Terminal:"
+  "in_vp": "Per verificar que el fitxer no s'ha alterat, compara aquestes sumes amb les de la teva còpia. Al Terminal:",
+  "soon": "Properament"
  }
 }

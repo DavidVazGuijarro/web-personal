@@ -6,6 +6,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/orbita/orbita-license.php';
 require dirname(__DIR__) . '/zarpaftp/lib.php';
 require dirname(__DIR__) . '/orbita/promo-db.php';
+require dirname(__DIR__) . '/orbita/releases.php';
 
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Madrid');
@@ -32,7 +33,7 @@ $zc = cfg();
 $hash = (string)($c['admin_hash'] ?? '') !== '' ? (string)$c['admin_hash'] : (string)($zc['admin_hash'] ?? '');
 $self = strtok((string)($_SERVER['REQUEST_URI'] ?? 'index.php'), '?');
 $tabQ = (string)($_GET['s'] ?? '');
-$tab = in_array($tabQ, ['zarpaftp', 'promo'], true) ? $tabQ : 'orbita';
+$tab = in_array($tabQ, ['zarpaftp', 'promo', 'versiones'], true) ? $tabQ : 'orbita';
 
 /** Máximo 5 fallos de acceso cada 15 minutos por IP. */
 function adminLocked(bool $record = false): bool {
@@ -162,7 +163,7 @@ if ($post && $csrfOk && ($_POST['action'] ?? '') === 'hash' && strlen((string)($
 $hashOut = $hashLine !== '' ? '<p class="okmsg">Sustituye la línea admin_hash de orbita-private.php por esta:</p><code>\'admin_hash\' =&gt; \'' . $H(str_replace("'", "\\'", $hashLine)) . '\',</code>' : '';
 
 $logout = '<form method="post" action="' . $H($self) . '">' . $csrfField . '<input type="hidden" name="action" value="logout"><button class="btn alt">Salir</button></form>';
-$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a><a class="btn' . ($tab === 'promo' ? '' : ' alt') . '" href="' . $H($self) . '?s=promo">Campañas y reseñas</a></div>';
+$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a><a class="btn' . ($tab === 'promo' ? '' : ' alt') . '" href="' . $H($self) . '?s=promo">Campañas y reseñas</a><a class="btn' . ($tab === 'versiones' ? '' : ' alt') . '" href="' . $H($self) . '?s=versiones">Versiones</a></div>';
 
 // ================================================================ CAMPAÑAS Y RESEÑAS
 if ($tab === 'promo') {
@@ -227,6 +228,63 @@ if ($tab === 'promo') {
         $body .= '</tbody></table></div>';
     }
     adminPage('Campañas y reseñas', $body);
+    exit;
+}
+
+// ================================================================ VERSIONES (instaladores de Órbita)
+if ($tab === 'versiones') {
+    $vn = ''; $ve = '';
+    $db = null;
+    try { $db = promo_db(); } catch (Throwable $e) { $ve = 'No se puede abrir la base de datos (¿está activada la extensión pdo_sqlite y es escribible la carpeta de orbita-private.php?).'; }
+    $upMax = (string)ini_get('upload_max_filesize'); $postMax = (string)ini_get('post_max_size');
+    if ($post && !$_POST && !$_FILES && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) $ve = "El archivo supera el límite del servidor (upload_max_filesize = $upMax, post_max_size = $postMax). Aumenta esos valores en el hosting (PHP) y vuelve a intentarlo.";
+    if ($db !== null && $post && $csrfOk) {
+        $do = (string)($_POST['do'] ?? '');
+        if ($do === 'upload') {
+            $f = $_FILES['dmg'] ?? null;
+            $err = is_array($f) ? (int)($f['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+            if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) $ve = "El archivo supera el límite del servidor (upload_max_filesize = $upMax, post_max_size = $postMax).";
+            elseif ($err !== UPLOAD_ERR_OK) $ve = 'No se recibió el archivo. Elige un .dmg e inténtalo de nuevo.';
+            else {
+                $version = trim((string)($_POST['version'] ?? ''));
+                $res = release_add($db, (string)$f['tmp_name'], $version, (int)($_POST['build'] ?? 0), trim((string)($_POST['notes'] ?? '')), !empty($_POST['current']));
+                if ($res === null) $vn = "Versión $version publicada."; else $ve = $res;
+            }
+        } elseif ($do === 'current') {
+            $db->beginTransaction(); $db->exec('UPDATE releases SET current=0');
+            $db->prepare('UPDATE releases SET current=1 WHERE id=?')->execute([(int)($_POST['id'] ?? 0)]); $db->commit();
+            $vn = 'Versión actual cambiada.';
+        } elseif ($do === 'delete') {
+            $q = $db->prepare('SELECT * FROM releases WHERE id=?'); $q->execute([(int)($_POST['id'] ?? 0)]); $r = $q->fetch();
+            if (!$r) $ve = 'No existe esa versión.';
+            elseif ((int)$r['current'] === 1) $ve = 'No se puede eliminar la versión actual. Marca otra como actual antes.';
+            else { @unlink(release_dir() . '/' . $r['file']); $db->prepare('DELETE FROM releases WHERE id=?')->execute([(int)$r['id']]); $vn = 'Versión ' . $r['version'] . ' eliminada.'; }
+        }
+    }
+    $body = '<div class="top"><div><h1>Panel de proyectos</h1><span class="muted">Versiones y descargas</span></div>' . $logout . '</div>' . $tabs;
+    if ($vn !== '') $body .= '<p class="okmsg" role="status">' . $H($vn) . '</p>';
+    if ($ve !== '') $body .= '<p class="err" role="alert">' . $H($ve) . '</p>';
+    $storeOk = (bool)preg_match('~^https://apps[.]apple[.]com/[^?#]*id[0-9]+(?:[/?#]|$)~D', (string)($zc['appstore'] ?? '')) && price_stage((string)($zc['launch_date'] ?? '')) !== null;
+    $body .= '<h2>ZarpaFTP</h2><div class="card">' . ($storeOk
+        ? '<p><span class="tag paid">Disponible</span> Versión ' . $H($zc['version']) . ' en la Mac App Store. Los avisos de actualización los comprueba la propia app con Apple.</p>'
+        : '<p><span class="tag refunded">Próximamente</span> ZarpaFTP aparecerá como disponible cuando tenga enlace de la App Store y fecha de lanzamiento (pestaña ZarpaFTP).</p>') . '</div>';
+    if ($db !== null) {
+        $cur = release_current($db);
+        $rows = $db->query('SELECT * FROM releases ORDER BY id DESC')->fetchAll();
+        $next = $rows ? (int)max(array_column($rows, 'build')) + 1 : 1;
+        $body .= '<h2>Órbita · instalador DMG (descarga directa)</h2><div class="card"><p class="muted">Enlace público fijo: <a href="https://davidvazguijarro.es/proyectos/orbita/Orbita.dmg" target="_blank" rel="noopener">davidvazguijarro.es/proyectos/orbita/Orbita.dmg</a>. Siempre entrega la versión marcada como actual; la web de Órbita pasa sola a «Descargar» y enseña sus sumas MD5 y SHA-256. Las apps instaladas avisan cuando la versión actual es más nueva que la suya. No subas un <code>Orbita.dmg</code> por FTP: si existe, tiene prioridad sobre este panel. Límite de subida del servidor: ' . $H($upMax) . ' por archivo (' . $H($postMax) . ' por envío).</p>
+<form method="post" action="?s=versiones" enctype="multipart/form-data" class="row">' . $csrfField . '<input type="hidden" name="do" value="upload"><label>Archivo .dmg<input type="file" name="dmg" accept=".dmg" required></label><label>Versión (p. ej. 1.0.1)<input name="version" maxlength="12" required pattern="[0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?"></label><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . $next . '" required></label><label>Notas de la versión (opcional)<input name="notes" maxlength="2000"></label><label><span><input type="checkbox" name="current" value="1" checked style="width:auto"> Marcar como versión actual</span></label><button>Subir versión</button></form></div>';
+        $body .= '<div class="wrap"><table><thead><tr><th>Versión</th><th>Compilación</th><th>Fecha</th><th>Tamaño</th><th>MD5</th><th>SHA-256</th><th>Descargas</th><th></th></tr></thead><tbody>';
+        foreach ($rows as $r) {
+            $isCur = (int)$r['current'] === 1;
+            $acts = (!$isCur ? '<form method="post" action="?s=versiones" style="display:inline">' . $csrfField . '<input type="hidden" name="do" value="current"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Marcar actual</button></form><form method="post" action="?s=versiones" style="display:inline" onsubmit="return confirm(\'¿Eliminar esta versión y su archivo?\')">' . $csrfField . '<input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Eliminar</button></form>' : '');
+            $body .= '<tr><td><strong>' . $H($r['version']) . '</strong> ' . ($isCur ? '<span class="tag paid">Actual</span>' : '') . ($r['notes'] !== '' ? '<br><small class="muted">' . $H($r['notes']) . '</small>' : '') . '</td><td>' . (int)$r['build'] . '</td><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H(release_fmt_size((int)$r['size'])) . '</td><td><small><code>' . $H($r['md5']) . '</code></small></td><td><small><code style="word-break:break-all">' . $H($r['sha256']) . '</code></small></td><td>' . (int)$r['downloads'] . '</td><td>' . $acts . '</td></tr>';
+        }
+        if (!$rows) $body .= '<tr><td colspan="8" class="muted">Todavía no has subido ninguna versión.</td></tr>';
+        $body .= '</tbody></table></div>';
+        $body .= '<h2>Órbita · Mac App Store</h2><div class="card"><p class="muted">Cuando Órbita esté en la App Store, la propia app consulta a Apple si hay una versión nueva y avisa; no hace falta registrar nada aquí.</p></div>';
+    }
+    adminPage('Versiones', $body);
     exit;
 }
 

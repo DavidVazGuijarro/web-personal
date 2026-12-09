@@ -113,7 +113,7 @@ md5 ~/Downloads/Orbita.dmg</code></pre></section>
 <section class="section faq" id="preguntas"><h2><?= h($f('faq_h2')) ?></h2><div>
 <?php for ($i = 1; $i <= 7; $i++): if ($i === 5) continue; ?><details><summary><?= h($f("q$i")) ?></summary><p<?= $i === 2 ? ' id="install"' : '' ?>><?= h($f("a$i")) ?></p></details>
 <?php endfor; ?></div></section>
-<section class="project-pair" id="proyectos"><h2><?= h($f('more_h')) ?></h2><article class="project-tile"><img src="<?= ORBITA_BASE ?>/assets/zarpaftp.webp" alt="" width="72" height="72"><div><h3>ZarpaFTP</h3><p><?= h($f('zarpa_p')) ?></p></div><a class="btn" href="https://davidvazguijarro.es/proyectos/zarpaftp/<?= $code === 'es' ? '' : h($code) . '/' ?>"><?= h($f('zarpa_cta')) ?> →</a></article></section>
+<section class="project-pair" id="proyectos"><h2><?= h($f('more_h')) ?></h2><article class="project-tile"><img src="<?= ORBITA_BASE ?>/assets/zarpaftp.webp" alt="" width="72" height="72"><div><h3>ZarpaFTP</h3><p><?= h($f('zarpa_p')) ?></p></div><?php $zUrl = promo_zarpa_url($code); if ($zUrl !== null): ?><a class="btn" href="<?= h($zUrl) ?>"><?= h($f('zarpa_cta')) ?> →</a><?php else: ?><span class="btn soon" aria-disabled="true"><?= h((string)(site_section($code, 'promo')['soon'] ?? '')) ?></span><?php endif; ?></article></section>
 </main>
 <footer><a href="#" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="<?= h(ourl($code, 'privacidad')) ?>"><?= h($f('foot_privacy')) ?></a><a href="/proyectos/"><?= h($f('foot_projects')) ?></a><a href="https://x.com/davidvaz1999">X · @davidvaz1999</a></footer>
 <?php
@@ -124,7 +124,7 @@ $samples = [['index.html', 'HTML', '<>', $html], ['style.css', 'CSS', '#', $css]
 ?>
 <script>
 const samples=<?= json_encode($samples, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
-const T=<?= json_encode(['spaces' => $f('spaces'), 'dl_btn' => $f('dl_btn'), 'dl_note' => $f('dl_note'), 'dl_install' => $f('dl_install')], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
+const T=<?= json_encode(['spaces' => $f('spaces'), 'dl_btn' => $f('dl_btn'), 'dl_note' => isset($sums['version']) ? preg_replace('/\b1\.0\b/', (string)$sums['version'], $f('dl_note'), 1) : $f('dl_note'), 'dl_install' => $f('dl_install')], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
 const $=s=>document.querySelector(s);
 function select(i){
  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));

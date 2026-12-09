@@ -239,6 +239,7 @@
   "in_s2": "Open de app vanuit Programma’s. Meldt macOS dat de app niet kan worden gecontroleerd, ga dan naar Systeeminstellingen › Privacy en beveiliging, scrol naar de melding over Órbita en klik op ‘Open toch’.",
   "in_s3": "Op macOS 14 of ouder werkt ook klik met de rechtermuisknop › Open. Dit is alleen de eerste keer nodig: Órbita is nog niet genotariseerd door Apple.",
   "in_vh": "Controleer je download",
-  "in_vp": "Vergelijk deze controlesommen met die van je kopie om te controleren dat het bestand niet is gewijzigd. In Terminal:"
+  "in_vp": "Vergelijk deze controlesommen met die van je kopie om te controleren dat het bestand niet is gewijzigd. In Terminal:",
+  "soon": "Binnenkort"
  }
 }
