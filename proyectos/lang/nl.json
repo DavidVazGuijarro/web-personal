@@ -113,7 +113,7 @@
   "q2": "Hoe installeer ik het?",
   "a2": "Het installatieprogramma voor Mac verschijnt hier zodra het beschikbaar is.",
   "q3": "Wat kost het?",
-  "a3": "Free is gratis. Supporter is een eenmalige donatie vanaf {min}. Pro kost eenmalig {pro}, of vanaf {min} per maand zolang je het wilt behouden.",
+  "a3": "Free is gratis. Pro koop je eenmalig ({pro}).",
   "q4": "Blijft mijn eerdere Pro-aankoop geldig?",
   "a4": "Ja. Elke al aangeschafte Pro-licentie activeert nog steeds Pro.",
   "q5": "Kan ik de maandelijkse bijdrage opzeggen?",
@@ -233,6 +233,12 @@
   "gift_top": "We geven {n} Pro-licenties voor het leven weg",
   "gift_p": "Wissel een campagnecode in en ontvang je Pro-licentie gratis, zonder betaling of kaart. Ze is gekoppeld aan je Mac en verloopt nooit.",
   "gift_btn": "Mijn gratis licentie inwisselen",
-  "gift_tag": "Gratis licenties"
+  "gift_tag": "Gratis licenties",
+  "in_h2": "Zo installeer je Órbita",
+  "in_s1": "Open Orbita.dmg en sleep Órbita naar de map Programma’s.",
+  "in_s2": "Open de app vanuit Programma’s. Meldt macOS dat de app niet kan worden gecontroleerd, ga dan naar Systeeminstellingen › Privacy en beveiliging, scrol naar de melding over Órbita en klik op ‘Open toch’.",
+  "in_s3": "Op macOS 14 of ouder werkt ook klik met de rechtermuisknop › Open. Dit is alleen de eerste keer nodig: Órbita is nog niet genotariseerd door Apple.",
+  "in_vh": "Controleer je download",
+  "in_vp": "Vergelijk deze controlesommen met die van je kopie om te controleren dat het bestand niet is gewijzigd. In Terminal:"
  }
 }

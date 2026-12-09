@@ -91,6 +91,14 @@ if ($left > 0): ?><a class="giftbar" href="<?= h($giftUrl) ?>"><svg width="18" h
 <div class="features"><article><div class="mark">&lt;/&gt;</div><h3><?= h($f('f1_h')) ?></h3><p><?= h($f('f1_p')) ?></p></article>
 <article><div class="mark">±</div><h3><?= h($f('f2_h')) ?></h3><p><?= h($f('f2_p')) ?></p></article>
 <article><div class="mark">&uarr;</div><h3><?= h($f('f3_h')) ?></h3><p><?= h($f('f3_p')) ?></p></article></div></section>
+<?php $sums = promo_dmg_sums(); if ($sums !== null): $PI = site_section($code, 'promo'); ?>
+<section class="section install" id="instalar"><h2><?= h((string)$PI['in_h2']) ?></h2>
+<ol class="steps"><li><?= h((string)$PI['in_s1']) ?></li><li><?= h((string)$PI['in_s2']) ?></li></ol><p class="muted"><?= h((string)$PI['in_s3']) ?></p>
+<h3><?= h((string)$PI['in_vh']) ?></h3><p><?= h((string)$PI['in_vp']) ?></p>
+<dl class="sums"><dt>SHA-256</dt><dd><code><?= h($sums['sha256']) ?></code></dd><dt>MD5</dt><dd><code><?= h($sums['md5']) ?></code></dd></dl>
+<pre class="cmd"><code>shasum -a 256 ~/Downloads/Orbita.dmg
+md5 ~/Downloads/Orbita.dmg</code></pre></section>
+<?php endif; ?>
 <section class="section" id="niveles"><h2><?= h($f('p_h2')) ?></h2><p><?= h($f('p_intro')) ?></p>
 <?php if ($left > 0): ?><div class="giftcard"><div><div class="tag"><?= h((string)$PG['gift_tag']) ?></div><h3><?= h(str_replace('{n}', (string)$left, (string)$PG['gift_top'])) ?></h3><p><?= h((string)$PG['gift_p']) ?></p></div><a class="btn primary" href="<?= h($giftUrl) ?>"><?= h((string)$PG['gift_btn']) ?></a></div><?php endif; ?>
 <div class="plans"><article class="plan featured"><h3>Pro</h3><div class="price"><?= h($money(12.99)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['pro_l1','pro_l2','pro_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul><a class="btn primary" href="<?= h($withLang('#vida')) ?>"><?= h($f('pro_cta')) ?></a></article>
@@ -103,7 +111,7 @@ if ($left > 0): ?><a class="giftbar" href="<?= h($giftUrl) ?>"><svg width="18" h
 <?php endforeach; ?></div></section>
 <?php endif; ?>
 <section class="section faq" id="preguntas"><h2><?= h($f('faq_h2')) ?></h2><div>
-<?php for ($i = 1; $i <= 7; $i++): ?><details><summary><?= h($f("q$i")) ?></summary><p<?= $i === 2 ? ' id="install"' : '' ?>><?= h($f("a$i")) ?></p></details>
+<?php for ($i = 1; $i <= 7; $i++): if ($i === 5) continue; ?><details><summary><?= h($f("q$i")) ?></summary><p<?= $i === 2 ? ' id="install"' : '' ?>><?= h($f("a$i")) ?></p></details>
 <?php endfor; ?></div></section>
 <section class="project-pair" id="proyectos"><h2><?= h($f('more_h')) ?></h2><article class="project-tile"><img src="<?= ORBITA_BASE ?>/assets/zarpaftp.webp" alt="" width="72" height="72"><div><h3>ZarpaFTP</h3><p><?= h($f('zarpa_p')) ?></p></div><a class="btn" href="https://davidvazguijarro.es/proyectos/zarpaftp/<?= $code === 'es' ? '' : h($code) . '/' ?>"><?= h($f('zarpa_cta')) ?> →</a></article></section>
 </main>

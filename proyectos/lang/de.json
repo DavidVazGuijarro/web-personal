@@ -113,7 +113,7 @@
   "q2": "Wie installiere ich sie?",
   "a2": "Das Installationsprogramm für den Mac erscheint hier, sobald es verfügbar ist.",
   "q3": "Was kostet sie?",
-  "a3": "Free ist kostenlos. Unterstützer ist eine einmalige Spende ab {min}. Pro kostet einmalig {pro} oder ab {min} im Monat, solange du es behalten möchtest.",
+  "a3": "Free ist kostenlos. Pro kaufst du einmalig ({pro}).",
   "q4": "Bleibt mein früherer Pro-Kauf gültig?",
   "a4": "Ja. Jede bereits erworbene Pro-Lizenz aktiviert weiterhin Pro.",
   "q5": "Kann ich den monatlichen Beitrag kündigen?",
@@ -233,6 +233,12 @@
   "gift_top": "Wir verschenken {n} lebenslange Pro-Lizenzen",
   "gift_p": "Löse einen Kampagnencode ein und erhalte deine Pro-Lizenz kostenlos, ohne Zahlung oder Karte. Sie ist an deinen Mac gebunden und läuft nie ab.",
   "gift_btn": "Meine Gratis-Lizenz einlösen",
-  "gift_tag": "Gratis-Lizenzen"
+  "gift_tag": "Gratis-Lizenzen",
+  "in_h2": "So installierst du Órbita",
+  "in_s1": "Öffne Orbita.dmg und ziehe Órbita in den Ordner „Programme“.",
+  "in_s2": "Öffne die App aus „Programme“. Meldet macOS, dass sie nicht überprüft werden kann, gehe zu Systemeinstellungen › Datenschutz & Sicherheit, scrolle zum Hinweis zu Órbita und klicke auf „Trotzdem öffnen“.",
+  "in_s3": "Unter macOS 14 oder älter funktioniert auch Rechtsklick › Öffnen. Das ist nur beim ersten Start nötig: Órbita ist noch nicht von Apple notarisiert.",
+  "in_vh": "Download prüfen",
+  "in_vp": "Um zu prüfen, dass die Datei nicht verändert wurde, vergleiche diese Prüfsummen mit denen deiner Kopie. Im Terminal:"
  }
 }

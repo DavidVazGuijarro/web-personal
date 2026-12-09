@@ -75,3 +75,16 @@ function promo_campaign_left(): int {
         return (int)promo_db()->query('SELECT COALESCE(SUM(c.max_uses - (SELECT COUNT(*) FROM redemptions r WHERE r.campaign=c.code)),0) FROM campaigns c WHERE c.closed=0 AND c.expires>' . time())->fetchColumn();
     } catch (Throwable $e) { return 0; }
 }
+
+/** Sumas de comprobación del instalador publicado (null si no está subido). Se recalculan solo cuando cambia el archivo. */
+function promo_dmg_sums(): ?array {
+    $file = __DIR__ . '/Orbita.dmg';
+    if (!is_file($file) || (int)filesize($file) < 1000000) return null;
+    $cache = sys_get_temp_dir() . '/orbita-dmg-' . (int)filemtime($file) . '-' . (int)filesize($file) . '.json';
+    $c = is_file($cache) ? json_decode((string)@file_get_contents($cache), true) : null;
+    if (is_array($c) && isset($c['sha256'], $c['md5'])) return $c;
+    $c = ['sha256' => (string)hash_file('sha256', $file), 'md5' => (string)hash_file('md5', $file)];
+    if ($c['sha256'] === '' || $c['md5'] === '') return null;
+    @file_put_contents($cache, json_encode($c), LOCK_EX);
+    return $c;
+}

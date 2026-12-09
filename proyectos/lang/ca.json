@@ -113,7 +113,7 @@
   "q2": "Com la instal·lo?",
   "a2": "L'instal·lador per a Mac apareixerà aquí quan estigui disponible.",
   "q3": "Quant costa?",
-  "a3": "Free és gratuït. Col·laborador és una donació única des de {min}. Pro costa {pro} una sola vegada, o des de {min} al mes mentre vulguis mantenir-lo.",
+  "a3": "Free és gratuït. Pro es compra una sola vegada ({pro}).",
   "q4": "Conservo la meva compra anterior de Pro?",
   "a4": "Sí. Qualsevol llicència Pro ja adquirida continua activant Pro.",
   "q5": "Puc cancel·lar l'aportació mensual?",
@@ -233,6 +233,12 @@
   "gift_top": "Regalem {n} llicències Pro per a tota la vida",
   "gift_p": "Canvia el codi d'una campanya i rep la teva llicència Pro gratis, sense pagar ni donar targeta. Queda lligada al teu Mac i no caduca.",
   "gift_btn": "Canviar la meva llicència gratis",
-  "gift_tag": "Llicències gratis"
+  "gift_tag": "Llicències gratis",
+  "in_h2": "Com instal·lar-la",
+  "in_s1": "Obre Orbita.dmg i arrossega Órbita a la carpeta Aplicacions.",
+  "in_s2": "Obre-la des d'Aplicacions. Si el macOS diu que no la pot verificar, ves a Configuració del Sistema › Privadesa i seguretat, baixa fins a l'avís d'Órbita i prem «Obre igualment».",
+  "in_s3": "A macOS 14 o anterior també val clic dret › Obre. Només cal fer-ho la primera vegada: Órbita encara no està notaritzada per Apple.",
+  "in_vh": "Comprova la baixada",
+  "in_vp": "Per verificar que el fitxer no s'ha alterat, compara aquestes sumes amb les de la teva còpia. Al Terminal:"
  }
 }

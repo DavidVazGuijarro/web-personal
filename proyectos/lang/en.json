@@ -113,7 +113,7 @@
   "q2": "How do I install it?",
   "a2": "The Mac installer will appear here when available.",
   "q3": "How much does it cost?",
-  "a3": "Free is free. Supporter is a one-time donation from {min}. Pro is {pro} once, or from {min} a month while you want to keep it.",
+  "a3": "Free is free. Pro is a one-time purchase ({pro}).",
   "q4": "Does my existing Pro purchase still work?",
   "a4": "Yes. Any Pro license already purchased still activates Pro.",
   "q5": "Can I cancel monthly support?",
@@ -233,6 +233,12 @@
   "gift_top": "We're giving away {n} lifetime Pro licenses",
   "gift_p": "Redeem a campaign code and get your Pro license for free, with no payment or card. It's tied to your Mac and never expires.",
   "gift_btn": "Redeem my free license",
-  "gift_tag": "Free licenses"
+  "gift_tag": "Free licenses",
+  "in_h2": "How to install",
+  "in_s1": "Open Orbita.dmg and drag Órbita to the Applications folder.",
+  "in_s2": "Open it from Applications. If macOS says it cannot verify the app, go to System Settings › Privacy & Security, scroll to the Órbita notice and click “Open Anyway”.",
+  "in_s3": "On macOS 14 or earlier, right-click › Open also works. You only need to do this the first time: Órbita is not yet notarized by Apple.",
+  "in_vh": "Check your download",
+  "in_vp": "To verify the file has not been altered, compare these checksums with those of your copy. In Terminal:"
  }
 }

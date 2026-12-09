@@ -113,7 +113,7 @@
   "q2": "¿Cómo la instalo?",
   "a2": "El instalador para Mac aparecerá aquí cuando esté disponible.",
   "q3": "¿Cuánto cuesta?",
-  "a3": "Free es gratis. Colaborador es una donación única desde {min}. Pro cuesta {pro} una sola vez, o desde {min} al mes mientras quieras mantenerlo.",
+  "a3": "Free es gratis. Pro se compra una sola vez ({pro}).",
   "q4": "¿Conservo mi compra anterior de Pro?",
   "a4": "Sí. Cualquier licencia Pro ya adquirida sigue activando Pro.",
   "q5": "¿Puedo cancelar la aportación mensual?",
@@ -233,6 +233,12 @@
   "gift_top": "Regalamos {n} licencias Pro de por vida",
   "gift_p": "Canjea el código de una campaña y recibe tu licencia Pro gratis, sin pagar ni dar tarjeta. Queda ligada a tu Mac y no caduca.",
   "gift_btn": "Canjear mi licencia gratis",
-  "gift_tag": "Licencias gratis"
+  "gift_tag": "Licencias gratis",
+  "in_h2": "Cómo instalarla",
+  "in_s1": "Abre Orbita.dmg y arrastra Órbita a la carpeta Aplicaciones.",
+  "in_s2": "Ábrela desde Aplicaciones. Si macOS dice que no puede verificarla, ve a Ajustes del Sistema › Privacidad y seguridad, baja hasta el aviso de Órbita y pulsa «Abrir igualmente».",
+  "in_s3": "En macOS 14 o anterior también vale clic derecho › Abrir. Solo hace falta la primera vez: Órbita aún no está notarizada por Apple.",
+  "in_vh": "Comprueba la descarga",
+  "in_vp": "Para verificar que el archivo no ha sido alterado, compara estas sumas con las de tu copia. En Terminal:"
  }
 }

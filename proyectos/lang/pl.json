@@ -113,7 +113,7 @@
   "q2": "Jak ją zainstalować?",
   "a2": "Instalator na Maca pojawi się tutaj, gdy będzie dostępny.",
   "q3": "Ile to kosztuje?",
-  "a3": "Free jest darmowe. Wspierający to jednorazowa darowizna od {min}. Pro kosztuje {pro} jednorazowo lub od {min} miesięcznie, dopóki chcesz je utrzymać.",
+  "a3": "Free jest bezpłatny. Pro kupujesz jednorazowo ({pro}).",
   "q4": "Czy mój wcześniejszy zakup Pro nadal działa?",
   "a4": "Tak. Każda już zakupiona licencja Pro nadal aktywuje Pro.",
   "q5": "Czy mogę zrezygnować z wpłaty miesięcznej?",
@@ -233,6 +233,12 @@
   "gift_top": "Rozdajemy {n} licencji Pro na zawsze",
   "gift_p": "Zrealizuj kod kampanii i odbierz licencję Pro za darmo, bez płatności i karty. Jest powiązana z Twoim Makiem i nigdy nie wygasa.",
   "gift_btn": "Odbierz darmową licencję",
-  "gift_tag": "Darmowe licencje"
+  "gift_tag": "Darmowe licencje",
+  "in_h2": "Jak zainstalować",
+  "in_s1": "Otwórz Orbita.dmg i przeciągnij Órbita do folderu Aplikacje.",
+  "in_s2": "Uruchom ją z folderu Aplikacje. Jeśli macOS poinformuje, że nie może jej zweryfikować, przejdź do Ustawienia systemowe › Prywatność i ochrona, przewiń do komunikatu o Órbita i kliknij „Otwórz mimo to”.",
+  "in_s3": "W macOS 14 lub starszym działa też kliknięcie prawym przyciskiem › Otwórz. Wystarczy to zrobić raz: Órbita nie jest jeszcze notaryzowana przez Apple.",
+  "in_vh": "Sprawdź pobrany plik",
+  "in_vp": "Aby upewnić się, że plik nie został zmieniony, porównaj te sumy kontrolne z sumami swojej kopii. W Terminalu:"
  }
 }

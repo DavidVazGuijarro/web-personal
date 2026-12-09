@@ -113,7 +113,7 @@
   "q2": "Nasıl kurarım?",
   "a2": "Mac yükleyicisi, hazır olduğunda burada görünecek.",
   "q3": "Ne kadar?",
-  "a3": "Free ücretsizdir. Destekçi, {min} tutarından başlayan tek seferlik bir bağıştır. Pro tek seferde {pro} veya tutmak istediğiniz sürece ayda {min} tutarından başlar.",
+  "a3": "Free ücretsizdir. Pro tek seferlik satın alınır ({pro}).",
   "q4": "Önceki Pro satın alımım geçerli mi?",
   "a4": "Evet. Daha önce satın alınmış her Pro lisansı Pro'yu etkinleştirmeye devam eder.",
   "q5": "Aylık desteği iptal edebilir miyim?",
@@ -233,6 +233,12 @@
   "gift_top": "{n} ömür boyu Pro lisansı hediye ediyoruz",
   "gift_p": "Bir kampanya kodunu kullan ve Pro lisansını ödeme ya da kart olmadan ücretsiz al. Mac'ine bağlıdır ve asla sona ermez.",
   "gift_btn": "Ücretsiz lisansımı al",
-  "gift_tag": "Ücretsiz lisanslar"
+  "gift_tag": "Ücretsiz lisanslar",
+  "in_h2": "Nasıl kurulur",
+  "in_s1": "Orbita.dmg dosyasını açın ve Órbita’yı Uygulamalar klasörüne sürükleyin.",
+  "in_s2": "Uygulamalar klasöründen açın. macOS uygulamayı doğrulayamadığını söylerse Sistem Ayarları › Gizlilik ve Güvenlik bölümüne gidin, Órbita uyarısına kadar kaydırın ve “Yine de Aç”a tıklayın.",
+  "in_s3": "macOS 14 ve öncesinde sağ tık › Aç da işe yarar. Yalnızca ilk seferde gerekir: Órbita henüz Apple tarafından notarize edilmedi.",
+  "in_vh": "İndirmeyi doğrulayın",
+  "in_vp": "Dosyanın değiştirilmediğini doğrulamak için bu sağlama toplamlarını kendi kopyanızınkilerle karşılaştırın. Terminal’de:"
  }
 }
