@@ -44,6 +44,18 @@ $self = $pageName;
 <html lang="<?= h($code === 'zh' ? 'zh-Hans' : $code) ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= h($title) ?></title><meta name="description" content="<?= h($desc) ?>">
 <meta name="color-scheme" content="light"><meta property="og:title" content="<?= h($title) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:type" content="website">
+<meta property="og:url" content="<?= h($site . '/' . ($code === 'es' ? '' : $code . '/') . $pageName) ?>"><meta property="og:site_name" content="ZarpaFTP"><meta property="og:locale" content="<?= h(['es' => 'es_ES', 'en' => 'en_US', 'ca' => 'ca_ES', 'de' => 'de_DE', 'fr' => 'fr_FR', 'it' => 'it_IT', 'gl' => 'gl_ES', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'ru' => 'ru_RU', 'tr' => 'tr_TR', 'ja' => 'ja_JP', 'zh' => 'zh_CN'][$code] ?? 'es_ES') ?>"><meta property="og:image" content="<?= h($site . $base) ?>/assets/zarpaftp.webp">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@davidvaz1999"><meta name="twitter:title" content="<?= h($title) ?>"><meta name="twitter:description" content="<?= h($desc) ?>">
+<?php if ($page !== '404' && $vq === ''):
+    $ldApp = ['@type' => 'SoftwareApplication', 'name' => 'ZarpaFTP', 'description' => $desc, 'operatingSystem' => 'macOS', 'applicationCategory' => 'DeveloperApplication', 'image' => $site . $base . '/assets/zarpaftp.webp', 'url' => $site . '/' . ($code === 'es' ? '' : $code . '/'), 'inLanguage' => array_map(fn($l) => $l === 'zh' ? 'zh-Hans' : ($l === 'pt' ? 'pt-PT' : $l), $langs), 'author' => ['@type' => 'Person', 'name' => 'David Vaz Guijarro', 'url' => 'https://davidvazguijarro.es/']];
+    if ($storeReady) { $ldApp['offers'] = ['@type' => 'Offer', 'price' => LAUNCH_PRICES[$stage ?? 1], 'priceCurrency' => 'EUR', 'url' => (string)$c['appstore']]; $ldApp['downloadUrl'] = (string)$c['appstore']; }
+    $ldCrumbs = ['@type' => 'BreadcrumbList', 'itemListElement' => array_values(array_filter([
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'David Vaz Guijarro', 'item' => 'https://davidvazguijarro.es/proyectos/' . ($code === 'es' ? '' : '?lang=' . $code)],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'ZarpaFTP', 'item' => $site . '/' . ($code === 'es' ? '' : $code . '/')],
+        $pageName !== '' ? ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => $site . '/' . ($code === 'es' ? '' : $code . '/') . $pageName] : null,
+    ]))];
+    echo '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => $pageName === '' ? [$ldApp, $ldCrumbs] : [$ldCrumbs]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>' . "\n";
+endif; ?>
 <?php if ($vq !== ''): ?><meta name="robots" content="noindex"><?php endif; ?>
 <link rel="canonical" href="<?= h($site . '/' . ($code === 'es' ? '' : $code . '/') . $pageName) ?>">
 <?php foreach ($langs as $lc): ?><link rel="alternate" hreflang="<?= h($lc) ?>" href="<?= h($site . '/' . ($lc === 'es' ? '' : $lc . '/') . $pageName) ?>">

@@ -50,13 +50,23 @@ function site_flag(string $code): string {
 /** Código BCP 47 para el atributo lang de la página. */
 function site_html_lang(string $code): string { return $code === 'zh' ? 'zh-Hans' : ($code === 'pt' ? 'pt-PT' : $code); }
 
+/** Configuración regional para Open Graph. */
+function site_og_locale(string $code): string {
+    return ['es' => 'es_ES', 'en' => 'en_US', 'ca' => 'ca_ES', 'de' => 'de_DE', 'fr' => 'fr_FR', 'it' => 'it_IT', 'gl' => 'gl_ES', 'pt' => 'pt_PT', 'nl' => 'nl_NL', 'pl' => 'pl_PL', 'ru' => 'ru_RU', 'tr' => 'tr_TR', 'ja' => 'ja_JP', 'zh' => 'zh_CN'][$code] ?? 'es_ES';
+}
+
+/** Datos estructurados JSON-LD (una etiqueta script). */
+function site_ld(array $data): string {
+    return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>' . "\n";
+}
+
 function site_projects(string $lang, array $S): array {
     $zarpaLang = $lang === 'es' ? '' : $lang . '/';
     return [
         ['name' => 'ZarpaFTP', 'img' => '/proyectos/zarpaftp/assets/zarpaftp.webp', 'text' => $S['zarpa_p'],
          'url' => '/proyectos/zarpaftp/' . $zarpaLang],
         ['name' => 'Órbita', 'img' => '/proyectos/orbita/assets/orbita.webp', 'text' => $S['orbita_p'],
-         'url' => '/proyectos/orbita/' . ($lang === 'en' ? 'en/' : '')],
+         'url' => '/proyectos/orbita/' . $zarpaLang],
     ];
 }
 
@@ -68,8 +78,22 @@ function site_page_start(string $lang, string $path, string $title, string $desc
 <link rel="canonical" href="<?= h($canon . ($lang === 'es' ? '' : '?lang=' . $lang)) ?>">
 <?php foreach (SITE_LANGS as $lc => $nm): ?><link rel="alternate" hreflang="<?= h($lc) ?>" href="<?= h($canon . ($lc === 'es' ? '' : '?lang=' . $lc)) ?>">
 <?php endforeach; ?><link rel="alternate" hreflang="x-default" href="<?= h($canon) ?>">
-<meta property="og:title" content="<?= h($title) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($canon) ?>"><meta property="og:type" content="website">
-<link rel="icon" href="/proyectos/zarpaftp/assets/zarpaftp.webp" type="image/webp">
+<meta property="og:title" content="<?= h($title) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($canon . ($lang === 'es' ? '' : '?lang=' . $lang)) ?>"><meta property="og:type" content="website">
+<meta property="og:site_name" content="<?= h($S['name']) ?>"><meta property="og:locale" content="<?= h(site_og_locale($lang)) ?>"><meta property="og:image" content="<?= h(SITE_URL) ?>/proyectos/zarpaftp/assets/zarpaftp.webp">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@davidvaz1999"><meta name="twitter:title" content="<?= h($title) ?>"><meta name="twitter:description" content="<?= h($desc) ?>">
+<?php if ($path === '/'): ?><?= site_ld(['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'WebSite', '@id' => SITE_URL . '/#web', 'url' => SITE_URL . '/', 'name' => $S['name'], 'inLanguage' => site_html_lang($lang)],
+    ['@type' => 'Person', '@id' => SITE_URL . '/#yo', 'name' => $S['name'], 'jobTitle' => $S['role'], 'url' => SITE_URL . '/', 'sameAs' => ['https://x.com/davidvaz1999'], 'homeLocation' => ['@type' => 'Place', 'name' => 'Badalona, Barcelona, España']],
+]]) ?><?php elseif ($path === '/proyectos/'): ?><?= site_ld(['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'CollectionPage', 'name' => $title, 'description' => $desc, 'url' => $canon, 'inLanguage' => site_html_lang($lang), 'mainEntity' => ['@type' => 'ItemList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'ZarpaFTP', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . '/proyectos/zarpaftp/' . ($lang === 'es' ? '' : $lang . '/')]],
+        ['@type' => 'ListItem', 'position' => 2, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'Órbita', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . '/proyectos/orbita/' . ($lang === 'es' ? '' : $lang . '/')]],
+    ]]],
+    ['@type' => 'BreadcrumbList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => $S['name'], 'item' => SITE_URL . '/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => $S['projects'], 'item' => $canon],
+    ]],
+]]) ?><?php endif; ?><link rel="icon" href="/proyectos/zarpaftp/assets/zarpaftp.webp" type="image/webp">
 <link rel="stylesheet" href="/proyectos/assets/site.css"></head><body>
 <header class="top"><div class="wrap bar"><a class="brand" href="<?= h(site_url('/', $lang)) ?>"><?= h($S['name']) ?></a>
 <nav><a href="<?= h(site_url('/', $lang)) ?>#sobre-mi"><?= h($S['about']) ?></a><a href="<?= h(site_url('/proyectos/', $lang)) ?>"><?= h($S['projects']) ?></a><a href="<?= h(site_url('/', $lang)) ?>#contacto"><?= h($S['contact']) ?></a>

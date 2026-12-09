@@ -1,8 +1,8 @@
 {
  "name": "简体中文",
- "t": "ZarpaFTP — 适用于 macOS 的 SFTP、FTPS 和 FTP 客户端",
- "d_free": "ZarpaFTP 是适用于 macOS 的原生 SFTP、FTPS 和 FTP 客户端。双面板、持久队列、同步、远程编辑，支持 {n} 种语言。Mac App Store 售价 {price}。",
- "d_pro": "ZarpaFTP 是适用于 macOS 的原生 SFTP、FTPS 和 FTP 客户端。双面板、持久队列、同步、远程编辑、计划备份、网站监控，支持 {n} 种语言。Mac App Store 售价 {price}。",
+ "t": "ZarpaFTP — Mac FTP、SFTP 和 FTPS 客户端（FileZilla 替代品）",
+ "d_free": "ZarpaFTP 是适用于 Mac 的原生 FTP、SFTP 和 FTPS 客户端，可替代 FileZilla。双面板、持久队列、同步、远程编辑，支持 {n} 种语言。Mac App Store 售价 {price}。",
+ "d_pro": "ZarpaFTP 是适用于 Mac 的原生 FTP、SFTP 和 FTPS 客户端，可替代 FileZilla。双面板、持久队列、同步、远程编辑、计划备份、网站监控，支持 {n} 种语言。Mac App Store 售价 {price}。",
  "nav": [
   "功能",
   "协议",

@@ -1,8 +1,8 @@
 {
  "name": "Nederlands",
- "t": "ZarpaFTP — SFTP-, FTPS- en FTP-client voor macOS",
- "d_free": "ZarpaFTP is een native SFTP-, FTPS- en FTP-client voor macOS. Twee panelen, permanente wachtrij, synchronisatie, bewerken op afstand en {n} talen. {price} in de Mac App Store.",
- "d_pro": "ZarpaFTP is een native SFTP-, FTPS- en FTP-client voor macOS. Twee panelen, permanente wachtrij, synchronisatie, bewerken op afstand, geplande back-ups, websitemonitor en {n} talen. {price} in de Mac App Store.",
+ "t": "ZarpaFTP — FTP-, SFTP- en FTPS-client voor Mac (FileZilla-alternatief)",
+ "d_free": "ZarpaFTP is een native FTP-, SFTP- en FTPS-client voor Mac, een alternatief voor FileZilla. Twee panelen, permanente wachtrij, synchronisatie, bewerken op afstand en {n} talen. {price} in de Mac App Store.",
+ "d_pro": "ZarpaFTP is een native FTP-, SFTP- en FTPS-client voor Mac, een alternatief voor FileZilla. Twee panelen, permanente wachtrij, synchronisatie, bewerken op afstand, geplande back-ups, websitemonitor en {n} talen. {price} in de Mac App Store.",
  "nav": [
   "Functies",
   "Protocollen",

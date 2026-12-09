@@ -1,8 +1,8 @@
 {
  "name": "Türkçe",
- "t": "ZarpaFTP — macOS için SFTP, FTPS ve FTP istemcisi",
- "d_free": "ZarpaFTP, macOS için yerel bir SFTP, FTPS ve FTP istemcisidir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme ve {n} dil. Mac App Store'da {price}.",
- "d_pro": "ZarpaFTP, macOS için yerel bir SFTP, FTPS ve FTP istemcisidir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme, zamanlanmış yedekler, site izleyici ve {n} dil. Mac App Store'da {price}.",
+ "t": "ZarpaFTP — Mac için FTP, SFTP ve FTPS istemcisi (FileZilla alternatifi)",
+ "d_free": "ZarpaFTP, Mac için yerel bir FTP, SFTP ve FTPS istemcisidir; FileZilla'ya alternatiftir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme ve {n} dil. Mac App Store'da {price}.",
+ "d_pro": "ZarpaFTP, Mac için yerel bir FTP, SFTP ve FTPS istemcisidir; FileZilla'ya alternatiftir. İki panel, kalıcı kuyruk, eşitleme, uzaktan düzenleme, zamanlanmış yedekler, site izleyici ve {n} dil. Mac App Store'da {price}.",
  "nav": [
   "Özellikler",
   "Protokoller",

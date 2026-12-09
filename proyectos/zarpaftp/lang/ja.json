@@ -1,8 +1,8 @@
 {
  "name": "日本語",
- "t": "ZarpaFTP — macOS 用 SFTP・FTPS・FTP クライアント",
- "d_free": "ZarpaFTP は macOS 向けのネイティブな SFTP、FTPS、FTP クライアントです。2 ペイン、永続キュー、同期、リモート編集、{n} 言語。Mac App Store で {price}。",
- "d_pro": "ZarpaFTP は macOS 向けのネイティブな SFTP、FTPS、FTP クライアントです。2 ペイン、永続キュー、同期、リモート編集、スケジュールバックアップ、サイトモニター、{n} 言語。Mac App Store で {price}。",
+ "t": "ZarpaFTP — Mac用FTP・SFTP・FTPSクライアント（FileZilla代替）",
+ "d_free": "ZarpaFTPは、FileZillaの代わりに使える、Mac向けのネイティブなFTP・SFTP・FTPSクライアントです。2 ペイン、永続キュー、同期、リモート編集、{n} 言語。Mac App Store で {price}。",
+ "d_pro": "ZarpaFTPは、FileZillaの代わりに使える、Mac向けのネイティブなFTP・SFTP・FTPSクライアントです。2 ペイン、永続キュー、同期、リモート編集、スケジュールバックアップ、サイトモニター、{n} 言語。Mac App Store で {price}。",
  "nav": [
   "機能",
   "プロトコル",

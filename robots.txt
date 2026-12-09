@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /proyectos/admin/
+Disallow: /proyectos/zarpaftp/admin/
+Disallow: /proyectos/orbita/admin.php
+Disallow: /proyectos/orbita/cafe.php
+
+Sitemap: https://davidvazguijarro.es/proyectos/sitemap.xml

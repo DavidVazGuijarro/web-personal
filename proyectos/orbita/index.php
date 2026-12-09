@@ -34,9 +34,24 @@ $withLang = fn(string $anchor) => $cafe . $anchor;
 <?php foreach (SITE_LANGS as $lc => $nm): ?><link rel="alternate" hreflang="<?= h($lc === 'zh' ? 'zh-Hans' : ($lc === 'pt' ? 'pt-PT' : $lc)) ?>" href="<?= h(SITE_URL . ourl($lc, $page)) ?>">
 <?php endforeach; ?><link rel="alternate" hreflang="x-default" href="<?= h(SITE_URL . ourl('es', $page)) ?>">
 <meta property="og:title" content="<?= h($title) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($canon) ?>"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Órbita"><meta property="og:locale" content="<?= h(site_og_locale($code)) ?>"><meta property="og:image" content="<?= h(SITE_URL . ORBITA_BASE) ?>/assets/orbita.webp">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@davidvaz1999"><meta name="twitter:title" content="<?= h($title) ?>"><meta name="twitter:description" content="<?= h($desc) ?>">
 <?php if ($notFound): ?><meta name="robots" content="noindex"><?php endif; ?>
-<?php if ($page === ''): ?><script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => 'Órbita', 'operatingSystem' => 'macOS 14+', 'applicationCategory' => 'DeveloperApplication', 'url' => $canon, 'inLanguage' => array_map('site_html_lang', array_keys(SITE_LANGS)), 'offers' => [['@type' => 'Offer', 'name' => 'Free', 'price' => 0, 'priceCurrency' => 'EUR'], ['@type' => 'Offer', 'name' => $f('col_name'), 'price' => 3, 'priceCurrency' => 'EUR'], ['@type' => 'Offer', 'name' => 'Pro', 'price' => 12.99, 'priceCurrency' => 'EUR']]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script><?php endif; ?>
+<?php
+$faq = [];
+for ($i = 1; $i <= 7; $i++) if ($f('q' . $i) !== '' && $f('a' . $i) !== '') $faq[] = ['@type' => 'Question', 'name' => $f('q' . $i), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f('a' . $i))]];
+$crumbs = ['@type' => 'BreadcrumbList', 'itemListElement' => array_values(array_filter([
+    ['@type' => 'ListItem', 'position' => 1, 'name' => $f('nav_projects') ?: 'Proyectos', 'item' => SITE_URL . '/proyectos/' . ($code === 'es' ? '' : '?lang=' . $code)],
+    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Órbita', 'item' => SITE_URL . ourl($code, '')],
+    $page === 'privacidad' ? ['@type' => 'ListItem', 'position' => 3, 'name' => $f('pv_title'), 'item' => $canon] : null,
+]))];
+$graph = [$crumbs];
+if ($page === '') {
+    $graph[] = ['@type' => 'SoftwareApplication', 'name' => 'Órbita', 'description' => $desc, 'operatingSystem' => 'macOS 14+', 'applicationCategory' => 'DeveloperApplication', 'image' => SITE_URL . ORBITA_BASE . '/assets/orbita.webp', 'url' => $canon, 'inLanguage' => array_map('site_html_lang', array_keys(SITE_LANGS)), 'author' => ['@type' => 'Person', 'name' => 'David Vaz Guijarro', 'url' => SITE_URL . '/'], 'offers' => [['@type' => 'Offer', 'name' => 'Free', 'price' => 0, 'priceCurrency' => 'EUR'], ['@type' => 'Offer', 'name' => $f('col_name'), 'price' => 3, 'priceCurrency' => 'EUR'], ['@type' => 'Offer', 'name' => 'Pro', 'price' => 12.99, 'priceCurrency' => 'EUR']]];
+    if ($faq) $graph[] = ['@type' => 'FAQPage', 'mainEntity' => $faq];
+}
+if (!$notFound) echo site_ld(['@context' => 'https://schema.org', '@graph' => $graph]);
+?>
 <link rel="icon" href="<?= ORBITA_BASE ?>/assets/orbita.webp">
 <link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/orbita.css"><link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/projects.css"></head>
 <body>

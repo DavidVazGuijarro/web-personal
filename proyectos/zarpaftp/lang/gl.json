@@ -1,8 +1,8 @@
 {
  "name": "Galego",
- "t": "ZarpaFTP — Cliente SFTP, FTPS e FTP para macOS",
- "d_free": "ZarpaFTP é un cliente SFTP, FTPS e FTP nativo para macOS. Dous paneis, cola persistente, sincronización, edición remota e {n} idiomas. {price} na Mac App Store.",
- "d_pro": "ZarpaFTP é un cliente SFTP, FTPS e FTP nativo para macOS. Dous paneis, cola persistente, sincronización, edición remota, copias de seguridade programadas, monitor de webs e {n} idiomas. {price} na Mac App Store.",
+ "t": "ZarpaFTP — Cliente FTP, SFTP e FTPS para Mac (alternativa a FileZilla)",
+ "d_free": "ZarpaFTP é un xestor FTP, SFTP e FTPS nativo para Mac, unha alternativa a FileZilla. Dous paneis, cola persistente, sincronización, edición remota e {n} idiomas. {price} na Mac App Store.",
+ "d_pro": "ZarpaFTP é un xestor FTP, SFTP e FTPS nativo para Mac, unha alternativa a FileZilla. Dous paneis, cola persistente, sincronización, edición remota, copias de seguridade programadas, monitor de webs e {n} idiomas. {price} na Mac App Store.",
  "nav": [
   "Funcións",
   "Protocolos",
