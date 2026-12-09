@@ -8,6 +8,6 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 </IfModule>
 
-<FilesMatch "(^|/)(orbita-private\.php|\.env|composer\.(json|lock))$">
+<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|\.env|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
