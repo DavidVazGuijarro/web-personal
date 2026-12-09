@@ -8,6 +8,12 @@ const SITE_LANGS = ['es' => 'Español', 'ca' => 'Català', 'en' => 'English'];
 
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
+/** Edad actual (nacido el 31/01/1999), calculada en hora de Madrid. */
+function site_age(): int {
+    $tz = new DateTimeZone('Europe/Madrid');
+    return (new DateTime('1999-01-31', $tz))->diff(new DateTime('now', $tz))->y;
+}
+
 function site_lang(): string {
     $l = (string)($_GET['lang'] ?? 'es');
     return isset(SITE_LANGS[$l]) ? $l : 'es';
@@ -28,7 +34,10 @@ function site_strings(string $lang): array {
             'lead' => 'Soy David, desarrollador de Badalona. Diseño y mantengo mis propios proyectos, de principio a fin.',
             'cta' => 'Ver proyectos',
             'about_h' => 'Quién soy',
-            'about_p1' => 'Soy desarrollador y vivo en Badalona, cerca de Barcelona. Construyo aplicaciones nativas para macOS y proyectos web propios, y me ocupo del diseño, el código y el mantenimiento.',
+            'about_p1' => 'Tengo {age} años, soy desarrollador y vivo en Badalona, cerca de Barcelona. Construyo aplicaciones nativas para macOS y proyectos web propios, y me ocupo del diseño, el código y el mantenimiento.',
+            'about_ai' => 'Me apoyo en herramientas de IA como Claude y Codex para desarrollar más rápido.',
+            'about_open' => 'Estoy abierto a propuestas para hacer otras apps. Si tienes una idea, cuéntamela.',
+            'about_open_cta' => 'Cuéntame tu idea',
             'about_p2' => 'Trabajo sobre todo con PHP, SQLite y JavaScript sin frameworks, y despliego en hosting compartido: prefiero lo simple, rápido y fácil de mantener. En el Mac, con Swift y SwiftUI.',
             'about_p3' => 'Entre mis proyectos está Nestpic, una plataforma para guardar y compartir álbumes de fotos y vídeos.',
             'about_p4' => 'Fuera del código me gustan la electrónica con ESP32, la fotografía con dron, el rap y los parques temáticos, sobre todo PortAventura.',
@@ -62,7 +71,10 @@ function site_strings(string $lang): array {
             'lead' => 'Soc el David, desenvolupador de Badalona. Dissenyo i mantinc els meus propis projectes, de principi a fi.',
             'cta' => 'Veure projectes',
             'about_h' => 'Qui soc',
-            'about_p1' => 'Soc desenvolupador i visc a Badalona, a prop de Barcelona. Construeixo aplicacions natives per a macOS i projectes web propis, i m\'ocupo del disseny, el codi i el manteniment.',
+            'about_p1' => 'Tinc {age} anys, soc desenvolupador i visc a Badalona, a prop de Barcelona. Construeixo aplicacions natives per a macOS i projectes web propis, i m\'ocupo del disseny, el codi i el manteniment.',
+            'about_ai' => 'Em recolzo en eines d\'IA com Claude i Codex per desenvolupar més ràpid.',
+            'about_open' => 'Estic obert a propostes per fer altres apps. Si tens una idea, explica-me-la.',
+            'about_open_cta' => 'Explica\'m la teva idea',
             'about_p2' => 'Treballo sobretot amb PHP, SQLite i JavaScript sense frameworks, i desplego en allotjament compartit: prefereixo el que és simple, ràpid i fàcil de mantenir. Al Mac, amb Swift i SwiftUI.',
             'about_p3' => 'Entre els meus projectes hi ha Nestpic, una plataforma per guardar i compartir àlbums de fotos i vídeos.',
             'about_p4' => 'Fora del codi m\'agraden l\'electrònica amb ESP32, la fotografia amb dron, el rap i els parcs temàtics, sobretot PortAventura.',
@@ -96,7 +108,10 @@ function site_strings(string $lang): array {
             'lead' => 'I\'m David, a developer from Badalona. I design and maintain my own projects, from start to finish.',
             'cta' => 'See projects',
             'about_h' => 'About me',
-            'about_p1' => 'I\'m a developer based in Badalona, near Barcelona. I build native macOS apps and web projects of my own, and I take care of the design, the code and the upkeep.',
+            'about_p1' => 'I\'m {age}, a developer based in Badalona, near Barcelona. I build native macOS apps and web projects of my own, and I take care of the design, the code and the upkeep.',
+            'about_ai' => 'I use AI tools such as Claude and Codex to build faster.',
+            'about_open' => 'I\'m open to proposals for building other apps. If you have an idea, tell me about it.',
+            'about_open_cta' => 'Tell me your idea',
             'about_p2' => 'I mostly work with PHP, SQLite and vanilla JavaScript, and deploy to shared hosting: I prefer things that are simple, fast and easy to maintain. On the Mac, I use Swift and SwiftUI.',
             'about_p3' => 'Among my projects is Nestpic, a platform for storing and sharing photo and video albums.',
             'about_p4' => 'Away from code I enjoy ESP32 electronics, drone photography, rap music and theme parks, especially PortAventura.',

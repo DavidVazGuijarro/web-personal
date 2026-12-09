@@ -8,6 +8,7 @@ if ($form['status'] === 'ok' && ($_POST['website'] ?? '') === '') {
     header('Location: ' . site_url('/', $lang) . (strpos(site_url('/', $lang), '?') === false ? '?' : '&') . 'sent=1#contacto', true, 303);
     exit;
 }
+if ($form['status'] === '' && in_array($_GET['reason'] ?? '', ['general', 'zarpaftp', 'orbita', 'work', 'other'], true)) $form['reason'] = (string)$_GET['reason'];
 site_page_start($lang, '/', $S['name'] . ' · ' . $S['role'], $S['meta_home'], $S);
 ?>
 <section class="hero"><div class="wrap">
@@ -18,11 +19,13 @@ site_page_start($lang, '/', $S['name'] . ' · ' . $S['role'], $S['meta_home'], $
 </div></section>
 <section id="sobre-mi" class="alt"><div class="wrap narrow">
 <h2><?= h($S['about_h']) ?></h2>
-<p><?= h($S['about_p1']) ?></p>
+<p><?= h(str_replace('{age}', (string)site_age(), $S['about_p1'])) ?></p>
 <p><?= h($S['about_p2']) ?></p>
+<p><?= h($S['about_ai']) ?></p>
 <p><?= h($S['about_p3']) ?></p>
 <p><?= h($S['about_p4']) ?></p>
 <p><?= h($S['about_p5']) ?></p>
+<p><?= h($S['about_open']) ?> <a href="<?= h(site_url('/', $lang) . (strpos(site_url('/', $lang), '?') === false ? '?' : '&') . 'reason=work') ?>#contacto"><?= h($S['about_open_cta']) ?> &rarr;</a></p>
 </div></section>
 <section id="proyectos"><div class="wrap">
 <h2><?= h($S['proj_h']) ?></h2>
