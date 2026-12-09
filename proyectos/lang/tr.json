@@ -229,6 +229,10 @@
   "rv_note": "Dürüst geri bildirim karşılığında ücretsiz lisans alan kişilerden seçilmiş görüşler.",
   "rv_anon": "Anonim",
   "m_subject": "Órbita Pro lisansın",
-  "m_body": "Merhaba,\n\nÓrbita'yı denediğin için teşekkürler. İşte süresiz ve Mac'ine bağlı Pro lisansın:\n\n{key}\n\nEtkinleştirmek için Órbita'yı aç, Ayarlar › Lisans bölümüne git, anahtarı yapıştır ve “Lisansı etkinleştir”e tıkla.\n\nDeneyince yorumunu buradan bırakabilirsin:\n{review}\n\nDavid"
+  "m_body": "Merhaba,\n\nÓrbita'yı denediğin için teşekkürler. İşte süresiz ve Mac'ine bağlı Pro lisansın:\n\n{key}\n\nEtkinleştirmek için Órbita'yı aç, Ayarlar › Lisans bölümüne git, anahtarı yapıştır ve “Lisansı etkinleştir”e tıkla.\n\nDeneyince yorumunu buradan bırakabilirsin:\n{review}\n\nDavid",
+  "gift_top": "{n} ömür boyu Pro lisansı hediye ediyoruz",
+  "gift_p": "Bir kampanya kodunu kullan ve Pro lisansını ödeme ya da kart olmadan ücretsiz al. Mac'ine bağlıdır ve asla sona ermez.",
+  "gift_btn": "Ücretsiz lisansımı al",
+  "gift_tag": "Ücretsiz lisanslar"
  }
 }

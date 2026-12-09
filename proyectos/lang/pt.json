@@ -229,6 +229,10 @@
   "rv_note": "Opiniões selecionadas de pessoas que receberam uma licença gratuita em troca da sua opinião sincera.",
   "rv_anon": "Anónimo",
   "m_subject": "A sua licença do Órbita Pro",
-  "m_body": "Olá,\n\nObrigado por experimentar o Órbita. Aqui está a sua licença Pro, sem validade e associada ao seu Mac:\n\n{key}\n\nPara a ativar, abra o Órbita, vá a Definições › Licença, cole a chave e clique em «Ativar licença».\n\nDepois de experimentar, pode deixar a sua opinião aqui:\n{review}\n\nDavid"
+  "m_body": "Olá,\n\nObrigado por experimentar o Órbita. Aqui está a sua licença Pro, sem validade e associada ao seu Mac:\n\n{key}\n\nPara a ativar, abra o Órbita, vá a Definições › Licença, cole a chave e clique em «Ativar licença».\n\nDepois de experimentar, pode deixar a sua opinião aqui:\n{review}\n\nDavid",
+  "gift_top": "Oferecemos {n} licenças Pro vitalícias",
+  "gift_p": "Resgate o código de uma campanha e receba a sua licença Pro grátis, sem pagar nem dar cartão. Fica associada ao seu Mac e nunca expira.",
+  "gift_btn": "Resgatar a minha licença grátis",
+  "gift_tag": "Licenças grátis"
  }
 }

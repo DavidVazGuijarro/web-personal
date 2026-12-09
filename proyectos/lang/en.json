@@ -229,6 +229,10 @@
   "rv_note": "Selected opinions from people who received a free license in exchange for their honest feedback.",
   "rv_anon": "Anonymous",
   "m_subject": "Your Órbita Pro license",
-  "m_body": "Hi,\n\nThanks for trying Órbita. Here is your Pro license, with no expiry and tied to your Mac:\n\n{key}\n\nTo activate it, open Órbita, go to Settings › License, paste the key and click “Activate license”.\n\nOnce you've tried it, you can leave your review here:\n{review}\n\nDavid"
+  "m_body": "Hi,\n\nThanks for trying Órbita. Here is your Pro license, with no expiry and tied to your Mac:\n\n{key}\n\nTo activate it, open Órbita, go to Settings › License, paste the key and click “Activate license”.\n\nOnce you've tried it, you can leave your review here:\n{review}\n\nDavid",
+  "gift_top": "We're giving away {n} lifetime Pro licenses",
+  "gift_p": "Redeem a campaign code and get your Pro license for free, with no payment or card. It's tied to your Mac and never expires.",
+  "gift_btn": "Redeem my free license",
+  "gift_tag": "Free licenses"
  }
 }

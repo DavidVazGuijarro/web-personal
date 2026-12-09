@@ -229,6 +229,10 @@
   "rv_note": "Geselecteerde meningen van mensen die een gratis licentie kregen in ruil voor eerlijke feedback.",
   "rv_anon": "Anoniem",
   "m_subject": "Je Órbita Pro-licentie",
-  "m_body": "Hoi,\n\nBedankt voor het uitproberen van Órbita. Hier is je Pro-licentie, zonder vervaldatum en gekoppeld aan je Mac:\n\n{key}\n\nOm hem te activeren open je Órbita, ga je naar Instellingen › Licentie, plak je de sleutel en klik je op ‘Licentie activeren’.\n\nAls je het hebt uitgeprobeerd, kun je hier je review achterlaten:\n{review}\n\nDavid"
+  "m_body": "Hoi,\n\nBedankt voor het uitproberen van Órbita. Hier is je Pro-licentie, zonder vervaldatum en gekoppeld aan je Mac:\n\n{key}\n\nOm hem te activeren open je Órbita, ga je naar Instellingen › Licentie, plak je de sleutel en klik je op ‘Licentie activeren’.\n\nAls je het hebt uitgeprobeerd, kun je hier je review achterlaten:\n{review}\n\nDavid",
+  "gift_top": "We geven {n} Pro-licenties voor het leven weg",
+  "gift_p": "Wissel een campagnecode in en ontvang je Pro-licentie gratis, zonder betaling of kaart. Ze is gekoppeld aan je Mac en verloopt nooit.",
+  "gift_btn": "Mijn gratis licentie inwisselen",
+  "gift_tag": "Gratis licenties"
  }
 }

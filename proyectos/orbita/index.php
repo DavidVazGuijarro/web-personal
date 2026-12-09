@@ -70,6 +70,9 @@ if ($page === 'privacidad'): ?>
 <footer><a href="<?= h(ourl($code)) ?>" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="/proyectos/"><?= h($f('foot_projects')) ?></a></footer>
 </body></html>
 <?php exit; endif; ?>
+<?php $left = promo_campaign_left(); $PG = $left > 0 ? site_section($code, 'promo') : []; $giftUrl = promo_url($code, 'canjear');
+if ($left > 0): ?><a class="giftbar" href="<?= h($giftUrl) ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><?= h(str_replace('{n}', (string)$left, (string)$PG['gift_top'])) ?></span><strong><?= h((string)$PG['gift_btn']) ?> →</strong></a>
+<?php endif; ?>
 <div class="sky">
 <header><a class="brand" href="<?= h(ourl($code)) ?>"><img src="<?= ORBITA_BASE ?>/assets/orbita.webp" alt="">Órbita</a>
 <nav><a href="#funciones"><?= h($f('nav_features')) ?></a><a href="#niveles"><?= h($f('nav_plans')) ?></a><a href="#preguntas"><?= h($f('nav_faq')) ?></a><a href="#proyectos"><?= h($f('nav_projects')) ?></a><?php $langsel(); ?></nav></header>
@@ -77,7 +80,7 @@ if ($page === 'privacidad'): ?>
 <section class="intro"><img class="appicon" src="<?= ORBITA_BASE ?>/assets/orbita.webp" alt="" width="90" height="90"><div class="tag"><?= h($f('tag')) ?></div>
 <h1><?= h($f('h1a')) ?> <em><?= h($f('h1b')) ?></em></h1><p><?= h($f('intro')) ?></p>
 <div class="noads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><span><strong><?= h($f('noads_b')) ?></strong> <?= h($f('noads_t')) ?></span></div>
-<div class="actions"><a class="btn primary" id="download" href="#niveles"><span><?= h($f('cta_compare')) ?></span></a><a class="btn" href="#demo"><?= h($f('cta_explore')) ?> ↓</a></div>
+<div class="actions"><a class="btn primary" id="download" href="#niveles"><span><?= h($f('cta_compare')) ?></span></a><?php if ($left > 0): ?><a class="btn gift" href="<?= h($giftUrl) ?>"><?= h((string)$PG['gift_btn']) ?></a><?php endif; ?><a class="btn" href="#demo"><?= h($f('cta_explore')) ?> ↓</a></div>
 <div class="hint" id="note"><?= h($f('hint')) ?></div></section>
 <figure id="demo"><div class="app"><div class="bar"><div class="lights"><i></i><i></i><i></i></div><span><?= h($f('demo_title')) ?></span><span class="branch">main</span></div>
 <div class="work"><aside><strong><?= h($f('explorer')) ?></strong><div class="folder">⌄　<?= h($f('demo_site')) ?></div><div id="files"></div></aside>
@@ -89,8 +92,7 @@ if ($page === 'privacidad'): ?>
 <article><div class="mark">±</div><h3><?= h($f('f2_h')) ?></h3><p><?= h($f('f2_p')) ?></p></article>
 <article><div class="mark">&uarr;</div><h3><?= h($f('f3_h')) ?></h3><p><?= h($f('f3_p')) ?></p></article></div></section>
 <section class="section" id="niveles"><h2><?= h($f('p_h2')) ?></h2><p><?= h($f('p_intro')) ?></p>
-<?php if (promo_campaign_active()): ?><p class="redeem"><a class="btn primary" href="<?= h(promo_url($code, 'canjear')) ?>"><?= h((string)site_section($code, 'promo')['r_h1']) ?></a></p>
-<?php endif; ?>
+<?php if ($left > 0): ?><div class="giftcard"><div><div class="tag"><?= h((string)$PG['gift_tag']) ?></div><h3><?= h(str_replace('{n}', (string)$left, (string)$PG['gift_top'])) ?></h3><p><?= h((string)$PG['gift_p']) ?></p></div><a class="btn primary" href="<?= h($giftUrl) ?>"><?= h((string)$PG['gift_btn']) ?></a></div><?php endif; ?>
 <div class="plans"><article class="plan featured"><h3>Pro</h3><div class="price"><?= h($money(12.99)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['pro_l1','pro_l2','pro_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul><a class="btn primary" href="<?= h($withLang('#vida')) ?>"><?= h($f('pro_cta')) ?></a><p><a href="#comparar"><?= h($f('compare_link')) ?> ↓</a></p></article>
 <article class="plan"><h3>Free</h3><div class="price"><?= h($money0(0)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['free_l1','free_l2','free_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul></article></div>
 <div id="comparar" class="comparison"><table><thead><tr><th><?= h($f('cmp_feature')) ?></th><th>Pro</th><th>Free</th></tr></thead><tbody>

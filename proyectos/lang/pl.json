@@ -229,6 +229,10 @@
   "rv_note": "Wybrane opinie osób, które otrzymały bezpłatną licencję w zamian za szczerą opinię.",
   "rv_anon": "Anonim",
   "m_subject": "Twoja licencja Órbita Pro",
-  "m_body": "Cześć,\n\ndziękujemy za wypróbowanie Órbita. Oto Twoja licencja Pro, bezterminowa i powiązana z Twoim Makiem:\n\n{key}\n\nAby ją aktywować, otwórz Órbita, przejdź do Ustawienia › Licencja, wklej klucz i kliknij „Aktywuj licencję”.\n\nGdy już wypróbujesz aplikację, możesz zostawić opinię tutaj:\n{review}\n\nDavid"
+  "m_body": "Cześć,\n\ndziękujemy za wypróbowanie Órbita. Oto Twoja licencja Pro, bezterminowa i powiązana z Twoim Makiem:\n\n{key}\n\nAby ją aktywować, otwórz Órbita, przejdź do Ustawienia › Licencja, wklej klucz i kliknij „Aktywuj licencję”.\n\nGdy już wypróbujesz aplikację, możesz zostawić opinię tutaj:\n{review}\n\nDavid",
+  "gift_top": "Rozdajemy {n} licencji Pro na zawsze",
+  "gift_p": "Zrealizuj kod kampanii i odbierz licencję Pro za darmo, bez płatności i karty. Jest powiązana z Twoim Makiem i nigdy nie wygasa.",
+  "gift_btn": "Odbierz darmową licencję",
+  "gift_tag": "Darmowe licencje"
  }
 }

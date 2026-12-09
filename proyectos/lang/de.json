@@ -229,6 +229,10 @@
   "rv_note": "Ausgewählte Meinungen von Menschen, die eine kostenlose Lizenz im Austausch für ehrliches Feedback erhalten haben.",
   "rv_anon": "Anonym",
   "m_subject": "Deine Órbita-Pro-Lizenz",
-  "m_body": "Hallo,\n\ndanke, dass du Órbita ausprobiert hast. Hier ist deine unbefristete Pro-Lizenz, gebunden an deinen Mac:\n\n{key}\n\nZum Aktivieren öffne Órbita, gehe zu Einstellungen › Lizenz, füge den Schlüssel ein und klicke auf „Lizenz aktivieren“.\n\nWenn du Órbita ausprobiert hast, kannst du hier deine Bewertung abgeben:\n{review}\n\nDavid"
+  "m_body": "Hallo,\n\ndanke, dass du Órbita ausprobiert hast. Hier ist deine unbefristete Pro-Lizenz, gebunden an deinen Mac:\n\n{key}\n\nZum Aktivieren öffne Órbita, gehe zu Einstellungen › Lizenz, füge den Schlüssel ein und klicke auf „Lizenz aktivieren“.\n\nWenn du Órbita ausprobiert hast, kannst du hier deine Bewertung abgeben:\n{review}\n\nDavid",
+  "gift_top": "Wir verschenken {n} lebenslange Pro-Lizenzen",
+  "gift_p": "Löse einen Kampagnencode ein und erhalte deine Pro-Lizenz kostenlos, ohne Zahlung oder Karte. Sie ist an deinen Mac gebunden und läuft nie ab.",
+  "gift_btn": "Meine Gratis-Lizenz einlösen",
+  "gift_tag": "Gratis-Lizenzen"
  }
 }

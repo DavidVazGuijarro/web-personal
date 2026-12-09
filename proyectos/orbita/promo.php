@@ -66,12 +66,12 @@ function promo_approved_reviews(int $limit = 12): array {
     } catch (Throwable $e) { return []; }
 }
 
-/** ¿Hay alguna campaña abierta, sin caducar y con plazas? */
-function promo_campaign_active(): bool {
+/** Plazas libres en campañas abiertas y sin caducar (0 = no hay campaña activa). */
+function promo_campaign_left(): int {
     try {
         $cfg = orbita_config_path();
         $dir = $cfg !== null ? dirname($cfg) : __DIR__ . '/data';
-        if (!is_file($dir . '/orbita-promo.sqlite')) return false;
-        return (bool)promo_db()->query('SELECT 1 FROM campaigns c WHERE c.closed=0 AND c.expires>' . time() . ' AND (SELECT COUNT(*) FROM redemptions r WHERE r.campaign=c.code) < c.max_uses LIMIT 1')->fetchColumn();
-    } catch (Throwable $e) { return false; }
+        if (!is_file($dir . '/orbita-promo.sqlite')) return 0;
+        return (int)promo_db()->query('SELECT COALESCE(SUM(c.max_uses - (SELECT COUNT(*) FROM redemptions r WHERE r.campaign=c.code)),0) FROM campaigns c WHERE c.closed=0 AND c.expires>' . time())->fetchColumn();
+    } catch (Throwable $e) { return 0; }
 }

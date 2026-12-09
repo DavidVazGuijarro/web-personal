@@ -229,6 +229,10 @@
   "rv_note": "Opiniones seleccionadas de personas que recibieron una licencia gratuita a cambio de su opinión sincera.",
   "rv_anon": "Anónimo",
   "m_subject": "Tu licencia de Órbita Pro",
-  "m_body": "Hola,\n\nGracias por probar Órbita. Esta es tu licencia Pro, sin caducidad y ligada a tu Mac:\n\n{key}\n\nPara activarla, abre Órbita, entra en Ajustes › Licencia, pega la clave y pulsa «Activar licencia».\n\nCuando la hayas probado, puedes dejar tu opinión aquí:\n{review}\n\nDavid"
+  "m_body": "Hola,\n\nGracias por probar Órbita. Esta es tu licencia Pro, sin caducidad y ligada a tu Mac:\n\n{key}\n\nPara activarla, abre Órbita, entra en Ajustes › Licencia, pega la clave y pulsa «Activar licencia».\n\nCuando la hayas probado, puedes dejar tu opinión aquí:\n{review}\n\nDavid",
+  "gift_top": "Regalamos {n} licencias Pro de por vida",
+  "gift_p": "Canjea el código de una campaña y recibe tu licencia Pro gratis, sin pagar ni dar tarjeta. Queda ligada a tu Mac y no caduca.",
+  "gift_btn": "Canjear mi licencia gratis",
+  "gift_tag": "Licencias gratis"
  }
 }

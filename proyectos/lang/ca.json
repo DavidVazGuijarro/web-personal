@@ -229,6 +229,10 @@
   "rv_note": "Opinions seleccionades de persones que van rebre una llicència gratuïta a canvi de la seva opinió sincera.",
   "rv_anon": "Anònim",
   "m_subject": "La teva llicència d'Òrbita Pro",
-  "m_body": "Hola,\n\nGràcies per provar Òrbita. Aquesta és la teva llicència Pro, sense caducitat i lligada al teu Mac:\n\n{key}\n\nPer activar-la, obre Òrbita, entra a Configuració › Llicència, enganxa la clau i prem «Activar llicència».\n\nQuan l'hagis provat, pots deixar la teva opinió aquí:\n{review}\n\nDavid"
+  "m_body": "Hola,\n\nGràcies per provar Òrbita. Aquesta és la teva llicència Pro, sense caducitat i lligada al teu Mac:\n\n{key}\n\nPer activar-la, obre Òrbita, entra a Configuració › Llicència, enganxa la clau i prem «Activar llicència».\n\nQuan l'hagis provat, pots deixar la teva opinió aquí:\n{review}\n\nDavid",
+  "gift_top": "Regalem {n} llicències Pro per a tota la vida",
+  "gift_p": "Canvia el codi d'una campanya i rep la teva llicència Pro gratis, sense pagar ni donar targeta. Queda lligada al teu Mac i no caduca.",
+  "gift_btn": "Canviar la meva llicència gratis",
+  "gift_tag": "Llicències gratis"
  }
 }
