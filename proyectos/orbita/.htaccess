@@ -8,7 +8,7 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 </IfModule>
 
-<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|\.env|composer\.(json|lock))$">
+<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|promo(-db)?\.php|[^/]*\.sqlite[^/]*|\.env|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
 RewriteEngine On
@@ -21,6 +21,8 @@ RewriteRule ^index\.html$ /proyectos/orbita/ [R=301,L]
 
 # /, /privacidad  y  /<idioma>/, /<idioma>/privacidad
 RewriteRule ^privacidad/?$ index.php?page=privacidad [L,QSA]
+RewriteRule ^(canjear|resena)/?$ $1.php [L,QSA]
+RewriteRule ^([a-z]{2})/(canjear|resena)/?$ $2.php?lang=$1 [L,QSA]
 RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [L,QSA]
 RewriteRule ^([a-z]{2})/privacidad/?$ index.php?lang=$1&page=privacidad [L,QSA]
 

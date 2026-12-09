@@ -1,0 +1,67 @@
+<?php
+declare(strict_types=1);
+// Canje de licencias de campaña (regalo Pro) y reseñas de Órbita. Registro en SQLite fuera de la raíz web.
+require_once __DIR__ . '/promo-db.php';
+require_once dirname(__DIR__) . '/_site.php';
+
+function promo_rate(string $bucket, int $max): bool {
+    $file = sys_get_temp_dir() . '/orbita-promo-' . $bucket . '-' . hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? '')) . '.json';
+    $fh = @fopen($file, 'c+');
+    if ($fh === false || !flock($fh, LOCK_EX)) return false;
+    $raw = stream_get_contents($fh); $now = time();
+    $t = is_string($raw) ? json_decode($raw, true) : [];
+    $t = is_array($t) ? array_values(array_filter($t, fn($x) => is_int($x) && $x > $now - 600)) : [];
+    $limited = count($t) >= $max;
+    if (!$limited) $t[] = $now;
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($t)); flock($fh, LOCK_UN); fclose($fh);
+    return $limited;
+}
+
+function promo_url(string $lc, string $page, string $qs = ''): string {
+    return PROMO_BASE . '/' . ($lc === 'es' ? '' : $lc . '/') . $page . $qs;
+}
+
+function promo_mail(string $email, string $subject, string $body): bool {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) return false;
+    $headers = "From: Órbita <noreply@davidvazguijarro.es>\r\nReply-To: vazguijarro@gmail.com\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+    $headers = "From: =?UTF-8?B?" . base64_encode('Órbita') . "?= <noreply@davidvazguijarro.es>\r\nReply-To: vazguijarro@gmail.com\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+    return @mail($email, '=?UTF-8?B?' . base64_encode($subject) . '?=', str_replace("\n", "\r\n", $body), $headers);
+}
+
+function promo_stars(int $n, string $label): string {
+    $s = '<span class="rstars" role="img" aria-label="' . h($label) . '">';
+    for ($i = 1; $i <= 5; $i++) $s .= '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"' . ($i <= $n ? ' class="on"' : '') . '><path d="m12 2.8 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7l-5.9 3.1 1.2-6.5L2.5 9.7l6.6-.9z"/></svg>';
+    return $s . '</span>';
+}
+
+/** Página con la cabecera y el estilo de la web de Órbita. $body se inserta tal cual (ya escapado). */
+function promo_page(string $lc, string $page, string $title, string $body, int $status = 200): void {
+    http_response_code($status);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('Referrer-Policy: no-referrer');
+    header('X-Robots-Tag: noindex, nofollow');
+    $L = site_section($lc, 'orbita');
+    echo '<!doctype html><html lang="' . h(site_html_lang($lc)) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . h($title) . ' · Órbita</title>'
+        . '<link rel="icon" href="' . PROMO_BASE . '/assets/orbita.webp"><link rel="stylesheet" href="' . PROMO_BASE . '/assets/orbita.css"><link rel="stylesheet" href="' . PROMO_BASE . '/assets/promo.css"></head><body>'
+        . '<header><a class="brand" href="' . h(promo_url($lc, '')) . '"><img src="' . PROMO_BASE . '/assets/orbita.webp" alt="">Órbita</a><nav><details class="langsel"><summary aria-label="Idioma / Language">' . site_flag($lc) . '<span>' . h(SITE_LANGS[$lc]) . '</span></summary><ul>';
+    $qs = isset($_GET['r']) && is_string($_GET['r']) && preg_match('/^[0-9a-f]{32}$/D', $_GET['r']) ? '?r=' . $_GET['r'] : '';
+    foreach (SITE_LANGS as $k => $nm) echo '<li><a href="' . h(promo_url($k, $page, $qs)) . '" hreflang="' . h($k) . '"' . ($k === $lc ? ' aria-current="true"' : '') . '>' . site_flag($k) . '<span>' . h($nm) . '</span></a></li>';
+    echo '</ul></details></nav></header><main class="promo">' . $body . '</main>'
+        . '<footer><a href="' . h(promo_url($lc, '')) . '" class="brand"><img alt="" src="' . PROMO_BASE . '/assets/orbita.webp">Órbita</a><span>© 2026 David Vaz Guijarro</span><a href="' . h(promo_url($lc, 'privacidad')) . '">' . h((string)($L['foot_privacy'] ?? '')) . '</a></footer></body></html>';
+}
+
+function promo_lang(): string {
+    $c = (string)($_GET['lang'] ?? 'es');
+    return isset(SITE_LANGS[$c]) ? $c : 'es';
+}
+
+/** Reseñas aprobadas para la landing. */
+function promo_approved_reviews(int $limit = 12): array {
+    try {
+        $cfg = orbita_config_path();
+        $dir = $cfg !== null ? dirname($cfg) : __DIR__ . '/data';
+        if (!is_file($dir . '/orbita-promo.sqlite')) return [];
+        return promo_db()->query("SELECT rating,title,body,name FROM reviews WHERE status='approved' ORDER BY updated DESC LIMIT " . (int)$limit)->fetchAll();
+    } catch (Throwable $e) { return []; }
+}

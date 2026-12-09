@@ -1,0 +1,15 @@
+.promo{width:min(560px,90%);margin:44px auto 70px}.promo h1{font-size:clamp(32px,5vw,44px);letter-spacing:-.04em;line-height:1.1;margin:0 0 14px}.promo p{color:#4a5070;margin:0 0 16px}
+.promo form{display:grid;gap:16px;margin:22px 0}.promo label{display:grid;gap:6px;font-weight:600;font-size:14px;color:#171831}
+.promo input,.promo textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #c9cbe3;border-radius:12px;background:#fff;color:#13162b;width:100%}
+.promo input:focus-visible,.promo textarea:focus-visible{outline:3px solid #2597ff;outline-offset:1px}
+.promo small{font-weight:400;color:#5a607e;font-size:13px}.promo .note{font-size:13px;color:#5a607e}.promo .err{color:#a12729;font-weight:600}
+.promo button.btn{justify-self:start;cursor:pointer}.promo .key{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;resize:none;background:#f3f2ff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rate{border:0;padding:0;margin:0}.rate legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{cursor:pointer;display:block;line-height:0}.stars svg,.rstars svg{fill:#d6d7ef;stroke:#b7b9d8;stroke-width:.6}
+.stars input:checked~label svg,.stars label:hover svg,.stars label:hover~label svg{fill:#f5b301;stroke:#d99a00}
+.stars input:focus-visible+label{outline:3px solid #2597ff;border-radius:6px}.sr{position:absolute;left:-9999px}
+.rstars{display:inline-flex;gap:1px;vertical-align:middle}.rstars svg.on{fill:#f5b301;stroke:#d99a00}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}.review{border:1px solid #dfe1ed;background:#fff;border-radius:16px;padding:22px;margin:0}
+.review h3{font-size:18px;margin:10px 0 8px;letter-spacing:-.02em}.review p{white-space:pre-line;color:#4a5070}.review cite{font-style:normal;font-size:14px;font-weight:600;color:#171831}

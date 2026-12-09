@@ -2,6 +2,7 @@
 declare(strict_types=1);
 // Web de Órbita: landing y privacidad en 14 idiomas. Textos en ../lang/<idioma>.json (sección "orbita").
 require dirname(__DIR__) . '/_site.php';
+require __DIR__ . '/promo.php';
 
 const ORBITA_BASE = '/proyectos/orbita';
 $code = (string)($_GET['lang'] ?? 'es');
@@ -53,7 +54,7 @@ if ($page === '') {
 if (!$notFound) echo site_ld(['@context' => 'https://schema.org', '@graph' => $graph]);
 ?>
 <link rel="icon" href="<?= ORBITA_BASE ?>/assets/orbita.webp">
-<link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/orbita.css"><link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/projects.css"></head>
+<link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/orbita.css"><link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/projects.css"><link rel="stylesheet" href="<?= ORBITA_BASE ?>/assets/promo.css"></head>
 <body>
 <?php
 $langsel = function () use ($code, $page): void { ?>
@@ -94,6 +95,11 @@ if ($page === 'privacidad'): ?>
 <article class="plan"><h3>Free</h3><div class="price"><?= h($money0(0)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['free_l1','free_l2','free_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul></article></div>
 <div id="comparar" class="comparison"><table><thead><tr><th><?= h($f('cmp_feature')) ?></th><th>Pro</th><th><?= h($f('col_name')) ?></th><th>Free</th></tr></thead><tbody>
 <tr><th scope="row"><?= h($f('cmp_r1')) ?></th><td>∞</td><td>3</td><td>1</td></tr><tr><th scope="row"><?= h($f('cmp_r2')) ?></th><td>✓</td><td>✓</td><td>—</td></tr><tr><th scope="row"><?= h($f('cmp_r3')) ?></th><td>✓</td><td>—</td><td>—</td></tr><tr><th scope="row"><?= h($f('cmp_r4')) ?></th><td>✓</td><td>—</td><td>—</td></tr></tbody></table></div></section>
+<?php $rvs = promo_approved_reviews(); if ($rvs): $PR = site_section($code, 'promo'); ?>
+<section class="section" id="opiniones"><h2><?= h((string)($PR['rv_h2'] ?? '')) ?></h2><p><?= h((string)($PR['rv_note'] ?? '')) ?></p><div class="reviews">
+<?php foreach ($rvs as $rv): ?><figure class="review"><?= promo_stars((int)$rv['rating'], str_replace('{n}', (string)(int)$rv['rating'], (string)($PR['v_stars'] ?? ''))) ?><h3><?= h((string)$rv['title']) ?></h3><p><?= h((string)$rv['body']) ?></p><cite><?= h($rv['name'] !== '' ? (string)$rv['name'] : (string)($PR['rv_anon'] ?? '')) ?></cite></figure>
+<?php endforeach; ?></div></section>
+<?php endif; ?>
 <section class="section faq" id="preguntas"><h2><?= h($f('faq_h2')) ?></h2><div>
 <?php for ($i = 1; $i <= 7; $i++): ?><details><summary><?= h($f("q$i")) ?></summary><p<?= $i === 2 ? ' id="install"' : '' ?>><?= h($f("a$i")) ?></p></details>
 <?php endfor; ?></div></section>

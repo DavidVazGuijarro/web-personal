@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/orbita/orbita-license.php';
 require dirname(__DIR__) . '/zarpaftp/lib.php';
+require dirname(__DIR__) . '/orbita/promo-db.php';
 
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Madrid');
@@ -30,7 +31,8 @@ if (!is_array($c)) $c = [];
 $zc = cfg();
 $hash = (string)($c['admin_hash'] ?? '') !== '' ? (string)$c['admin_hash'] : (string)($zc['admin_hash'] ?? '');
 $self = strtok((string)($_SERVER['REQUEST_URI'] ?? 'index.php'), '?');
-$tab = ($_GET['s'] ?? '') === 'zarpaftp' ? 'zarpaftp' : 'orbita';
+$tabQ = (string)($_GET['s'] ?? '');
+$tab = in_array($tabQ, ['zarpaftp', 'promo'], true) ? $tabQ : 'orbita';
 
 /** Máximo 5 fallos de acceso cada 15 minutos por IP. */
 function adminLocked(bool $record = false): bool {
@@ -102,7 +104,7 @@ if (empty($_SESSION['admin'])) {
             session_regenerate_id(true);
             $_SESSION['admin'] = true;
             $_SESSION['csrf'] = bin2hex(random_bytes(24));
-            header('Location: ' . $self . ($tab === 'zarpaftp' ? '?s=zarpaftp' : ''), true, 303); exit;
+            header('Location: ' . $self . ($tab !== 'orbita' ? '?s=' . $tab : ''), true, 303); exit;
         } else {
             adminLocked(true);
             usleep(400000);
@@ -111,7 +113,7 @@ if (empty($_SESSION['admin'])) {
     }
     adminPage('Acceso', '<div class="card box"><h1>Panel de proyectos</h1><p class="muted">Acceso privado.</p>' .
         ($error !== '' ? '<p class="err" role="alert">' . $H($error) . '</p>' : '') .
-        '<form method="post" action="' . $H($self . ($tab === 'zarpaftp' ? '?s=zarpaftp' : '')) . '"><input type="hidden" name="csrf" value="' . $H($_SESSION['csrf']) . '"><input type="hidden" name="action" value="login">
+        '<form method="post" action="' . $H($self . ($tab !== 'orbita' ? '?s=' . $tab : '')) . '"><input type="hidden" name="csrf" value="' . $H($_SESSION['csrf']) . '"><input type="hidden" name="action" value="login">
 <label>Contraseña<input type="password" name="password" required autofocus autocomplete="current-password"></label><button>Entrar</button></form></div>');
     exit;
 }
@@ -160,7 +162,73 @@ if ($post && $csrfOk && ($_POST['action'] ?? '') === 'hash' && strlen((string)($
 $hashOut = $hashLine !== '' ? '<p class="okmsg">Sustituye la línea admin_hash de orbita-private.php por esta:</p><code>\'admin_hash\' =&gt; \'' . $H(str_replace("'", "\\'", $hashLine)) . '\',</code>' : '';
 
 $logout = '<form method="post" action="' . $H($self) . '">' . $csrfField . '<input type="hidden" name="action" value="logout"><button class="btn alt">Salir</button></form>';
-$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a></div>';
+$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a><a class="btn' . ($tab === 'promo' ? '' : ' alt') . '" href="' . $H($self) . '?s=promo">Campañas y reseñas</a></div>';
+
+// ================================================================ CAMPAÑAS Y RESEÑAS
+if ($tab === 'promo') {
+    $pn = ''; $pe = '';
+    $db = null;
+    try { $db = promo_db(); } catch (Throwable $e) { $pe = 'No se puede abrir la base de datos (¿está activada la extensión pdo_sqlite y es escribible la carpeta de orbita-private.php?).'; }
+    if ($db !== null && $post && $csrfOk) {
+        $do = (string)($_POST['do'] ?? '');
+        if ($do === 'newcamp') {
+            $label = trim((string)($_POST['label'] ?? '')); $max = (int)($_POST['max'] ?? 0); $days = (int)($_POST['days'] ?? 0);
+            if ($label === '' || mb_strlen($label) > 80 || $max < 1 || $max > 10000 || $days < 1 || $days > 365) $pe = 'Revisa el nombre (hasta 80 caracteres), las plazas (1–10000) y los días (1–365).';
+            else { $code = promo_new_code(); $db->prepare('INSERT INTO campaigns(code,label,max_uses,expires,closed,created) VALUES(?,?,?,?,0,?)')->execute([$code, $label, $max, time() + $days * 86400, time()]); $pn = 'Campaña creada: ' . promo_code_fmt($code); }
+        } elseif ($do === 'camp') {
+            $db->prepare('UPDATE campaigns SET closed=? WHERE code=?')->execute([(int)($_POST['closed'] ?? 0) === 1 ? 1 : 0, promo_code_norm((string)($_POST['code'] ?? ''))]); $pn = 'Campaña actualizada.';
+        } elseif ($do === 'review') {
+            $st = (string)($_POST['status'] ?? '');
+            $rid = (int)($_POST['id'] ?? 0);
+            if ($st === 'delete') { $db->prepare('DELETE FROM reviews WHERE redemption=?')->execute([$rid]); $pn = 'Reseña eliminada.'; }
+            elseif (in_array($st, ['approved', 'hidden', 'pending'], true)) { $db->prepare('UPDATE reviews SET status=? WHERE redemption=?')->execute([$st, $rid]); $pn = 'Reseña actualizada.'; }
+        }
+    }
+    if ($db !== null && ($_GET['csv'] ?? '') === '1') {
+        $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
+        header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="orbita-canjes-' . date('Y-m-d') . '.csv"');
+        $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Fecha', 'Campaña', 'Correo', 'Dispositivo', 'Idioma', 'Valoración', 'Estado reseña'], ';');
+        foreach ($db->query('SELECT r.created,c.label,r.email,r.device,r.lang,v.rating,v.status FROM redemptions r LEFT JOIN campaigns c ON c.code=r.campaign LEFT JOIN reviews v ON v.redemption=r.id ORDER BY r.id DESC') as $r)
+            fputcsv($out, [date('Y-m-d H:i', (int)$r['created']), $safe($r['label']), $safe($r['email']), $r['device'], $r['lang'], $r['rating'], $r['status']], ';');
+        fclose($out); exit;
+    }
+    $body = '<div class="top"><div><h1>Panel de proyectos</h1><span class="muted">Campañas de licencias y reseñas de Órbita</span></div>' . $logout . '</div>' . $tabs;
+    if ($pn !== '') $body .= '<p class="okmsg" role="status">' . $H($pn) . '</p>';
+    if ($pe !== '') $body .= '<p class="err" role="alert">' . $H($pe) . '</p>';
+    if ($db !== null) {
+        $url = 'https://davidvazguijarro.es/proyectos/orbita/canjear';
+        $body .= '<h2>Nueva campaña</h2><div class="card"><p class="muted">Cada campaña genera un código largo y aleatorio. Quien lo use canjea una licencia Pro ligada a su Mac desde <a href="' . $H($url) . '" target="_blank" rel="noopener">' . $H($url) . '</a> (también existe en cada idioma, p. ej. <code>/en/canjear</code>).</p>
+<form method="post" action="?s=promo" class="row">' . $csrfField . '<input type="hidden" name="do" value="newcamp"><label>Nombre (p. ej. Reddit ES)<input name="label" maxlength="80" required></label><label>Plazas<input type="number" name="max" min="1" max="10000" value="20" required></label><label>Días de validez<input type="number" name="days" min="1" max="365" value="30" required></label><button>Crear campaña</button></form></div>';
+        $camps = $db->query('SELECT c.*, (SELECT COUNT(*) FROM redemptions r WHERE r.campaign=c.code) AS used FROM campaigns c ORDER BY created DESC')->fetchAll();
+        $body .= '<h2>Campañas</h2><div class="wrap"><table><thead><tr><th>Nombre</th><th>Código</th><th>Usadas</th><th>Caduca</th><th>Estado</th><th></th></tr></thead><tbody>';
+        foreach ($camps as $c2) {
+            $exp = (int)$c2['expires']; $open = (int)$c2['closed'] === 0 && $exp >= time() && (int)$c2['used'] < (int)$c2['max_uses'];
+            $body .= '<tr><td>' . $H($c2['label']) . '</td><td><code>' . $H(promo_code_fmt($c2['code'])) . '</code></td><td>' . (int)$c2['used'] . ' / ' . (int)$c2['max_uses'] . '</td><td>' . $H(date('d/m/Y', $exp)) . '</td><td><span class="tag ' . ($open ? 'paid' : 'refunded') . '">' . ($open ? 'Abierta' : ((int)$c2['closed'] ? 'Cerrada' : ($exp < time() ? 'Caducada' : 'Completa'))) . '</span></td>'
+                . '<td><form method="post" action="?s=promo">' . $csrfField . '<input type="hidden" name="do" value="camp"><input type="hidden" name="code" value="' . $H($c2['code']) . '"><input type="hidden" name="closed" value="' . ((int)$c2['closed'] ? 0 : 1) . '"><button class="alt">' . ((int)$c2['closed'] ? 'Reabrir' : 'Cerrar') . '</button></form></td></tr>';
+        }
+        if (!$camps) $body .= '<tr><td colspan="6" class="muted">Aún no hay campañas.</td></tr>';
+        $body .= '</tbody></table></div>';
+        $reds = $db->query('SELECT r.*, c.label, v.rating, v.status AS vstatus FROM redemptions r LEFT JOIN campaigns c ON c.code=r.campaign LEFT JOIN reviews v ON v.redemption=r.id ORDER BY r.id DESC LIMIT 1000')->fetchAll();
+        $body .= '<h2>Registro de canjes</h2><p><a class="btn alt" href="?s=promo&amp;csv=1">Descargar CSV</a></p><div class="wrap"><table><thead><tr><th>Fecha</th><th>Campaña</th><th>Correo</th><th>Dispositivo</th><th>Idioma</th><th>Reseña</th></tr></thead><tbody>';
+        $stl = ['pending' => 'Pendiente', 'approved' => 'Visible', 'hidden' => 'Oculta'];
+        foreach ($reds as $r) $body .= '<tr><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H((string)$r['label']) . '</td><td>' . $H($r['email']) . '</td><td><small>' . $H($r['device']) . '</small></td><td>' . $H($r['lang']) . '</td><td>' . ($r['rating'] !== null ? (int)$r['rating'] . ' / 5 · ' . $H($stl[$r['vstatus']] ?? '') : '<span class="muted">—</span>') . '</td></tr>';
+        if (!$reds) $body .= '<tr><td colspan="6" class="muted">Todavía nadie ha canjeado una licencia.</td></tr>';
+        $body .= '</tbody></table></div>';
+        $revs = $db->query('SELECT v.*, r.email FROM reviews v JOIN redemptions r ON r.id=v.redemption ORDER BY CASE v.status WHEN \'pending\' THEN 0 WHEN \'approved\' THEN 1 ELSE 2 END, v.updated DESC')->fetchAll();
+        $body .= '<h2>Reseñas</h2><p class="muted">Solo se muestran en la web de Órbita las marcadas como visibles. Si alguien edita una reseña, vuelve a quedar pendiente.</p><div class="wrap"><table><thead><tr><th>Valoración</th><th>Reseña</th><th>Estado</th><th></th></tr></thead><tbody>';
+        foreach ($revs as $v) {
+            $acts = '';
+            foreach (['approved' => 'Mostrar', 'hidden' => 'Ocultar', 'delete' => 'Eliminar'] as $k => $lbl) if ($k !== $v['status'])
+                $acts .= '<form method="post" action="?s=promo" style="display:inline">' . $csrfField . '<input type="hidden" name="do" value="review"><input type="hidden" name="id" value="' . (int)$v['redemption'] . '"><input type="hidden" name="status" value="' . $k . '"><button class="alt" style="padding:6px 10px;margin:2px">' . $lbl . '</button></form>';
+            $body .= '<tr><td>' . str_repeat('★', (int)$v['rating']) . str_repeat('☆', 5 - (int)$v['rating']) . '</td><td><strong>' . $H($v['title']) . '</strong><br>' . nl2br($H($v['body'])) . '<br><small class="muted">' . $H($v['name'] !== '' ? $v['name'] : 'Anónimo') . ' · ' . $H($v['email']) . '</small></td><td><span class="tag ' . ($v['status'] === 'approved' ? 'paid' : ($v['status'] === 'hidden' ? 'refunded' : 'unverified')) . '">' . $H($stl[$v['status']] ?? $v['status']) . '</span></td><td>' . $acts . '</td></tr>';
+        }
+        if (!$revs) $body .= '<tr><td colspan="4" class="muted">Todavía no hay reseñas.</td></tr>';
+        $body .= '</tbody></table></div>';
+    }
+    adminPage('Campañas y reseñas', $body);
+    exit;
+}
 
 // ================================================================ ZARPAFTP
 if ($tab === 'zarpaftp') {
