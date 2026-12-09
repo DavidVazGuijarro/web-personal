@@ -73,14 +73,14 @@ $ctx = ['{min}' => $money(3), '{max}' => $money(500), '{pro}' => $money(12.99, 2
 $t = fn(string $k): string => strtr((string)($C[$k] ?? ''), $ctx);
 $stripeLocale = in_array($lang, ['ca', 'gl'], true) ? 'auto' : $lang; // Stripe no ofrece catalán ni gallego
 $orbitaHome = 'https://davidvazguijarro.es/proyectos/orbita/'.($lang === 'es' ? '' : $lang.'/');
-$supportPage = ($_GET['monthly'] ?? '') === '1';
+$supportPage = false; // Pro mensual y Colaborador ya no se venden; las URL antiguas con monthly=1 muestran la página normal
 $base = ORBITA_PAGE.'?lang='.$lang.($supportPage ? '&monthly=1' : '');
 $portal = (string)($c['portal_live'] ?? '');
 $monthlyEnabled = (bool)preg_match('~^https://billing[.]stripe[.]com/p/login/[A-Za-z0-9_]+$~D', $portal);
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $site = (string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin');
-    $plan = $_POST['plan'] ?? 'coffee';
+    $plan = $_POST['plan'] ?? 'pro';
     if ($plan === 'vida') $plan = 'pro';
     $raw = trim(str_replace(',', '.', (string)($_POST['custom'] ?? '')));
     if ($raw === '') $raw = (string)($_POST['amount'] ?? '');
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = $t('rate');
     } elseif ($plan === 'coffee' && ($cents < ORBITA_MIN_CENTS || $cents > ORBITA_MAX_CENTS)) {
         $error = $t('amount');
-    } elseif (!in_array($plan, ['pro','coffee','monthly'], true)) {
+    } elseif ($plan !== 'pro') {
         $error = $t('plan_unknown');
     } elseif ($plan === 'monthly' && (!$monthlyEnabled || !in_array($cents, ORBITA_MONTHLY_CENTS, true))) {
         $error = $t('monthly_off');
@@ -199,10 +199,6 @@ footer{margin-top:22px}.checks{list-style:none;padding:0}.ok{color:#17643e}.ko,#
 <?php else: $action = $h($base); ?>
 <div class="plans">
 <form class="card" id="vida" method="post" action="<?= $action ?>"><input type="hidden" name="plan" value="pro"><h2>Órbita Pro</h2><p class="price"><?= $h($money(12.99, 2)) ?></p><p><?= $t('pro_desc') ?></p><button class="pay"><?= $t('buy_pro') ?> · <?= $h($money(12.99, 2)) ?></button></form>
-<form class="card" id="monthly" method="post" action="<?= $action ?>"><input type="hidden" name="plan" value="monthly"><h2><?= $t('mo_h') ?></h2><p><?= $t('mo_desc') ?></p>
-<?php if ($monthlyEnabled): ?><p><label><?= $t('mo_label') ?> <select name="amount"><option value="3"><?= $h($money(3)) ?></option><option value="5"><?= $h($money(5)) ?></option><option value="10"><?= $h($money(10)) ?></option></select></label></p><button class="pay"><?= $t('continue') ?></button>
-<?php else: ?><p class="muted"><?= $t('mo_notyet') ?></p><?php endif; ?></form>
-<form class="card" id="colaborador" method="post" action="<?= $action ?>"><h2><?= $t('supporter') ?></h2><p><?= $t('sup_desc') ?></p><p><label><?= $t('sup_label') ?> (€) <input name="amount" type="number" min="3" max="500" step=".01" value="3" required></label></p><button class="pay"><?= $t('sup_cta') ?></button></form>
 </div>
 <?php endif; ?>
 <footer><a href="<?= $h($orbitaHome.'privacidad') ?>"><?= $t('privacy') ?></a><?php if ($monthlyEnabled): ?><a href="<?= $h($portal) ?>"><?= $t('manage') ?></a><?php endif; ?></footer>
