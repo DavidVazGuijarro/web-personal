@@ -3,7 +3,7 @@ declare(strict_types=1);
 // Piezas comunes de la portada (/) y del listado (/proyectos/). No es accesible desde fuera.
 
 const SITE_URL = 'https://davidvazguijarro.es';
-const CONTACT_EMAIL = '';   // Opcional: si se rellena, aparece como enlace de contacto.
+const CONTACT_TO = 'vazguijarro@gmail.com';   // Destino del formulario de contacto.
 const SITE_LANGS = ['es' => 'Español', 'ca' => 'Català', 'en' => 'English'];
 
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
@@ -29,15 +29,25 @@ function site_strings(string $lang): array {
             'cta' => 'Ver proyectos',
             'about_h' => 'Quién soy',
             'about_p1' => 'Soy desarrollador y vivo en Badalona, cerca de Barcelona. Construyo aplicaciones nativas para macOS y proyectos web propios, y me ocupo del diseño, el código y el mantenimiento.',
-            'about_p2' => 'Me gustan las herramientas sencillas, rápidas y que respetan a quien las usa: sin anuncios ni seguimiento innecesario.',
-            'assoc_h' => 'Más allá del código',
-            'assoc_p' => 'Soy cofundador y presidente de la Associació Cultural Besòs Canalla, en Badalona.',
-            'assoc_cta' => 'Conocer la asociación',
+            'about_p2' => 'Trabajo sobre todo con PHP, SQLite y JavaScript sin frameworks, y despliego en hosting compartido: prefiero lo simple, rápido y fácil de mantener. En el Mac, con Swift y SwiftUI.',
+            'about_p3' => 'Entre mis proyectos hay un mapa de tráfico en tiempo real (Carreteras.live), una plataforma de álbumes de fotos y vídeos (Nestpic), una web para subir vídeos de drones con sus datos de vuelo, y una app con los tiempos de espera de los parques temáticos.',
+            'about_p4' => 'Fuera del código me gustan la electrónica con ESP32, la fotografía con dron, el rap y los parques temáticos, sobre todo PortAventura.',
+            'about_p5' => 'Me importa que las herramientas respeten a quien las usa: sin anuncios ni seguimiento innecesario.',
             'proj_h' => 'Proyectos', 'proj_all' => 'Todos los proyectos',
             'proj_lead' => 'Lo que estoy construyendo ahora mismo.',
             'zarpa_p' => 'Cliente SFTP, FTPS y FTP nativo para Mac. Rápido, claro y disponible en 14 idiomas.',
             'orbita_p' => 'Editor de código nativo para Mac con Git, SFTP y SQLite. Sin anuncios.',
-            'open' => 'Abrir', 'contact_h' => 'Contacto', 'contact_p' => 'Puedes escribirme por aquí:',
+            'open' => 'Abrir',
+            'contact_h' => 'Contacto', 'contact_p' => 'Puedes escribirme desde aquí:',
+            'f_name' => 'Nombre',
+            'f_email' => 'Correo electrónico',
+            'f_msg' => 'Mensaje',
+            'f_send' => 'Enviar mensaje',
+            'f_ok' => 'Gracias, mensaje enviado. Te responderé en cuanto pueda.',
+            'f_invalid' => 'Revisa los datos: necesito un nombre, un correo válido y un mensaje de al menos 10 caracteres.',
+            'f_wait' => 'Has enviado varios mensajes seguidos. Inténtalo de nuevo en unos minutos.',
+            'f_fail' => 'No he podido enviar el mensaje. Inténtalo de nuevo más tarde.',
+            'f_note' => 'Solo uso tu mensaje para responderte.',
             'meta_home' => 'David Vaz Guijarro, desarrollador en Badalona. Apps para Mac y proyectos web propios.',
             'meta_proj' => 'Proyectos de David Vaz Guijarro: ZarpaFTP y Órbita, apps nativas para Mac.',
             'rights' => '© 2026 David Vaz Guijarro',
@@ -51,15 +61,25 @@ function site_strings(string $lang): array {
             'cta' => 'Veure projectes',
             'about_h' => 'Qui soc',
             'about_p1' => 'Soc desenvolupador i visc a Badalona, a prop de Barcelona. Construeixo aplicacions natives per a macOS i projectes web propis, i m\'ocupo del disseny, el codi i el manteniment.',
-            'about_p2' => 'M\'agraden les eines senzilles, ràpides i que respecten qui les fa servir: sense anuncis ni seguiment innecessari.',
-            'assoc_h' => 'Més enllà del codi',
-            'assoc_p' => 'Soc cofundador i president de l\'Associació Cultural Besòs Canalla, a Badalona.',
-            'assoc_cta' => 'Conèixer l\'associació',
+            'about_p2' => 'Treballo sobretot amb PHP, SQLite i JavaScript sense frameworks, i desplego en allotjament compartit: prefereixo el que és simple, ràpid i fàcil de mantenir. Al Mac, amb Swift i SwiftUI.',
+            'about_p3' => 'Entre els meus projectes hi ha un mapa de trànsit en temps real (Carreteras.live), una plataforma d\'àlbums de fotos i vídeos (Nestpic), una web per pujar vídeos de drons amb les seves dades de vol, i una app amb els temps d\'espera dels parcs temàtics.',
+            'about_p4' => 'Fora del codi m\'agraden l\'electrònica amb ESP32, la fotografia amb dron, el rap i els parcs temàtics, sobretot PortAventura.',
+            'about_p5' => 'Em preocupa que les eines respectin qui les fa servir: sense anuncis ni seguiment innecessari.',
             'proj_h' => 'Projectes', 'proj_all' => 'Tots els projectes',
             'proj_lead' => 'El que estic construint ara mateix.',
             'zarpa_p' => 'Client SFTP, FTPS i FTP natiu per a Mac. Ràpid, clar i disponible en 14 idiomes.',
             'orbita_p' => 'Editor de codi natiu per a Mac amb Git, SFTP i SQLite. Sense anuncis.',
-            'open' => 'Obrir', 'contact_h' => 'Contacte', 'contact_p' => 'Pots escriure\'m per aquí:',
+            'open' => 'Obrir',
+            'contact_h' => 'Contacte', 'contact_p' => 'Pots escriure\'m des d\'aquí:',
+            'f_name' => 'Nom',
+            'f_email' => 'Correu electrònic',
+            'f_msg' => 'Missatge',
+            'f_send' => 'Envia el missatge',
+            'f_ok' => 'Gràcies, missatge enviat. Et respondré tan aviat com pugui.',
+            'f_invalid' => 'Revisa les dades: necessito un nom, un correu vàlid i un missatge d\'almenys 10 caràcters.',
+            'f_wait' => 'Has enviat diversos missatges seguits. Torna-ho a provar d\'aquí a uns minuts.',
+            'f_fail' => 'No he pogut enviar el missatge. Torna-ho a provar més tard.',
+            'f_note' => 'Només faig servir el teu missatge per respondre\'t.',
             'meta_home' => 'David Vaz Guijarro, desenvolupador a Badalona. Apps per a Mac i projectes web propis.',
             'meta_proj' => 'Projectes de David Vaz Guijarro: ZarpaFTP i Òrbita, apps natives per a Mac.',
             'rights' => '© 2026 David Vaz Guijarro',
@@ -73,15 +93,25 @@ function site_strings(string $lang): array {
             'cta' => 'See projects',
             'about_h' => 'About me',
             'about_p1' => 'I\'m a developer based in Badalona, near Barcelona. I build native macOS apps and web projects of my own, and I take care of the design, the code and the upkeep.',
-            'about_p2' => 'I like tools that are simple, fast and respectful of the people who use them: no ads and no needless tracking.',
-            'assoc_h' => 'Beyond code',
-            'assoc_p' => 'I\'m a co-founder and the president of Associació Cultural Besòs Canalla, in Badalona.',
-            'assoc_cta' => 'Visit the association',
+            'about_p2' => 'I mostly work with PHP, SQLite and vanilla JavaScript, and deploy to shared hosting: I prefer things that are simple, fast and easy to maintain. On the Mac, I use Swift and SwiftUI.',
+            'about_p3' => 'My projects include a real-time traffic map (Carreteras.live), a photo and video album platform (Nestpic), a site for uploading drone videos with their flight data, and an app that tracks queue times at theme parks.',
+            'about_p4' => 'Away from code I enjoy ESP32 electronics, drone photography, rap music and theme parks, especially PortAventura.',
+            'about_p5' => 'I care about tools that respect the people who use them: no ads and no needless tracking.',
             'proj_h' => 'Projects', 'proj_all' => 'All projects',
             'proj_lead' => 'What I\'m building right now.',
             'zarpa_p' => 'A native SFTP, FTPS and FTP client for Mac. Fast, clear and available in 14 languages.',
             'orbita_p' => 'A native code editor for Mac with Git, SFTP and SQLite. No ads.',
-            'open' => 'Open', 'contact_h' => 'Contact', 'contact_p' => 'You can reach me here:',
+            'open' => 'Open',
+            'contact_h' => 'Contact', 'contact_p' => 'You can write to me here:',
+            'f_name' => 'Name',
+            'f_email' => 'Email',
+            'f_msg' => 'Message',
+            'f_send' => 'Send message',
+            'f_ok' => 'Thanks, your message has been sent. I\'ll get back to you as soon as I can.',
+            'f_invalid' => 'Please check the form: I need a name, a valid email and a message of at least 10 characters.',
+            'f_wait' => 'You\'ve sent several messages in a row. Please try again in a few minutes.',
+            'f_fail' => 'I couldn\'t send the message. Please try again later.',
+            'f_note' => 'I only use your message to reply to you.',
             'meta_home' => 'David Vaz Guijarro, developer in Badalona. Mac apps and web projects of his own.',
             'meta_proj' => 'Projects by David Vaz Guijarro: ZarpaFTP and Órbita, native Mac apps.',
             'rights' => '© 2026 David Vaz Guijarro',
@@ -130,7 +160,77 @@ function site_project_cards(string $lang, array $S): void {
 
 function site_page_end(string $lang, array $S): void {
     ?></main>
-<footer><div class="wrap foot"><span><?= h($S['rights']) ?></span><span><a href="<?= h(site_url('/proyectos/', $lang)) ?>"><?= h($S['projects']) ?></a> · <a href="https://x.com/davidvaz1999" rel="noopener">X · @davidvaz1999</a></span></div></footer>
+<footer><div class="wrap foot"><span><?= h($S['rights']) ?></span><span><a href="<?= h(site_url('/proyectos/', $lang)) ?>"><?= h($S['projects']) ?></a> · <a class="xlink" href="https://x.com/davidvaz1999" rel="noopener" aria-label="X (@davidvaz1999)" title="@davidvaz1999"><?= site_x_icon() ?></a></span></div></footer>
 </body></html>
 <?php
+}
+
+/** Logo de X (SVG). */
+function site_x_icon(int $size = 18): string {
+    return '<svg viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5z"/></svg>';
+}
+
+// ---------------------------------------------------------------- Formulario de contacto
+
+function contact_key(): string {
+    return hash('sha256', __FILE__ . '|' . php_uname('n') . '|' . (string)@filesize(__FILE__));
+}
+
+/** Marca de tiempo firmada: sirve para descartar envíos instantáneos de bots. */
+function contact_token(): string {
+    $t = (string)time();
+    return $t . '.' . hash_hmac('sha256', $t, contact_key());
+}
+
+function contact_token_ok(string $tok): bool {
+    $p = explode('.', $tok, 2);
+    if (count($p) !== 2 || !ctype_digit($p[0])) return false;
+    if (!hash_equals(hash_hmac('sha256', $p[0], contact_key()), $p[1])) return false;
+    $age = time() - (int)$p[0];
+    return $age >= 3 && $age <= 7200;
+}
+
+/** Máximo 3 mensajes cada 10 minutos por dirección IP. */
+function contact_rate_ok(): bool {
+    $file = sys_get_temp_dir() . '/dv-contact-' . hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? '')) . '.json';
+    $now = time();
+    $hits = [];
+    $raw = @file_get_contents($file);
+    if ($raw !== false) { $d = json_decode($raw, true); if (is_array($d)) $hits = array_values(array_filter($d, fn($x) => is_int($x) && $now - $x < 600)); }
+    if (count($hits) >= 3) return false;
+    $hits[] = $now;
+    @file_put_contents($file, json_encode($hits), LOCK_EX);
+    return true;
+}
+
+/**
+ * Procesa el formulario si llega un POST. Devuelve estado ('', 'ok', 'invalid', 'wait', 'fail') y los valores enviados.
+ */
+function contact_handle(string $lang): array {
+    $r = ['status' => '', 'name' => '', 'email' => '', 'message' => ''];
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST['form'] ?? '') !== 'contact') return $r;
+
+    $line = fn($v, int $max): string => mb_substr(trim((string)preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)), 0, $max);
+    $r['name'] = $line($_POST['name'] ?? '', 100);
+    $r['email'] = $line($_POST['email'] ?? '', 150);
+    $r['message'] = mb_substr(trim((string)preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)($_POST['message'] ?? ''))), 0, 3000);
+
+    // Cebo para bots: este campo está oculto y debe llegar vacío.
+    if (trim((string)($_POST['website'] ?? '')) !== '') { $r['status'] = 'ok'; return $r; }
+    if (!contact_token_ok((string)($_POST['t'] ?? ''))) { $r['status'] = 'invalid'; return $r; }
+    if ($r['name'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($r['message']) < 10) { $r['status'] = 'invalid'; return $r; }
+    if (!contact_rate_ok()) { $r['status'] = 'wait'; return $r; }
+
+    $subject = '=?UTF-8?B?' . base64_encode('Contacto web: ' . $r['name']) . '?=';
+    $body = "Nombre: {$r['name']}\nCorreo: {$r['email']}\nIdioma de la web: {$lang}\n\n{$r['message']}\n";
+    $headers = implode("\r\n", [
+        'From: Web David Vaz <noreply@davidvazguijarro.es>',
+        'Reply-To: ' . $r['email'],
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+        'X-Mailer: PHP/' . PHP_VERSION,
+    ]);
+    $r['status'] = @mail(CONTACT_TO, $subject, $body, $headers) ? 'ok' : 'fail';
+    return $r;
 }

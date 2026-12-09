@@ -32,3 +32,19 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:
 .langsel li a{display:block;padding:7px 10px;border-radius:8px;color:var(--fg)}.langsel li a:hover{background:var(--alt);text-decoration:none}.langsel a[aria-current]{font-weight:700}
 @media(max-width:640px){nav>a{display:none}.hero{padding:72px 0 56px}section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard{transition:none}}
+
+.about p{max-width:680px}
+.contact{display:grid;gap:16px;margin-top:20px}
+.contact label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.contact input,.contact textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;width:100%}
+.contact input:focus,.contact textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+.contact textarea{resize:vertical;min-height:140px}
+.contact .send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.contact .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.contact .note{color:var(--mut);font-size:14px}
+.contact .xlink{margin-left:auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.xlink{display:inline-flex;align-items:center;color:var(--mut)}.xlink:hover{color:var(--fg);text-decoration:none}
+.notice{padding:14px 18px;border-radius:12px;border:1px solid var(--bd);margin:18px 0}
+.notice.ok{border-color:#1a9d5a;background:color-mix(in srgb,#1a9d5a 10%,transparent)}
+.notice.err{border-color:#d1432f;background:color-mix(in srgb,#d1432f 10%,transparent)}
