@@ -36,8 +36,8 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:
 .about p{max-width:680px}
 .contact{display:grid;gap:16px;margin-top:20px}
 .contact label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.contact input,.contact textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;width:100%}
-.contact input:focus,.contact textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+.contact input,.contact textarea,.contact select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;width:100%}
+.contact input:focus,.contact textarea:focus,.contact select:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
 .contact textarea{resize:vertical;min-height:140px}
 .contact .send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .contact .btn{border:0;cursor:pointer;font:inherit;font-weight:600}

@@ -39,6 +39,8 @@ function site_strings(string $lang): array {
             'orbita_p' => 'Editor de código nativo para Mac con Git, SFTP y SQLite. Sin anuncios.',
             'open' => 'Abrir',
             'contact_h' => 'Contacto', 'contact_p' => 'Puedes escribirme desde aquí:',
+            'f_reason' => 'Motivo',
+            'reasons' => ['general' => 'Consulta general', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Órbita', 'work' => 'Colaboración o trabajo', 'other' => 'Otro'],
             'f_name' => 'Nombre',
             'f_email' => 'Correo electrónico',
             'f_msg' => 'Mensaje',
@@ -71,6 +73,8 @@ function site_strings(string $lang): array {
             'orbita_p' => 'Editor de codi natiu per a Mac amb Git, SFTP i SQLite. Sense anuncis.',
             'open' => 'Obrir',
             'contact_h' => 'Contacte', 'contact_p' => 'Pots escriure\'m des d\'aquí:',
+            'f_reason' => 'Motiu',
+            'reasons' => ['general' => 'Consulta general', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Òrbita', 'work' => 'Col·laboració o feina', 'other' => 'Altre'],
             'f_name' => 'Nom',
             'f_email' => 'Correu electrònic',
             'f_msg' => 'Missatge',
@@ -103,6 +107,8 @@ function site_strings(string $lang): array {
             'orbita_p' => 'A native code editor for Mac with Git, SFTP and SQLite. No ads.',
             'open' => 'Open',
             'contact_h' => 'Contact', 'contact_p' => 'You can write to me here:',
+            'f_reason' => 'Reason',
+            'reasons' => ['general' => 'General enquiry', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Órbita', 'work' => 'Collaboration or work', 'other' => 'Other'],
             'f_name' => 'Name',
             'f_email' => 'Email',
             'f_msg' => 'Message',
@@ -207,10 +213,12 @@ function contact_rate_ok(): bool {
  * Procesa el formulario si llega un POST. Devuelve estado ('', 'ok', 'invalid', 'wait', 'fail') y los valores enviados.
  */
 function contact_handle(string $lang): array {
-    $r = ['status' => '', 'name' => '', 'email' => '', 'message' => ''];
+    $r = ['status' => '', 'reason' => 'general', 'name' => '', 'email' => '', 'message' => ''];
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST['form'] ?? '') !== 'contact') return $r;
 
     $line = fn($v, int $max): string => mb_substr(trim((string)preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)), 0, $max);
+    $reason = (string)($_POST['reason'] ?? 'general');
+    $r['reason'] = in_array($reason, ['general', 'zarpaftp', 'orbita', 'work', 'other'], true) ? $reason : 'general';
     $r['name'] = $line($_POST['name'] ?? '', 100);
     $r['email'] = $line($_POST['email'] ?? '', 150);
     $r['message'] = mb_substr(trim((string)preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)($_POST['message'] ?? ''))), 0, 3000);
@@ -221,8 +229,9 @@ function contact_handle(string $lang): array {
     if ($r['name'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($r['message']) < 10) { $r['status'] = 'invalid'; return $r; }
     if (!contact_rate_ok()) { $r['status'] = 'wait'; return $r; }
 
-    $subject = '=?UTF-8?B?' . base64_encode('Contacto web: ' . $r['name']) . '?=';
-    $body = "Nombre: {$r['name']}\nCorreo: {$r['email']}\nIdioma de la web: {$lang}\n\n{$r['message']}\n";
+    $label = ['general' => 'General', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Órbita', 'work' => 'Colaboración', 'other' => 'Otro'][$r['reason']];
+    $subject = '=?UTF-8?B?' . base64_encode('Contacto web [' . $label . ']: ' . $r['name']) . '?=';
+    $body = "Motivo: {$label}\nNombre: {$r['name']}\nCorreo: {$r['email']}\nIdioma de la web: {$lang}\n\n{$r['message']}\n";
     $headers = implode("\r\n", [
         'From: Web David Vaz <noreply@davidvazguijarro.es>',
         'Reply-To: ' . $r['email'],

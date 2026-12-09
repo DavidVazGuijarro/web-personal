@@ -39,6 +39,7 @@ site_page_start($lang, '/', $S['name'] . ' · ' . $S['role'], $S['meta_home'], $
 <form class="contact" method="post" action="<?= h(site_url('/', $lang)) ?>#contacto">
 <input type="hidden" name="form" value="contact"><input type="hidden" name="t" value="<?= h(contact_token()) ?>">
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label><?= h($S['f_reason']) ?><select name="reason"><?php foreach ($S['reasons'] as $k => $nm): ?><option value="<?= h($k) ?>"<?= $form['reason'] === $k ? ' selected' : '' ?>><?= h($nm) ?></option><?php endforeach; ?></select></label>
 <label><?= h($S['f_name']) ?><input type="text" name="name" maxlength="100" required autocomplete="name" value="<?= h($form['name']) ?>"></label>
 <label><?= h($S['f_email']) ?><input type="email" name="email" maxlength="150" required autocomplete="email" value="<?= h($form['email']) ?>"></label>
 <label><?= h($S['f_msg']) ?><textarea name="message" rows="6" maxlength="3000" required minlength="10"><?= h($form['message']) ?></textarea></label>
