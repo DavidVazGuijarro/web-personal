@@ -80,7 +80,7 @@
   "f3_h": "Deploy from the editor",
   "f3_p": "Preview HTML, PHP and Markdown. Open the built-in terminal or upload files via SFTP.",
   "p_h2": "Choose your edition.",
-  "p_intro": "Free is free. Pro is a one-time purchase ({pro}) or stays active with monthly support. Supporter is a one-time donation from {min}.",
+  "p_intro": "Free is free. Pro is a one-time purchase ({pro}).",
   "forever": "Lifetime",
   "pro_l1": "Unlimited projects and profiles",
   "pro_l2": "Local file history and project tasks",

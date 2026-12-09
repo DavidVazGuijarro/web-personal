@@ -80,7 +80,7 @@
   "f3_h": "Publica des de l'editor",
   "f3_p": "Previsualitza HTML, PHP i Markdown. Obre el terminal integrat o puja els fitxers al servidor per SFTP.",
   "p_h2": "Tria el teu nivell d'Órbita.",
-  "p_intro": "Free és gratuït. Pro es compra una vegada ({pro}) o es manté amb una aportació mensual. Col·laborador és una donació única des de {min}.",
+  "p_intro": "Free és gratuït. Pro es compra una sola vegada ({pro}).",
   "forever": "Per sempre",
   "pro_l1": "Projectes i perfils il·limitats",
   "pro_l2": "Historial local de fitxers i tasques per projecte",

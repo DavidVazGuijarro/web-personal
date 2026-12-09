@@ -65,3 +65,13 @@ function promo_approved_reviews(int $limit = 12): array {
         return promo_db()->query("SELECT rating,title,body,name FROM reviews WHERE status='approved' ORDER BY updated DESC LIMIT " . (int)$limit)->fetchAll();
     } catch (Throwable $e) { return []; }
 }
+
+/** ¿Hay alguna campaña abierta, sin caducar y con plazas? */
+function promo_campaign_active(): bool {
+    try {
+        $cfg = orbita_config_path();
+        $dir = $cfg !== null ? dirname($cfg) : __DIR__ . '/data';
+        if (!is_file($dir . '/orbita-promo.sqlite')) return false;
+        return (bool)promo_db()->query('SELECT 1 FROM campaigns c WHERE c.closed=0 AND c.expires>' . time() . ' AND (SELECT COUNT(*) FROM redemptions r WHERE r.campaign=c.code) < c.max_uses LIMIT 1')->fetchColumn();
+    } catch (Throwable $e) { return false; }
+}

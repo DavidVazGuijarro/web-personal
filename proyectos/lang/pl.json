@@ -80,7 +80,7 @@
   "f3_h": "Publikuj z edytora",
   "f3_p": "Wyświetlaj podgląd HTML, PHP i Markdown. Otwórz wbudowany terminal lub wyślij pliki na serwer przez SFTP.",
   "p_h2": "Wybierz swój poziom Órbity.",
-  "p_intro": "Free jest darmowe. Pro kupujesz raz ({pro}) lub utrzymujesz miesięczną wpłatą. Wspierający to jednorazowa darowizna od {min}.",
+  "p_intro": "Free jest bezpłatny. Pro kupujesz jednorazowo ({pro}).",
   "forever": "Na zawsze",
   "pro_l1": "Nieograniczona liczba projektów i profili",
   "pro_l2": "Lokalna historia plików i zadania w projekcie",

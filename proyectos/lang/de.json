@@ -80,7 +80,7 @@
   "f3_h": "Direkt aus dem Editor veröffentlichen",
   "f3_p": "Zeige HTML, PHP und Markdown in der Vorschau an. Öffne das integrierte Terminal oder lade deine Dateien per SFTP auf den Server hoch.",
   "p_h2": "Wähle deine Órbita-Stufe.",
-  "p_intro": "Free ist kostenlos. Pro kaufst du einmalig ({pro}) oder hältst es mit einem monatlichen Beitrag aktiv. Unterstützer ist eine einmalige Spende ab {min}.",
+  "p_intro": "Free ist kostenlos. Pro kaufst du einmalig ({pro}).",
   "forever": "Für immer",
   "pro_l1": "Unbegrenzt viele Projekte und Profile",
   "pro_l2": "Lokaler Dateiverlauf und Aufgaben pro Projekt",

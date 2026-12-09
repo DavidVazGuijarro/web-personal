@@ -80,7 +80,7 @@
   "f3_h": "Publica desde el editor",
   "f3_p": "Previsualiza HTML, PHP y Markdown. Abre la terminal integrada o sube tus archivos al servidor por SFTP.",
   "p_h2": "Elige tu nivel de Órbita.",
-  "p_intro": "Free es gratis. Pro se compra una vez ({pro}) o se mantiene con una aportación mensual. Colaborador es una donación única desde {min}.",
+  "p_intro": "Free es gratis. Pro se compra una sola vez ({pro}).",
   "forever": "Para siempre",
   "pro_l1": "Proyectos y perfiles ilimitados",
   "pro_l2": "Historial local de archivos y tareas por proyecto",

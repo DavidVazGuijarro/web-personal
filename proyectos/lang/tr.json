@@ -80,7 +80,7 @@
   "f3_h": "Düzenleyiciden yayınlayın",
   "f3_p": "HTML, PHP ve Markdown önizleyin. Yerleşik terminali açın veya dosyalarınızı SFTP ile sunucuya yükleyin.",
   "p_h2": "Órbita seviyenizi seçin.",
-  "p_intro": "Free ücretsizdir. Pro bir kez satın alınır ({pro}) veya aylık destekle sürdürülür. Destekçi, {min} tutarından başlayan tek seferlik bir bağıştır.",
+  "p_intro": "Free ücretsizdir. Pro tek seferlik satın alınır ({pro}).",
   "forever": "Sonsuza dek",
   "pro_l1": "Sınırsız proje ve profil",
   "pro_l2": "Yerel dosya geçmişi ve proje başına görevler",
