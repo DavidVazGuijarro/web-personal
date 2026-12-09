@@ -1,13 +1,15 @@
 Options -Indexes
+RewriteEngine On
 
-<IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set X-Frame-Options "DENY"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
-</IfModule>
+# Antiguas URLs estáticas -> nuevas
+RewriteRule ^privacidad\.html$ /proyectos/orbita/privacidad [R=301,L]
+RewriteRule ^en/privacy\.html$ /proyectos/orbita/en/privacidad [R=301,L]
+RewriteRule ^en/index\.html$ /proyectos/orbita/en/ [R=301,L]
+RewriteRule ^index\.html$ /proyectos/orbita/ [R=301,L]
 
-<FilesMatch "(^|/)(orbita-private\.php|orbita-license\.php|\.env|composer\.(json|lock))$">
-  Require all denied
-</FilesMatch>
+# /, /privacidad  y  /<idioma>/, /<idioma>/privacidad
+RewriteRule ^privacidad/?$ index.php?page=privacidad [L,QSA]
+RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [L,QSA]
+RewriteRule ^([a-z]{2})/privacidad/?$ index.php?lang=$1&page=privacidad [L,QSA]
+
+DirectoryIndex index.php

@@ -24,17 +24,21 @@ function site_url(string $path, string $lang): string {
     return $path . ($lang === 'es' ? '' : '?lang=' . $lang);
 }
 
-function site_strings(string $lang): array {
+/** Sección ('site', 'orbita'…) del JSON de un idioma, con español como respaldo para claves que falten. */
+function site_section(string $lang, string $section): array {
     static $cache = [];
-    if (!isset($cache[$lang])) {
-        $load = function (string $l): array {
+    $k = $section . ':' . $lang;
+    if (!isset($cache[$k])) {
+        $load = function (string $l) use ($section): array {
             $j = json_decode((string)@file_get_contents(__DIR__ . '/lang/' . $l . '.json'), true);
-            return is_array($j) && is_array($j['site'] ?? null) ? $j['site'] : [];
+            return is_array($j) && is_array($j[$section] ?? null) ? $j[$section] : [];
         };
-        $cache[$lang] = array_replace($load('es'), $lang === 'es' ? [] : $load($lang));
+        $cache[$k] = array_replace($load('es'), $lang === 'es' ? [] : $load($lang));
     }
-    return $cache[$lang];
+    return $cache[$k];
 }
+
+function site_strings(string $lang): array { return site_section($lang, 'site'); }
 
 /** Bandera del idioma (mismas banderas que la web de ZarpaFTP). */
 function site_flag(string $code): string {
