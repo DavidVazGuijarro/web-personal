@@ -17,10 +17,16 @@ if ($token === '' || strlen($token) < 24) out(503, ['ok' => false, 'error' => 'F
 if ($given === '' || !hash_equals($token, $given)) { usleep(400000); out(403, ['ok' => false, 'error' => 'Token no válido.']); }
 
 if (($_POST['producto'] ?? '') === 'zarpaftp') {
-    // Copia de seguridad privada de una compilación de ZarpaFTP (la sube su release.sh). No se ofrece al público.
+    // Copia de seguridad privada de una versión de ZarpaFTP (la sube su release.sh). No se ofrece al público.
+    if (($_POST['accion'] ?? '') === 'estado') {
+        $best = null;
+        foreach (promo_db()->query('SELECT version, build FROM zarpaftp_builds')->fetchAll() as $r)
+            if ($best === null || version_compare((string)$r['version'], (string)$best['version'], '>')) $best = $r;
+        out(200, ['ok' => true, 'mas_alta' => $best === null ? null : ['version' => (string)$best['version'], 'build' => (int)$best['build']]]);
+    }
     $f = $_FILES['file'] ?? null;
     if (!is_array($f) || (int)($f['error'] ?? 1) !== UPLOAD_ERR_OK) out(400, ['ok' => false, 'error' => 'No llegó el DMG (código ' . (int)($f['error'] ?? -1) . '; revisa upload_max_filesize del hosting).']);
-    $err = zbuild_add(promo_db(), (string)$f['tmp_name'], trim((string)($_POST['version'] ?? '')), (int)($_POST['build'] ?? 0), trim((string)($_POST['notes'] ?? '')));
+    $err = zbuild_add(promo_db(), (string)$f['tmp_name'], trim((string)($_POST['version'] ?? '')), (int)($_POST['build'] ?? 0), trim((string)($_POST['notes'] ?? '')), ($_POST['reemplazar'] ?? '') === '1');
     if ($err !== null) out(400, ['ok' => false, 'error' => $err]);
     out(200, ['ok' => true, 'copia' => 'zarpaftp', 'version' => trim((string)$_POST['version']), 'build' => (int)$_POST['build']]);
 }

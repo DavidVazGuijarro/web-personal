@@ -467,7 +467,7 @@ if ($tab === 'versiones') {
         if (!$rows) $body .= '<p class="muted">Todavía no has subido ninguna versión.</p>';
         $body .= '</div>';
         $zrows = $db->query('SELECT * FROM zarpaftp_builds ORDER BY id DESC')->fetchAll();
-        $body .= '<h2>ZarpaFTP · copias de seguridad (privadas)</h2><div class="card"><p class="muted">Cada vez que compilas con <code>release.sh</code> se guarda aquí el DMG, fuera de la raíz web. No se ofrece al público: solo se puede descargar desde este panel. Se conservan las últimas ' . ZBUILD_KEEP . '.</p></div><div class="vlist">';
+        $body .= '<h2>ZarpaFTP · copias de seguridad (privadas)</h2><div class="card"><p class="muted">Cada versión que compilas con <code>release.sh</code> guarda aquí su DMG, fuera de la raíz web; si repites una versión, la sustituye. No se ofrece al público: solo se puede descargar desde este panel. Se conservan las últimas ' . ZBUILD_KEEP . '.</p></div><div class="vlist">';
         foreach ($zrows as $z) {
             $zid = (int)$z['id']; $zok = is_file(zbuild_dir() . '/' . $z['file']);
             $zn = trim((string)$z['notes']);

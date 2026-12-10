@@ -70,7 +70,7 @@ function release_replace(PDO $db, int $id, string $tmp, int $build): ?string {
     return null;
 }
 
-/** Copias de seguridad privadas de cada compilación de ZarpaFTP: carpeta propia, fuera de la raíz web. Nunca se sirven al público. */
+/** Copias de seguridad privadas de cada versión de ZarpaFTP: carpeta propia, fuera de la raíz web. Nunca se sirven al público. */
 function zbuild_dir(): string {
     $cfg = orbita_config_path();
     $dir = ($cfg !== null ? dirname($cfg) : __DIR__ . '/data') . '/zarpaftp-builds';
@@ -81,21 +81,29 @@ function zbuild_dir(): string {
 
 const ZBUILD_KEEP = 60;   // se conservan las últimas 60 copias
 
-/** Guarda una compilación de ZarpaFTP (cada subida es una copia nueva, aunque repita versión). Devuelve null o el error. */
-function zbuild_add(PDO $db, string $tmp, string $version, int $build, string $notes): ?string {
+/** Guarda una compilación de ZarpaFTP (una copia por versión; con $replace sustituye la que ya exista de esa versión). Devuelve null o el error. */
+function zbuild_add(PDO $db, string $tmp, string $version, int $build, string $notes, bool $replace = false): ?string {
     if (!release_version_ok($version)) return 'Versión no válida (usa el formato 1.0.1).';
     if ($build < 1 || $build > 999999) return 'El número de compilación debe estar entre 1 y 999999.';
     if (mb_strlen($notes) > 6000) $notes = mb_substr($notes, 0, 6000);
     if (!release_is_dmg($tmp)) return 'El archivo no parece un DMG comprimido válido.';
+    $q = $db->prepare('SELECT id,file FROM zarpaftp_builds WHERE version=?'); $q->execute([$version]); $old = $q->fetch();
+    if (is_array($old) && !$replace) return "La versión $version ya existe. Para sustituirla, confirma la sustitución al publicar.";
     $file = sprintf('ZarpaFTP-%s-b%d-%s.dmg', $version, $build, gmdate('Ymd-His'));
     $dest = zbuild_dir() . '/' . $file;
     if (!@move_uploaded_file($tmp, $dest) && !@rename($tmp, $dest)) return 'No se pudo guardar el archivo (¿es escribible la carpeta de orbita-private.php?).';
     @chmod($dest, 0640);
-    $db->prepare('INSERT INTO zarpaftp_builds(version,build,notes,file,size,md5,sha256,created) VALUES(?,?,?,?,?,?,?,?)')
-       ->execute([$version, $build, $notes, $file, (int)filesize($dest), (string)hash_file('md5', $dest), (string)hash_file('sha256', $dest), time()]);
+    $vals = [$build, $notes, $file, (int)filesize($dest), (string)hash_file('md5', $dest), (string)hash_file('sha256', $dest), time()];
+    if (is_array($old)) {
+        $db->prepare('UPDATE zarpaftp_builds SET build=?,notes=?,file=?,size=?,md5=?,sha256=?,created=? WHERE id=?')->execute([...$vals, (int)$old['id']]);
+        if ($old['file'] !== $file) @unlink(zbuild_dir() . '/' . $old['file']);
+    } else {
+        $db->prepare('INSERT INTO zarpaftp_builds(build,notes,file,size,md5,sha256,created,version) VALUES(?,?,?,?,?,?,?,?)')->execute([...$vals, $version]);
+    }
     // poda: se borran las más antiguas por encima del límite
-    $old = $db->query('SELECT id,file FROM zarpaftp_builds ORDER BY id DESC LIMIT -1 OFFSET ' . ZBUILD_KEEP)->fetchAll();
-    foreach ($old as $o) { @unlink(zbuild_dir() . '/' . $o['file']); $db->prepare('DELETE FROM zarpaftp_builds WHERE id=?')->execute([(int)$o['id']]); }
+    foreach ($db->query('SELECT id,file FROM zarpaftp_builds ORDER BY id DESC LIMIT -1 OFFSET ' . ZBUILD_KEEP)->fetchAll() as $o) {
+        @unlink(zbuild_dir() . '/' . $o['file']); $db->prepare('DELETE FROM zarpaftp_builds WHERE id=?')->execute([(int)$o['id']]);
+    }
     return null;
 }
 
