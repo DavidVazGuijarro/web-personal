@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Historial público de versiones de Órbita.
 require __DIR__ . '/promo.php';
-require __DIR__ . '/releases.php';
+require_once __DIR__ . '/releases.php';
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Madrid');
 $lc = promo_lang();

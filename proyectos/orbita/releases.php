@@ -97,19 +97,48 @@ function release_notes_from_post(array $post): string {
     return $out ? json_encode($out, JSON_UNESCAPED_UNICODE) : '';
 }
 
+/** Historial en archivo: primero el de GitHub (clave `changelog_url`, y `github_token` si el repo es privado; caché de 1 h), si no `changelog.json` local. */
+function release_file_entries(): array {
+    $cfgPath = orbita_config_path();
+    $cfg = $cfgPath !== null ? (array)(include $cfgPath) : [];
+    $raw = null;
+    $url = (string)($cfg['changelog_url'] ?? '');
+    if ($url !== '' && str_starts_with($url, 'https://')) {
+        $cache = ($cfgPath !== null ? dirname($cfgPath) : __DIR__ . '/data') . '/orbita-changelog-cache.json';
+        if (is_file($cache) && time() - (int)filemtime($cache) < 3600) $raw = (string)file_get_contents($cache);
+        else {
+            $hdr = "User-Agent: orbita-web\r\n" . (($t = (string)($cfg['github_token'] ?? '')) !== '' ? "Authorization: Bearer $t\r\n" : '');
+            $got = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 4, 'header' => $hdr]]));
+            if (is_string($got) && is_array(json_decode($got, true))) { $raw = $got; @file_put_contents($cache, $got); }
+            elseif (is_file($cache)) $raw = (string)file_get_contents($cache);   // GitHub no responde: se usa la última copia buena
+        }
+    }
+    if ($raw === null && is_file(__DIR__ . '/changelog.json')) $raw = (string)file_get_contents(__DIR__ . '/changelog.json');
+    $j = $raw !== null ? json_decode($raw, true) : null;
+    return is_array($j) ? array_values(array_filter($j, 'is_array')) : [];
+}
+
 /** Cambios de cada versión en el idioma pedido (si falta: inglés, luego español). Más nueva primero. */
 function release_changelog(string $lang, ?string $since = null): array {
-    $out = [];
+    $by = [];   // versión => [notas por idioma, fecha]
     try {
-        foreach (promo_db()->query('SELECT version,build,notes,created FROM releases ORDER BY created DESC, id DESC')->fetchAll() as $r) {
-            if ($since !== null && version_compare((string)$r['version'], $since, '<=')) continue;
-            $n = release_notes_parse((string)$r['notes']);
-            $pick = $n[$lang] ?? $n['en'] ?? $n['es'] ?? [];
-            $groups = [];
-            foreach (array_keys(RELEASE_KINDS) as $k) if (!empty($pick[$k]) && is_array($pick[$k])) $groups[$k] = array_values(array_map('strval', $pick[$k]));
-            if (!$groups) continue;
-            $out[] = ['version' => (string)$r['version'], 'date' => date('Y-m-d', (int)$r['created']), 'changes' => $groups];
-        }
-    } catch (Throwable $e) { return []; }
+        foreach (promo_db()->query('SELECT version,notes,created FROM releases')->fetchAll() as $r)
+            $by[(string)$r['version']] = ['n' => release_notes_parse((string)$r['notes']), 'd' => date('Y-m-d', (int)$r['created'])];
+    } catch (Throwable $e) { /* sin base de datos: solo el archivo */ }
+    foreach (release_file_entries() as $e) {
+        $v = (string)($e['version'] ?? '');
+        if (!release_version_ok($v)) continue;
+        $n = array_intersect_key($e, array_flip(array_keys(SITE_LANGS)));
+        if ($n) $by[$v] = ['n' => $n, 'd' => (string)($e['date'] ?? ($by[$v]['d'] ?? ''))];   // el archivo manda sobre el panel
+    }
+    uksort($by, fn($a, $b) => version_compare($b, $a));
+    $out = [];
+    foreach ($by as $v => $x) {
+        if ($since !== null && version_compare($v, $since, '<=')) continue;
+        $pick = $x['n'][$lang] ?? $x['n']['en'] ?? $x['n']['es'] ?? [];
+        $groups = [];
+        foreach (array_keys(RELEASE_KINDS) as $k) if (!empty($pick[$k]) && is_array($pick[$k])) $groups[$k] = array_values(array_map('strval', $pick[$k]));
+        if ($groups) $out[] = ['version' => $v, 'date' => $x['d'], 'changes' => $groups];
+    }
     return $out;
 }

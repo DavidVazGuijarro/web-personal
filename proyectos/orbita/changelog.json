@@ -1,0 +1,16 @@
+[
+  {
+    "version": "1.1.0",
+    "date": "2026-12-10",
+    "es": {
+      "added": ["Modo Básico y Experto: elige cuánto ves en Ajustes", "Emmet y snippets con Tab", "Ir a símbolo (⌘T) y autocompletado con los nombres del proyecto", "Commit desde la app", "Pestañas fijadas, arrastrables y reabrir la última cerrada (⇧⌘T)", "Abrir y editar archivos remotos"],
+      "improved": ["Reemplazar en proyecto con vista previa y selección por archivo"],
+      "fixed": ["Recuperación de documentos sin guardar tras un cierre inesperado"]
+    },
+    "en": {
+      "added": ["Basic and Expert modes: choose how much you see in Settings", "Emmet and Tab snippets", "Go to Symbol (⌘T) and completion with project names", "Commit from the app", "Pinned and draggable tabs, reopen the last closed one (⇧⌘T)", "Open and edit remote files"],
+      "improved": ["Replace in project with a preview and per-file selection"],
+      "fixed": ["Recovery of unsaved documents after an unexpected quit"]
+    }
+  }
+]
