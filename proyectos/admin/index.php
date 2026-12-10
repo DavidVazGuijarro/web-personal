@@ -354,6 +354,20 @@ if ($tab === 'promo') {
 if ($tab === 'versiones') {
     $vn = ''; $ve = '';
     $db = null;
+    if (isset($_GET['zdl'])) {   // descarga de una copia privada de ZarpaFTP (solo con la sesión del panel)
+        try {
+            $q = promo_db()->prepare('SELECT * FROM zarpaftp_builds WHERE id=?'); $q->execute([(int)$_GET['zdl']]); $zr = $q->fetch();
+            $zp = is_array($zr) ? zbuild_dir() . '/' . $zr['file'] : '';
+            if (is_array($zr) && is_file($zp)) {
+                header_remove('Content-Security-Policy');
+                header('Content-Type: application/x-apple-diskimage');
+                header('Content-Disposition: attachment; filename="' . $zr['file'] . '"');
+                header('Content-Length: ' . filesize($zp));
+                readfile($zp); exit;
+            }
+        } catch (Throwable $e) { /* se muestra la página con el aviso */ }
+        $ve = 'No se encuentra esa copia.';
+    }
     try { $db = promo_db(); } catch (Throwable $e) { $ve = 'No se puede abrir la base de datos (¿está activada la extensión pdo_sqlite y es escribible la carpeta de orbita-private.php?).'; }
     $upMax = (string)ini_get('upload_max_filesize'); $postMax = (string)ini_get('post_max_size');
     if ($post && !$_POST && !$_FILES && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) $ve = "El archivo supera el límite del servidor (upload_max_filesize = $upMax, post_max_size = $postMax). Aumenta esos valores en el hosting (PHP) y vuelve a intentarlo.";
@@ -390,6 +404,10 @@ if ($tab === 'versiones') {
             $db->beginTransaction(); $db->exec('UPDATE releases SET current=0');
             $db->prepare('UPDATE releases SET current=1 WHERE id=?')->execute([(int)($_POST['id'] ?? 0)]); $db->commit();
             $vn = 'Versión actual cambiada.';
+        } elseif ($do === 'zdelete') {
+            $q = $db->prepare('SELECT * FROM zarpaftp_builds WHERE id=?'); $q->execute([(int)($_POST['id'] ?? 0)]); $r = $q->fetch();
+            if (!$r) $ve = 'No existe esa copia.';
+            else { @unlink(zbuild_dir() . '/' . $r['file']); $db->prepare('DELETE FROM zarpaftp_builds WHERE id=?')->execute([(int)$r['id']]); $vn = 'Copia ' . $r['version'] . ' (compilación ' . $r['build'] . ') eliminada.'; }
         } elseif ($do === 'delete') {
             $q = $db->prepare('SELECT * FROM releases WHERE id=?'); $q->execute([(int)($_POST['id'] ?? 0)]); $r = $q->fetch();
             if (!$r) $ve = 'No existe esa versión.';
@@ -447,6 +465,20 @@ if ($tab === 'versiones') {
                 . '<div class="vacts">' . $acts . '</div><div class="vtools">' . $tools . '</div></article>';
         }
         if (!$rows) $body .= '<p class="muted">Todavía no has subido ninguna versión.</p>';
+        $body .= '</div>';
+        $zrows = $db->query('SELECT * FROM zarpaftp_builds ORDER BY id DESC')->fetchAll();
+        $body .= '<h2>ZarpaFTP · copias de seguridad (privadas)</h2><div class="card"><p class="muted">Cada vez que compilas con <code>release.sh</code> se guarda aquí el DMG, fuera de la raíz web. No se ofrece al público: solo se puede descargar desde este panel. Se conservan las últimas ' . ZBUILD_KEEP . '.</p></div><div class="vlist">';
+        foreach ($zrows as $z) {
+            $zid = (int)$z['id']; $zok = is_file(zbuild_dir() . '/' . $z['file']);
+            $zn = trim((string)$z['notes']);
+            $body .= '<article class="vcard"><header><h3>' . $H($z['version']) . '</h3><div class="vtags"><span class="tag">Compilación ' . (int)$z['build'] . '</span>' . ($zok ? '' : '<span class="tag refunded">Archivo no encontrado</span>') . '</div></header>'
+                . '<dl class="vmeta"><div><dt>Subida</dt><dd>' . $H(date('d/m/Y H:i', (int)$z['created'])) . '</dd></div><div><dt>Tamaño</dt><dd>' . $H(release_fmt_size((int)$z['size'])) . '</dd></div><div><dt>Archivo</dt><dd style="font-size:12px;word-break:break-all">' . $H($z['file']) . '</dd></div></dl>'
+                . '<div class="vacts">' . ($zok ? '<a class="btn" href="?s=versiones&amp;zdl=' . $zid . '">Descargar DMG</a>' : '')
+                . '<form method="post" action="?s=versiones" onsubmit="return confirm(\'¿Eliminar esta copia y su archivo?\')">' . $csrfField . '<input type="hidden" name="do" value="zdelete"><input type="hidden" name="id" value="' . $zid . '"><button class="alt danger">Eliminar</button></form></div>'
+                . '<div class="vtools">' . ($zn !== '' ? '<details><summary>Cambios (changelog)</summary><div class="vpanel"><pre style="white-space:pre-wrap;margin:0;font:13px/1.5 inherit">' . $H($zn) . '</pre></div></details>' : '')
+                . '<details><summary>Huellas del archivo</summary><div class="vpanel"><b>MD5</b><code>' . $H($z['md5']) . '</code><b>SHA-256</b><code>' . $H($z['sha256']) . '</code></div></details></div></article>';
+        }
+        if (!$zrows) $body .= '<p class="muted">Todavía no hay copias. Aparecerán al ejecutar release.sh de ZarpaFTP.</p>';
         $body .= '</div>';
         $body .= '<h2>Órbita · Mac App Store</h2><div class="card"><p class="muted">Cuando Órbita esté en la App Store, la propia app consulta a Apple si hay una versión nueva y avisa; no hace falta registrar nada aquí.</p></div>';
     }

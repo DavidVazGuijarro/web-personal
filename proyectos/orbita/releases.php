@@ -70,6 +70,35 @@ function release_replace(PDO $db, int $id, string $tmp, int $build): ?string {
     return null;
 }
 
+/** Copias de seguridad privadas de cada compilación de ZarpaFTP: carpeta propia, fuera de la raíz web. Nunca se sirven al público. */
+function zbuild_dir(): string {
+    $cfg = orbita_config_path();
+    $dir = ($cfg !== null ? dirname($cfg) : __DIR__ . '/data') . '/zarpaftp-builds';
+    if (!is_dir($dir)) @mkdir($dir, 0750, true);
+    if ($cfg === null && is_dir($dir) && !is_file($dir . '/.htaccess')) @file_put_contents($dir . '/.htaccess', "Require all denied\n");
+    return $dir;
+}
+
+const ZBUILD_KEEP = 60;   // se conservan las últimas 60 copias
+
+/** Guarda una compilación de ZarpaFTP (cada subida es una copia nueva, aunque repita versión). Devuelve null o el error. */
+function zbuild_add(PDO $db, string $tmp, string $version, int $build, string $notes): ?string {
+    if (!release_version_ok($version)) return 'Versión no válida (usa el formato 1.0.1).';
+    if ($build < 1 || $build > 999999) return 'El número de compilación debe estar entre 1 y 999999.';
+    if (mb_strlen($notes) > 6000) $notes = mb_substr($notes, 0, 6000);
+    if (!release_is_dmg($tmp)) return 'El archivo no parece un DMG comprimido válido.';
+    $file = sprintf('ZarpaFTP-%s-b%d-%s.dmg', $version, $build, gmdate('Ymd-His'));
+    $dest = zbuild_dir() . '/' . $file;
+    if (!@move_uploaded_file($tmp, $dest) && !@rename($tmp, $dest)) return 'No se pudo guardar el archivo (¿es escribible la carpeta de orbita-private.php?).';
+    @chmod($dest, 0640);
+    $db->prepare('INSERT INTO zarpaftp_builds(version,build,notes,file,size,md5,sha256,created) VALUES(?,?,?,?,?,?,?,?)')
+       ->execute([$version, $build, $notes, $file, (int)filesize($dest), (string)hash_file('md5', $dest), (string)hash_file('sha256', $dest), time()]);
+    // poda: se borran las más antiguas por encima del límite
+    $old = $db->query('SELECT id,file FROM zarpaftp_builds ORDER BY id DESC LIMIT -1 OFFSET ' . ZBUILD_KEEP)->fetchAll();
+    foreach ($old as $o) { @unlink(zbuild_dir() . '/' . $o['file']); $db->prepare('DELETE FROM zarpaftp_builds WHERE id=?')->execute([(int)$o['id']]); }
+    return null;
+}
+
 function release_fmt_size(int $b): string { return $b >= 1048576 ? number_format($b / 1048576, 1, ',', '.') . ' MB' : number_format($b / 1024, 0, ',', '.') . ' KB'; }
 
 const RELEASE_KINDS = ['added' => 'Añadido', 'improved' => 'Mejorado', 'fixed' => 'Corregido', 'removed' => 'Eliminado'];

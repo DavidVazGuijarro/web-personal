@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-// Publicación automática de una versión de Órbita desde release.sh (sin pasar por el panel).
+// Publicación automática de una versión de Órbita desde release.sh (sin pasar por el panel). Con producto=zarpaftp guarda una copia privada de ZarpaFTP.
 // Requiere la clave `release_token` en orbita-private.php. Sube el DMG, guarda la firma y las novedades y la marca como actual.
 require_once __DIR__ . '/releases.php';
 
@@ -15,6 +15,15 @@ $token = (string)($cfg['release_token'] ?? '');
 $given = (string)($_POST['token'] ?? '');
 if ($token === '' || strlen($token) < 24) out(503, ['ok' => false, 'error' => 'Falta release_token (mínimo 24 caracteres) en orbita-private.php.']);
 if ($given === '' || !hash_equals($token, $given)) { usleep(400000); out(403, ['ok' => false, 'error' => 'Token no válido.']); }
+
+if (($_POST['producto'] ?? '') === 'zarpaftp') {
+    // Copia de seguridad privada de una compilación de ZarpaFTP (la sube su release.sh). No se ofrece al público.
+    $f = $_FILES['file'] ?? null;
+    if (!is_array($f) || (int)($f['error'] ?? 1) !== UPLOAD_ERR_OK) out(400, ['ok' => false, 'error' => 'No llegó el DMG (código ' . (int)($f['error'] ?? -1) . '; revisa upload_max_filesize del hosting).']);
+    $err = zbuild_add(promo_db(), (string)$f['tmp_name'], trim((string)($_POST['version'] ?? '')), (int)($_POST['build'] ?? 0), trim((string)($_POST['notes'] ?? '')));
+    if ($err !== null) out(400, ['ok' => false, 'error' => $err]);
+    out(200, ['ok' => true, 'copia' => 'zarpaftp', 'version' => trim((string)$_POST['version']), 'build' => (int)$_POST['build']]);
+}
 
 if (($_POST['accion'] ?? '') === 'estado') {
     // Versión más alta publicada (la consulta release.sh antes de preguntar qué versión sacar).
