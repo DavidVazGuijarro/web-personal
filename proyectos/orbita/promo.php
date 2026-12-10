@@ -29,6 +29,29 @@ function promo_mail(string $email, string $subject, string $body): bool {
     return @mail($email, '=?UTF-8?B?' . base64_encode($subject) . '?=', str_replace("\n", "\r\n", $body), $headers);
 }
 
+/** Pide la reseña por correo, una sola vez, a quien canjeó una campaña hace 7 días o más y aún no ha escrito la suya.
+ *  Sin cron: lo llaman las apps al comprobar actualizaciones y el panel; como mucho una pasada por hora. */
+function promo_send_review_requests(int $limit = 15): int {
+    $stamp = sys_get_temp_dir() . '/orbita-review-mail-' . substr(hash('sha256', __DIR__), 0, 10) . '.stamp';
+    if (is_file($stamp) && time() - (int)@filemtime($stamp) < 3600) return 0;
+    @touch($stamp);
+    $sent = 0;
+    try {
+        $db = promo_db();
+        $rows = $db->query("SELECT r.* FROM redemptions r LEFT JOIN reviews v ON v.redemption=r.id WHERE r.source='campaign' AND r.asked=0 AND r.created<=" . (time() - 7 * 86400) . ' AND v.redemption IS NULL ORDER BY r.created LIMIT ' . (int)$limit)->fetchAll();
+        foreach ($rows as $r) {
+            $lc = isset(SITE_LANGS[(string)$r['lang']]) ? (string)$r['lang'] : 'es';
+            $P = site_section($lc, 'promo');
+            $link = 'https://davidvazguijarro.es' . promo_url($lc, 'resena', '?r=' . $r['token']);
+            if (promo_mail((string)$r['email'], (string)($P['rm_subject'] ?? ''), strtr((string)($P['rm_body'] ?? ''), ['{review}' => $link]))) {
+                $db->prepare('UPDATE redemptions SET asked=? WHERE id=?')->execute([time(), (int)$r['id']]);
+                $sent++;
+            }
+        }
+    } catch (Throwable $e) { /* se reintenta en la siguiente pasada */ }
+    return $sent;
+}
+
 function promo_stars(int $n, string $label): string {
     $s = '<span class="rstars" role="img" aria-label="' . h($label) . '">';
     for ($i = 1; $i <= 5; $i++) $s .= '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"' . ($i <= $n ? ' class="on"' : '') . '><path d="m12 2.8 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.7l-5.9 3.1 1.2-6.5L2.5 9.7l6.6-.9z"/></svg>';
@@ -103,11 +126,6 @@ function promo_zarpa_url(string $lang): ?string {
     $day = DateTimeImmutable::createFromFormat('!Y-m-d', (string)($c['launch_date'] ?? ''), new DateTimeZone('Europe/Madrid'));
     $launch = $day ? $day->getTimestamp() : false;
     if (!preg_match('~^https://apps[.]apple[.]com/[^?#]*id[0-9]+(?:[/?#]|$)~D', $store) || $launch === false || $launch > time()) return null;
-    $url = 'https://davidvazguijarro.es/proyectos/zarpaftp/';
-    // Solo los idiomas que ZarpaFTP ya tiene activos en su versión actual; si no, la portada en español.
-    $langs = json_decode((string)@file_get_contents($dir . '/data/languages.json'), true);
-    foreach (is_array($langs) ? $langs : [] as $l) {
-        if (($l['code'] ?? '') === $lang && $lang !== 'es' && version_compare((string)($c['version'] ?? '1.0.0'), (string)($l['since'] ?? '999'), '>=') && is_file($dir . '/lang/' . $lang . '.json')) $url .= $lang . '/';
-    }
+    $url = SITE_URL . site_zarpa_path($lang);
     return $url;
 }

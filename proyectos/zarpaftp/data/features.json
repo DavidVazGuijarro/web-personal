@@ -63,47 +63,47 @@
   {
    "id": "backup",
    "icon": "backup",
-   "since": "1.2.0"
+   "since": "1.0.0"
   },
   {
    "id": "monitor",
    "icon": "monitor",
-   "since": "1.2.0"
+   "since": "1.0.0"
   },
   {
    "id": "watch",
    "icon": "eye",
-   "since": "1.3.0"
+   "since": "1.0.0"
   },
   {
    "id": "search",
    "icon": "search",
-   "since": "1.3.0"
+   "since": "1.0.0"
   },
   {
    "id": "schedule",
    "icon": "gauge",
-   "since": "1.3.0"
+   "since": "1.0.0"
   },
   {
    "id": "deploy",
    "icon": "deploy",
-   "since": "1.4.0"
+   "since": "1.0.0"
   },
   {
    "id": "cloud",
    "icon": "backup",
-   "since": "1.5.0"
+   "since": "1.0.0"
   },
   {
    "id": "reports",
    "icon": "monitor",
-   "since": "1.5.0"
+   "since": "1.0.0"
   },
   {
    "id": "shortcuts",
    "icon": "gauge",
-   "since": "1.6.0"
+   "since": "1.0.0"
   }
  ],
  "faq": [
@@ -129,7 +129,7 @@
   },
   {
    "id": "backups",
-   "since": "1.2.0"
+   "since": "1.0.0"
   },
   {
    "id": "help",

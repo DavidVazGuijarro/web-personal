@@ -45,6 +45,9 @@
   "f_note": "Ik gebruik je bericht alleen om je te antwoorden.",
   "meta_home": "David Vaz Guijarro, ontwikkelaar in Badalona. Ik maak Mac-apps: Órbita, een code-editor voor PHP en HTML, en ZarpaFTP, een FTP- en SFTP-client.",
   "meta_proj": "Mac-apps van David Vaz Guijarro: Órbita (code-editor voor PHP, HTML, JavaScript) en ZarpaFTP (FTP-, SFTP- en FTPS-client).",
+  "nf_h": "Pagina niet gevonden",
+  "nf_p": "De pagina die je zoekt bestaat niet of is verplaatst.",
+  "nf_btn": "Terug naar home",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "Maandelijkse Pro-sleutels worden af en toe gecontroleerd bij de Órbita-server, die alleen de sleutel ontvangt (die identificeert het abonnement). Sleutels die zijn weggegeven om de app te testen, zijn gekoppeld aan een apparaatcode: een hash van de hardware-id van je Mac die je Mac niet verlaat, tenzij je hem naar de ontwikkelaar stuurt om een sleutel te ontvangen. Die sleutel bevat het e-mailadres dat je opgeeft.",
   "pv_h5": "Website",
   "pv_p5": "De website gebruikt geen advertentiecookies of trackingtools. De server kan technische logs tijdelijk bewaren en past een limiet per IP-adres toe bij het aanmaken van betaalsessies om misbruik te voorkomen.",
+  "pv_h6": "Gratis licenties en beoordelingen",
+  "pv_p6": "Als je een gratis licentie inwisselt, bewaren we je e-mailadres, de apparaatcode (een hash die alleen met Órbita werkt), de taal en de datum. We gebruiken die om de licentie te maken, je te helpen die terug te krijgen en je één keer per e-mail om een beoordeling te vragen, 7 dagen na het inwisselen. Je e-mailadres wordt nooit gepubliceerd of met derden gedeeld; een beoordeling toont alleen de naam die je kiest. Je kunt ons via het contact op deze pagina vragen je gegevens te verwijderen.",
   "pv_hc": "Contact",
   "pv_contact": "Neem voor privacyvragen contact op met",
   "pv_back": "Terug naar Órbita",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Wissel je Pro-licentie in",
-  "r_intro": "Voer de campagnecode, je e-mailadres en de apparaatcode van je Mac in. Je krijgt een Pro-sleutel zonder vervaldatum, gekoppeld aan die Mac.",
-  "r_code": "Campagnecode",
+  "r_intro": "Vul je e-mailadres en de apparaatcode van je Mac in. Heb je een campagnecode gekregen, voeg die dan toe; anders laat je het veld leeg. Je krijgt een Pro-sleutel zonder vervaldatum, gekoppeld aan die Mac.",
+  "r_code": "Campagnecode (optioneel)",
   "r_email": "E-mailadres",
   "r_device": "Apparaatcode",
   "r_hint": "Je vindt hem in Órbita onder Instellingen › Licentie.",
@@ -211,7 +216,9 @@
   "ok_mail": "We hebben hem ook per e-mail gestuurd.",
   "ok_review": "Als je het hebt uitgeprobeerd, horen we graag wat je ervan vindt.",
   "ok_review_btn": "Een review schrijven",
-  "priv": "We bewaren je e-mailadres en apparaatcode alleen om de licentie te maken en aan je review te koppelen. We publiceren je e-mailadres nooit.",
+  "priv": "We bewaren je e-mailadres en apparaatcode om je licentie te maken, je te helpen die terug te krijgen als je hem kwijtraakt en je één keer per e-mail om een beoordeling te vragen, 7 dagen nadat je hem hebt ingewisseld. We publiceren je e-mailadres nooit.",
+  "rm_subject": "Wat vind je van Órbita?",
+  "rm_body": "Hallo,\n\nEen week geleden heb je je Órbita Pro-licentie ingewisseld. Als je hem al hebt geprobeerd, vertel je ons dan wat je ervan vindt? Je eerlijke mening helpt ons enorm, goed of slecht:\n\n{review}\n\nDit is de enige e-mail van dit soort die we je sturen. Je e-mailadres wordt nooit gepubliceerd.\n\nDavid",
   "v_h1": "Jouw review van Órbita",
   "v_intro": "Bedankt voor het uitproberen van Órbita. Vertel ons eerlijk wat je ervan vindt.",
   "v_rating": "Beoordeling",
@@ -233,13 +240,17 @@
   "gift_top": "We geven {n} Pro-licenties voor het leven weg",
   "gift_p": "Wissel een campagnecode in en ontvang je Pro-licentie gratis, zonder betaling of kaart. Ze is gekoppeld aan je Mac en verloopt nooit.",
   "gift_btn": "Mijn gratis licentie inwisselen",
+  "gift_s1": "Installeer Órbita en open Instellingen › Licentie.",
+  "gift_s2": "Vul je e-mailadres in en klik op “Mijn gratis licentie ophalen”.",
+  "gift_s3": "Órbita activeert je Pro-licentie meteen en stuurt hem ook per e-mail. Liever via de website? Dan kun je hem ook hier inwisselen.",
   "gift_tag": "Gratis licenties",
   "in_h2": "Zo installeer je Órbita",
   "in_s1": "Open Orbita.dmg en sleep Órbita naar de map Programma’s.",
   "in_s2": "Open de app vanuit Programma’s. Meldt macOS dat de app niet kan worden gecontroleerd, ga dan naar Systeeminstellingen › Privacy en beveiliging, scrol naar de melding over Órbita en klik op ‘Open toch’.",
   "in_s3": "Op macOS 14 of ouder werkt ook klik met de rechtermuisknop › Open. Dit is alleen de eerste keer nodig: Órbita is nog niet genotariseerd door Apple.",
-  "in_vh": "Controleer je download",
+  "in_vh": "Controleer je download (optioneel)",
   "in_vp": "Vergelijk deze controlesommen met die van je kopie om te controleren dat het bestand niet is gewijzigd. In Terminal:",
-  "soon": "Binnenkort"
+  "soon": "Binnenkort",
+  "expected": "Verwachte releasedatum: 1 januari 2027"
  }
 }

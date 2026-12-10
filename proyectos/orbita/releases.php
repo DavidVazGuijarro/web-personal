@@ -37,7 +37,7 @@ function release_current(?PDO $db = null): ?array {
 function release_add(PDO $db, string $tmp, string $version, int $build, string $notes, bool $makeCurrent): ?string {
     if (!release_version_ok($version)) return 'Versión no válida (usa el formato 1.0.1).';
     if ($build < 1 || $build > 999999) return 'El número de compilación debe estar entre 1 y 999999.';
-    if (mb_strlen($notes) > 2000) return 'Las notas son demasiado largas (máximo 2000 caracteres).';
+    if (mb_strlen($notes) > 6000) return 'Las notas son demasiado largas.';
     if (!release_is_dmg($tmp)) return 'El archivo no parece un DMG comprimido válido (se espera el creado con make-dmg.sh).';
     $exists = $db->prepare('SELECT COUNT(*) FROM releases WHERE version=?'); $exists->execute([$version]);
     if ((int)$exists->fetchColumn() > 0) return "La versión $version ya existe. Elimínala antes de subirla otra vez.";
@@ -54,4 +54,62 @@ function release_add(PDO $db, string $tmp, string $version, int $build, string $
     return null;
 }
 
+/** Sustituye el DMG de una versión ya publicada (misma versión, notas, estado y contador de descargas). Devuelve null o el error. */
+function release_replace(PDO $db, int $id, string $tmp, int $build): ?string {
+    $q = $db->prepare('SELECT * FROM releases WHERE id=?'); $q->execute([$id]); $r = $q->fetch();
+    if (!is_array($r)) return 'No existe esa versión.';
+    if ($build < 1 || $build > 999999) return 'El número de compilación debe estar entre 1 y 999999.';
+    if (!release_is_dmg($tmp)) return 'El archivo no parece un DMG comprimido válido (se espera el creado con make-dmg.sh).';
+    $dest = release_dir() . '/' . $r['file'];
+    $part = $dest . '.part';
+    if (!@move_uploaded_file($tmp, $part) && !@rename($tmp, $part)) return 'No se pudo guardar el archivo (¿es escribible la carpeta de orbita-private.php?).';
+    @chmod($part, 0640);
+    if (!@rename($part, $dest)) { @unlink($part); return 'No se pudo sustituir el archivo anterior.'; }
+    $db->prepare('UPDATE releases SET build=?, size=?, md5=?, sha256=?, created=? WHERE id=?')
+       ->execute([$build, (int)filesize($dest), (string)hash_file('md5', $dest), (string)hash_file('sha256', $dest), time(), $id]);
+    return null;
+}
+
 function release_fmt_size(int $b): string { return $b >= 1048576 ? number_format($b / 1048576, 1, ',', '.') . ' MB' : number_format($b / 1024, 0, ',', '.') . ' KB'; }
+
+const RELEASE_KINDS = ['added' => 'Añadido', 'improved' => 'Mejorado', 'fixed' => 'Corregido', 'removed' => 'Eliminado'];
+
+/** Notas guardadas -> ['es'=>['added'=>[..],..],'en'=>..]. Admite el texto libre antiguo (se trata como «mejorado» en español). */
+function release_notes_parse(string $raw): array {
+    $raw = trim($raw);
+    if ($raw === '') return [];
+    $j = json_decode($raw, true);
+    if (is_array($j)) return $j;
+    return ['es' => ['improved' => [$raw]]];
+}
+
+/** Construye el JSON de notas desde los campos del formulario (una línea por entrada). Devuelve '' si no hay nada. */
+function release_notes_from_post(array $post): string {
+    $out = [];
+    foreach (['es', 'en'] as $lc) foreach (array_keys(RELEASE_KINDS) as $k) {
+        $lines = [];
+        foreach (preg_split('/\R/u', (string)($post["n_{$lc}_{$k}"] ?? '')) ?: [] as $l) {
+            $l = trim(preg_replace('/\s+/u', ' ', $l) ?? '');
+            if ($l !== '') $lines[] = mb_substr($l, 0, 240);
+        }
+        if ($lines) $out[$lc][$k] = array_slice($lines, 0, 30);
+    }
+    return $out ? json_encode($out, JSON_UNESCAPED_UNICODE) : '';
+}
+
+/** Cambios de cada versión en el idioma pedido (si falta: inglés, luego español). Más nueva primero. */
+function release_changelog(string $lang, ?string $since = null): array {
+    $out = [];
+    try {
+        foreach (promo_db()->query('SELECT version,build,notes,created FROM releases ORDER BY created DESC, id DESC')->fetchAll() as $r) {
+            if ($since !== null && version_compare((string)$r['version'], $since, '<=')) continue;
+            $n = release_notes_parse((string)$r['notes']);
+            $pick = $n[$lang] ?? $n['en'] ?? $n['es'] ?? [];
+            $groups = [];
+            foreach (array_keys(RELEASE_KINDS) as $k) if (!empty($pick[$k]) && is_array($pick[$k])) $groups[$k] = array_values(array_map('strval', $pick[$k]));
+            if (!$groups) continue;
+            $out[] = ['version' => (string)$r['version'], 'date' => date('Y-m-d', (int)$r['created']), 'changes' => $groups];
+        }
+    } catch (Throwable $e) { return []; }
+    return $out;
+}

@@ -7,6 +7,7 @@ require dirname(__DIR__) . '/orbita/orbita-license.php';
 require dirname(__DIR__) . '/zarpaftp/lib.php';
 require dirname(__DIR__) . '/orbita/promo-db.php';
 require dirname(__DIR__) . '/orbita/releases.php';
+require dirname(__DIR__) . '/orbita/promo.php';
 
 ini_set('display_errors', '0');
 date_default_timezone_set('Europe/Madrid');
@@ -33,7 +34,7 @@ $zc = cfg();
 $hash = (string)($c['admin_hash'] ?? '') !== '' ? (string)$c['admin_hash'] : (string)($zc['admin_hash'] ?? '');
 $self = strtok((string)($_SERVER['REQUEST_URI'] ?? 'index.php'), '?');
 $tabQ = (string)($_GET['s'] ?? '');
-$tab = in_array($tabQ, ['zarpaftp', 'promo', 'versiones'], true) ? $tabQ : 'orbita';
+$tab = in_array($tabQ, ['zarpaftp', 'promo', 'versiones', 'licencias'], true) ? $tabQ : 'orbita';
 
 /** Máximo 5 fallos de acceso cada 15 minutos por IP. */
 function adminLocked(bool $record = false): bool {
@@ -127,13 +128,7 @@ $notice = ''; $noticeErr = '';
 if ($post && $csrfOk && $tab === 'zarpaftp') {
     $do = (string)($_POST['do'] ?? '');
     $changed = false;
-    if ($do === 'version') {
-        $v = trim((string)($_POST['version'] ?? ''));
-        if (ver_ok($v)) { $zc['version'] = $v; if (!in_array($v, $zc['versions'], true)) $zc['versions'][] = $v; $notice = "La web muestra ahora la versión $v."; $changed = true; } else $noticeErr = 'Versión no válida (usa el formato 1.2.0).';
-    } elseif ($do === 'addversion') {
-        $v = trim((string)($_POST['newversion'] ?? ''));
-        if (ver_ok($v)) { if (!in_array($v, $zc['versions'], true)) $zc['versions'][] = $v; $notice = "Versión $v añadida."; $changed = true; } else $noticeErr = 'Versión no válida (usa el formato 1.7.0).';
-    } elseif ($do === 'prices') {
+    if ($do === 'prices') {
         $date = trim((string)($_POST['launch_date'] ?? ''));
         if ($date !== '' && !launch_date($date)) $noticeErr = 'Introduce una fecha válida.';
         else { $zc['launch_date'] = $date; $notice = 'Fecha de lanzamiento guardada.'; $changed = true; }
@@ -154,7 +149,14 @@ if ($post && $csrfOk && $tab === 'orbita') {
     if (($_POST['action'] ?? '') === 'gift') {
         $gift = $extensions ? orbitaGiftLicense((string)($_POST['email'] ?? ''), (string)($_POST['device'] ?? ''), $secret) : null;
         if ($gift === null) $giftError = 'Revisa el correo y el código de dispositivo (32 caracteres hexadecimales) y que la clave secreta esté configurada.';
-        elseif (!empty($_POST['send'])) $giftMail = orbitaSendGiftMail((string)($_POST['email'] ?? ''), $gift) ? 'ok' : 'fail';
+        else {
+            // Queda anotada en el registro de licencias (pestaña Licencias), sin entrar en el reparto automático de peticiones de reseña.
+            try {
+                promo_db()->prepare("INSERT OR IGNORE INTO redemptions(campaign,email,device,license,token,lang,created,source) VALUES('MANUAL',?,?,?,?,'es',?,'manual')")
+                    ->execute([strtolower(trim((string)($_POST['email'] ?? ''))), (string)orbitaDeviceCode((string)($_POST['device'] ?? '')), $gift, bin2hex(random_bytes(16)), time()]);
+            } catch (Throwable $e) { /* el registro es opcional */ }
+            if (!empty($_POST['send'])) $giftMail = orbitaSendGiftMail((string)($_POST['email'] ?? ''), $gift) ? 'ok' : 'fail';
+        }
     }
 }
 if ($post && $csrfOk && ($_POST['action'] ?? '') === 'hash' && strlen((string)($_POST['password'] ?? '')) >= 12) {
@@ -163,9 +165,76 @@ if ($post && $csrfOk && ($_POST['action'] ?? '') === 'hash' && strlen((string)($
 $hashOut = $hashLine !== '' ? '<p class="okmsg">Sustituye la línea admin_hash de orbita-private.php por esta:</p><code>\'admin_hash\' =&gt; \'' . $H(str_replace("'", "\\'", $hashLine)) . '\',</code>' : '';
 
 $logout = '<form method="post" action="' . $H($self) . '">' . $csrfField . '<input type="hidden" name="action" value="logout"><button class="btn alt">Salir</button></form>';
-$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a><a class="btn' . ($tab === 'promo' ? '' : ' alt') . '" href="' . $H($self) . '?s=promo">Campañas y reseñas</a><a class="btn' . ($tab === 'versiones' ? '' : ' alt') . '" href="' . $H($self) . '?s=versiones">Versiones</a></div>';
+$tabs = '<div class="tabs"><a class="btn' . ($tab === 'orbita' ? '' : ' alt') . '" href="' . $H($self) . '">Órbita</a><a class="btn' . ($tab === 'zarpaftp' ? '' : ' alt') . '" href="' . $H($self) . '?s=zarpaftp">ZarpaFTP</a><a class="btn' . ($tab === 'promo' ? '' : ' alt') . '" href="' . $H($self) . '?s=promo">Campañas y reseñas</a><a class="btn' . ($tab === 'versiones' ? '' : ' alt') . '" href="' . $H($self) . '?s=versiones">Versiones</a><a class="btn' . ($tab === 'licencias' ? '' : ' alt') . '" href="' . $H($self) . '?s=licencias">Licencias</a></div>';
 
 // ================================================================ CAMPAÑAS Y RESEÑAS
+if ($tab === 'licencias') {
+    $ln = ''; $le = '';
+    $db = null;
+    try { $db = promo_db(); } catch (Throwable $e) { $le = 'No se puede abrir la base de datos (¿está activada la extensión pdo_sqlite y es escribible la carpeta de orbita-private.php?).'; }
+    if ($db !== null && $post && $csrfOk && (string)($_POST['do'] ?? '') === 'resend') {
+        $q0 = $db->prepare('SELECT * FROM redemptions WHERE id=?'); $q0->execute([(int)($_POST['id'] ?? 0)]); $r0 = $q0->fetch();
+        if (!$r0) $le = 'No existe ese canje.';
+        else {
+            $lc0 = isset(SITE_LANGS[(string)$r0['lang']]) ? (string)$r0['lang'] : 'es';
+            $P0 = site_section($lc0, 'promo');
+            $link0 = 'https://davidvazguijarro.es' . promo_url($lc0, 'resena', '?r=' . $r0['token']);
+            if (promo_mail((string)$r0['email'], (string)$P0['m_subject'], strtr((string)$P0['m_body'], ['{key}' => (string)$r0['license'], '{review}' => $link0]))) $ln = 'Clave reenviada a ' . $r0['email'] . '.';
+            else $le = 'No se ha podido enviar el correo (mail() ha fallado). Copia la clave y envíasela tú.';
+        }
+    }
+    $items = [];
+    if ($db !== null) {
+        foreach ($db->query('SELECT r.*, c.label FROM redemptions r LEFT JOIN campaigns c ON c.code=r.campaign ORDER BY r.id DESC')->fetchAll() as $r1) {
+            $items[] = ['created' => (int)$r1['created'], 'type' => $r1['source'] === 'manual' ? 'Regalo manual' : 'Regalo · ' . (string)$r1['label'], 'email' => (string)$r1['email'],
+                        'device' => (string)$r1['device'], 'key' => (string)$r1['license'], 'id' => (int)$r1['id'], 'resend' => $r1['source'] !== 'manual', 'ref' => ''];
+        }
+    }
+    $stripeNote = '';
+    if ($mode === null) $stripeNote = 'Las compras de Stripe no se muestran porque Stripe no está configurado en orbita-private.php.';
+    else {
+        $sessions = orbitaAdminSessions($mode);
+        if ($sessions === null) $stripeNote = 'No se han podido leer las compras de Stripe ahora mismo; recarga en un momento.';
+        else foreach ($sessions as $s) {
+            $r2 = orbitaAdminRow($s, $mode);
+            if ($r2 === null || $r2['key'] === null) continue;
+            $kn = ['pro' => 'Compra Pro', 'monthly' => 'Pro mensual (antigua)', 'coffee' => 'Colaborador (antiguo)'][$r2['kind']] ?? (string)$r2['kind'];
+            $items[] = ['created' => (int)$r2['created'], 'type' => $kn . ($r2['status'] !== 'paid' ? ' · ' . (['refunded' => 'devuelta', 'disputed' => 'disputada', 'unverified' => 'sin verificar'][$r2['status']] ?? $r2['status']) : ''),
+                        'email' => (string)$r2['email'], 'device' => '', 'key' => (string)$r2['key'], 'id' => 0, 'resend' => false, 'ref' => (string)$r2['id']];
+        }
+    }
+    usort($items, fn($a, $b) => $b['created'] <=> $a['created']);
+    $lq = trim((string)($_GET['q'] ?? ''));
+    if ($lq !== '') $items = array_values(array_filter($items, function ($i) use ($lq) {
+        foreach ([$i['email'], $i['device'], $i['key'], $i['ref'], $i['type']] as $f) if ($f !== '' && stripos($f, $lq) !== false) return true;
+        return false;
+    }));
+    if (($_GET['csv'] ?? '') === '1') {
+        $safe = fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="orbita-licencias-' . date('Y-m-d') . '.csv"');
+        $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['Fecha', 'Tipo', 'Correo', 'Dispositivo', 'Clave'], ';');
+        foreach ($items as $i) fputcsv($out, [date('Y-m-d H:i', $i['created']), $safe($i['type']), $safe($i['email']), $i['device'], $i['key']], ';');
+        fclose($out); exit;
+    }
+    $body = '<div class="top"><div><h1>Panel de proyectos</h1><span class="muted">Licencias de Órbita: compradas y regaladas</span></div>' . $logout . '</div>' . $tabs;
+    if ($ln !== '') $body .= '<p class="okmsg" role="status">' . $H($ln) . '</p>';
+    if ($le !== '') $body .= '<p class="err" role="alert">' . $H($le) . '</p>';
+    if ($stripeNote !== '') $body .= '<p class="muted">' . $H($stripeNote) . '</p>';
+    $body .= '<form class="filters" method="get" action="' . $H($self) . '"><input type="hidden" name="s" value="licencias"><label>Buscar por correo, dispositivo, clave o sesión<input name="q" value="' . $H($lq) . '" maxlength="200"></label><button>Buscar</button> <a class="btn alt" href="' . $H($self) . '?s=licencias&amp;csv=1' . ($lq !== '' ? '&amp;q=' . rawurlencode($lq) : '') . '">Descargar CSV</a></form>
+<p class="muted">' . count($items) . ' licencias. Las compras llevan la clave que se calcula con tu clave secreta; las regaladas, la que se generó al canjear o al regalarla.</p>
+<div class="wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Correo</th><th>Dispositivo</th><th>Clave</th><th></th></tr></thead><tbody>';
+    foreach ($items as $i) {
+        $body .= '<tr><td>' . $H(date('d/m/Y H:i', $i['created'])) . '</td><td><span class="tag">' . $H($i['type']) . '</span></td><td>' . ($i['email'] !== '' ? $H($i['email']) : '<span class="muted">sin correo</span>') . ($i['ref'] !== '' ? '<br><small class="muted">' . $H($i['ref']) . '</small>' : '') . '</td><td>' . ($i['device'] !== '' ? '<small>' . $H($i['device']) . '</small>' : '<span class="muted">—</span>') . '</td><td><details><summary>Ver clave</summary><code style="word-break:break-all">' . $H($i['key']) . '</code></details></td><td>' .
+            ($i['resend'] ? '<form method="post" action="?s=licencias" onsubmit="return confirm(\'¿Reenviar la clave por correo?\')">' . $csrfField . '<input type="hidden" name="do" value="resend"><input type="hidden" name="id" value="' . (int)$i['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Reenviar por correo</button></form>' : '') . '</td></tr>';
+    }
+    if (!$items) $body .= '<tr><td colspan="6" class="muted">No hay licencias con este filtro.</td></tr>';
+    $body .= '</tbody></table></div>';
+    adminPage('Licencias', $body);
+    exit;
+}
+
 if ($tab === 'promo') {
     $pn = ''; $pe = '';
     $db = null;
@@ -178,6 +247,16 @@ if ($tab === 'promo') {
             else { $code = promo_new_code(); $db->prepare('INSERT INTO campaigns(code,label,max_uses,expires,closed,created) VALUES(?,?,?,?,0,?)')->execute([$code, $label, $max, time() + $days * 86400, time()]); $pn = 'Campaña creada: ' . promo_code_fmt($code); }
         } elseif ($do === 'camp') {
             $db->prepare('UPDATE campaigns SET closed=? WHERE code=?')->execute([(int)($_POST['closed'] ?? 0) === 1 ? 1 : 0, promo_code_norm((string)($_POST['code'] ?? ''))]); $pn = 'Campaña actualizada.';
+        } elseif ($do === 'delred') {
+            $rid = (int)($_POST['id'] ?? 0);
+            $db->prepare('DELETE FROM reviews WHERE redemption=?')->execute([$rid]);
+            $db->prepare('DELETE FROM redemptions WHERE id=?')->execute([$rid]);
+            $pn = 'Canje eliminado: ese correo y ese Mac pueden volver a canjear.';
+        } elseif ($do === 'delcamp') {
+            $cc = promo_code_norm((string)($_POST['code'] ?? ''));
+            $n = $db->prepare('SELECT COUNT(*) FROM redemptions WHERE campaign=?'); $n->execute([$cc]);
+            if ((int)$n->fetchColumn() > 0) $pe = 'Esa campaña tiene canjes. Elimina antes sus canjes en el registro (o déjala cerrada).';
+            else { $db->prepare('DELETE FROM campaigns WHERE code=?')->execute([$cc]); $pn = 'Campaña eliminada.'; }
         } elseif ($do === 'review') {
             $st = (string)($_POST['status'] ?? '');
             $rid = (int)($_POST['id'] ?? 0);
@@ -206,15 +285,15 @@ if ($tab === 'promo') {
         foreach ($camps as $c2) {
             $exp = (int)$c2['expires']; $open = (int)$c2['closed'] === 0 && $exp >= time() && (int)$c2['used'] < (int)$c2['max_uses'];
             $body .= '<tr><td>' . $H($c2['label']) . '</td><td><code>' . $H(promo_code_fmt($c2['code'])) . '</code></td><td>' . (int)$c2['used'] . ' / ' . (int)$c2['max_uses'] . '</td><td>' . $H(date('d/m/Y', $exp)) . '</td><td><span class="tag ' . ($open ? 'paid' : 'refunded') . '">' . ($open ? 'Abierta' : ((int)$c2['closed'] ? 'Cerrada' : ($exp < time() ? 'Caducada' : 'Completa'))) . '</span></td>'
-                . '<td><form method="post" action="?s=promo">' . $csrfField . '<input type="hidden" name="do" value="camp"><input type="hidden" name="code" value="' . $H($c2['code']) . '"><input type="hidden" name="closed" value="' . ((int)$c2['closed'] ? 0 : 1) . '"><button class="alt">' . ((int)$c2['closed'] ? 'Reabrir' : 'Cerrar') . '</button></form></td></tr>';
+                . '<td><form method="post" action="?s=promo">' . $csrfField . '<input type="hidden" name="do" value="camp"><input type="hidden" name="code" value="' . $H($c2['code']) . '"><input type="hidden" name="closed" value="' . ((int)$c2['closed'] ? 0 : 1) . '"><button class="alt">' . ((int)$c2['closed'] ? 'Reabrir' : 'Cerrar') . '</button></form> <form method="post" action="?s=promo" style="display:inline" onsubmit="return confirm(\'¿Eliminar esta campaña?\')">' . $csrfField . '<input type="hidden" name="do" value="delcamp"><input type="hidden" name="code" value="' . $H($c2['code']) . '"><button class="alt">Eliminar</button></form></td></tr>';
         }
         if (!$camps) $body .= '<tr><td colspan="6" class="muted">Aún no hay campañas.</td></tr>';
         $body .= '</tbody></table></div>';
         $reds = $db->query('SELECT r.*, c.label, v.rating, v.status AS vstatus FROM redemptions r LEFT JOIN campaigns c ON c.code=r.campaign LEFT JOIN reviews v ON v.redemption=r.id ORDER BY r.id DESC LIMIT 1000')->fetchAll();
-        $body .= '<h2>Registro de canjes</h2><p><a class="btn alt" href="?s=promo&amp;csv=1">Descargar CSV</a></p><div class="wrap"><table><thead><tr><th>Fecha</th><th>Campaña</th><th>Correo</th><th>Dispositivo</th><th>Idioma</th><th>Reseña</th></tr></thead><tbody>';
+        $body .= '<h2>Registro de canjes</h2><p><a class="btn alt" href="?s=promo&amp;csv=1">Descargar CSV</a></p><div class="wrap"><table><thead><tr><th>Fecha</th><th>Campaña</th><th>Correo</th><th>Dispositivo</th><th>Idioma</th><th>Reseña</th><th></th></tr></thead><tbody>';
         $stl = ['pending' => 'Pendiente', 'approved' => 'Visible', 'hidden' => 'Oculta'];
-        foreach ($reds as $r) $body .= '<tr><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H((string)$r['label']) . '</td><td>' . $H($r['email']) . '</td><td><small>' . $H($r['device']) . '</small></td><td>' . $H($r['lang']) . '</td><td>' . ($r['rating'] !== null ? (int)$r['rating'] . ' / 5 · ' . $H($stl[$r['vstatus']] ?? '') : '<span class="muted">—</span>') . '</td></tr>';
-        if (!$reds) $body .= '<tr><td colspan="6" class="muted">Todavía nadie ha canjeado una licencia.</td></tr>';
+        foreach ($reds as $r) $body .= '<tr><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H((string)$r['label']) . '</td><td>' . $H($r['email']) . '</td><td><small>' . $H($r['device']) . '</small></td><td>' . $H($r['lang']) . '</td><td>' . ($r['rating'] !== null ? (int)$r['rating'] . ' / 5 · ' . $H($stl[$r['vstatus']] ?? '') : '<span class="muted">—</span>') . '</td><td><form method="post" action="?s=promo" onsubmit="return confirm(\'¿Eliminar este canje y su reseña?\')">' . $csrfField . '<input type="hidden" name="do" value="delred"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Eliminar</button></form></td></tr>';
+        if (!$reds) $body .= '<tr><td colspan="7" class="muted">Todavía nadie ha canjeado una licencia.</td></tr>';
         $body .= '</tbody></table></div>';
         $revs = $db->query('SELECT v.*, r.email FROM reviews v JOIN redemptions r ON r.id=v.redemption ORDER BY CASE v.status WHEN \'pending\' THEN 0 WHEN \'approved\' THEN 1 ELSE 2 END, v.updated DESC')->fetchAll();
         $body .= '<h2>Reseñas</h2><p class="muted">Solo se muestran en la web de Órbita las marcadas como visibles. Si alguien edita una reseña, vuelve a quedar pendiente.</p><div class="wrap"><table><thead><tr><th>Valoración</th><th>Reseña</th><th>Estado</th><th></th></tr></thead><tbody>';
@@ -247,9 +326,21 @@ if ($tab === 'versiones') {
             elseif ($err !== UPLOAD_ERR_OK) $ve = 'No se recibió el archivo. Elige un .dmg e inténtalo de nuevo.';
             else {
                 $version = trim((string)($_POST['version'] ?? ''));
-                $res = release_add($db, (string)$f['tmp_name'], $version, (int)($_POST['build'] ?? 0), trim((string)($_POST['notes'] ?? '')), !empty($_POST['current']));
+                $res = release_add($db, (string)$f['tmp_name'], $version, (int)($_POST['build'] ?? 0), release_notes_from_post($_POST), !empty($_POST['current']));
                 if ($res === null) $vn = "Versión $version publicada."; else $ve = $res;
             }
+        } elseif ($do === 'replace') {
+            $f = $_FILES['dmg'] ?? null;
+            $err = is_array($f) ? (int)($f['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+            if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) $ve = "El archivo supera el límite del servidor (upload_max_filesize = $upMax, post_max_size = $postMax).";
+            elseif ($err !== UPLOAD_ERR_OK) $ve = 'No se recibió el archivo. Elige un .dmg e inténtalo de nuevo.';
+            else {
+                $res = release_replace($db, (int)($_POST['id'] ?? 0), (string)$f['tmp_name'], (int)($_POST['build'] ?? 0));
+                if ($res === null) $vn = 'Archivo de la versión sustituido. Las sumas MD5 y SHA-256 se han recalculado.'; else $ve = $res;
+            }
+        } elseif ($do === 'notes') {
+            $db->prepare('UPDATE releases SET notes=? WHERE id=?')->execute([release_notes_from_post($_POST), (int)($_POST['id'] ?? 0)]);
+            $vn = 'Novedades de la versión guardadas.';
         } elseif ($do === 'current') {
             $db->beginTransaction(); $db->exec('UPDATE releases SET current=0');
             $db->prepare('UPDATE releases SET current=1 WHERE id=?')->execute([(int)($_POST['id'] ?? 0)]); $db->commit();
@@ -272,13 +363,23 @@ if ($tab === 'versiones') {
         $cur = release_current($db);
         $rows = $db->query('SELECT * FROM releases ORDER BY id DESC')->fetchAll();
         $next = $rows ? (int)max(array_column($rows, 'build')) + 1 : 1;
+        $notesFields = function (array $cur = []) use ($H): string {
+            $o = '<fieldset style="flex-basis:100%;border:1px solid #8884;border-radius:8px;margin-top:8px"><legend>Novedades (una por línea; todo opcional)</legend>';
+            foreach (['es' => 'Español', 'en' => 'English (si falta, se muestra el español)'] as $lc => $nm) {
+                $o .= '<details' . ($lc === 'es' ? ' open' : '') . ' style="margin:4px 0"><summary>' . $H($nm) . '</summary>';
+                foreach (RELEASE_KINDS as $k => $lab) $o .= '<label>' . $H($lab) . '<textarea name="n_' . $lc . '_' . $k . '" rows="3" maxlength="2000" style="width:100%">' . $H(implode("\n", (array)($cur[$lc][$k] ?? []))) . '</textarea></label>';
+                $o .= '</details>';
+            }
+            return $o . '</fieldset>';
+        };
         $body .= '<h2>Órbita · instalador DMG (descarga directa)</h2><div class="card"><p class="muted">Enlace público fijo: <a href="https://davidvazguijarro.es/proyectos/orbita/Orbita.dmg" target="_blank" rel="noopener">davidvazguijarro.es/proyectos/orbita/Orbita.dmg</a>. Siempre entrega la versión marcada como actual; la web de Órbita pasa sola a «Descargar» y enseña sus sumas MD5 y SHA-256. Las apps instaladas avisan cuando la versión actual es más nueva que la suya. No subas un <code>Orbita.dmg</code> por FTP: si existe, tiene prioridad sobre este panel. Límite de subida del servidor: ' . $H($upMax) . ' por archivo (' . $H($postMax) . ' por envío).</p>
-<form method="post" action="?s=versiones" enctype="multipart/form-data" class="row">' . $csrfField . '<input type="hidden" name="do" value="upload"><label>Archivo .dmg<input type="file" name="dmg" accept=".dmg" required></label><label>Versión (p. ej. 1.0.1)<input name="version" maxlength="12" required pattern="[0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?"></label><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . $next . '" required></label><label>Notas de la versión (opcional)<input name="notes" maxlength="2000"></label><label><span><input type="checkbox" name="current" value="1" checked style="width:auto"> Marcar como versión actual</span></label><button>Subir versión</button></form></div>';
+<form method="post" action="?s=versiones" enctype="multipart/form-data" class="row">' . $csrfField . '<input type="hidden" name="do" value="upload"><label>Archivo .dmg<input type="file" name="dmg" accept=".dmg" required></label><label>Versión (p. ej. 1.0.1)<input name="version" maxlength="12" required pattern="[0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?"></label><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . $next . '" required></label><label><span><input type="checkbox" name="current" value="1" checked style="width:auto"> Marcar como versión actual</span></label><button>Subir versión</button>' . $notesFields() . '</form></div>';
         $body .= '<div class="wrap"><table><thead><tr><th>Versión</th><th>Compilación</th><th>Fecha</th><th>Tamaño</th><th>MD5</th><th>SHA-256</th><th>Descargas</th><th></th></tr></thead><tbody>';
         foreach ($rows as $r) {
             $isCur = (int)$r['current'] === 1;
             $acts = (!$isCur ? '<form method="post" action="?s=versiones" style="display:inline">' . $csrfField . '<input type="hidden" name="do" value="current"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Marcar actual</button></form><form method="post" action="?s=versiones" style="display:inline" onsubmit="return confirm(\'¿Eliminar esta versión y su archivo?\')">' . $csrfField . '<input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Eliminar</button></form>' : '');
-            $body .= '<tr><td><strong>' . $H($r['version']) . '</strong> ' . ($isCur ? '<span class="tag paid">Actual</span>' : '') . ($r['notes'] !== '' ? '<br><small class="muted">' . $H($r['notes']) . '</small>' : '') . '</td><td>' . (int)$r['build'] . '</td><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H(release_fmt_size((int)$r['size'])) . '</td><td><small><code>' . $H($r['md5']) . '</code></small></td><td><small><code style="word-break:break-all">' . $H($r['sha256']) . '</code></small></td><td>' . (int)$r['downloads'] . '</td><td>' . $acts . '</td></tr>';
+            $acts .= '<details style="margin:4px 2px"><summary style="cursor:pointer">Reemplazar DMG</summary><form method="post" action="?s=versiones" enctype="multipart/form-data" style="margin-top:6px">' . $csrfField . '<input type="hidden" name="do" value="replace"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><input type="file" name="dmg" accept=".dmg" required aria-label="Nuevo archivo .dmg"><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . (int)$r['build'] . '" required></label><button style="padding:6px 10px;margin:2px" onclick="return confirm(\'¿Sustituir el DMG de la versión ' . $H($r['version']) . '?\')">Sustituir</button></form></details>';
+            $body .= '<tr><td><strong>' . $H($r['version']) . '</strong> ' . ($isCur ? '<span class="tag paid">Actual</span>' : '') . '<details style="margin:4px 0"><summary style="cursor:pointer">Novedades</summary><form method="post" action="?s=versiones" style="margin-top:6px">' . $csrfField . '<input type="hidden" name="do" value="notes"><input type="hidden" name="id" value="' . (int)$r['id'] . '">' . $notesFields(release_notes_parse((string)$r['notes'])) . '<button style="padding:6px 10px;margin:2px">Guardar novedades</button></form></details></td><td>' . (int)$r['build'] . '</td><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H(release_fmt_size((int)$r['size'])) . '</td><td><small><code>' . $H($r['md5']) . '</code></small></td><td><small><code style="word-break:break-all">' . $H($r['sha256']) . '</code></small></td><td>' . (int)$r['downloads'] . '</td><td>' . $acts . '</td></tr>';
         }
         if (!$rows) $body .= '<tr><td colspan="8" class="muted">Todavía no has subido ninguna versión.</td></tr>';
         $body .= '</tbody></table></div>';
@@ -292,29 +393,13 @@ if ($tab === 'versiones') {
 if ($tab === 'zarpaftp') {
     $meta = read_json(DATA . '/features.json');
     $langsMeta = read_json(DATA . '/languages.json');
-    $versions = all_versions();
-    if (!in_array($zc['version'], $versions, true)) { $versions[] = $zc['version']; usort($versions, 'version_compare'); }
-    $cur = $zc['version'];
+    $cur = '1.0.0';
     $siteBase = '/proyectos/zarpaftp/';
 
     $body = '<div class="top"><div><h1>Panel de proyectos</h1><span class="muted">ZarpaFTP</span></div>' . $logout . '</div>' . $tabs;
     if ($notice !== '') $body .= '<p class="okmsg" role="status">' . $H($notice) . '</p>';
     if ($noticeErr !== '') $body .= '<p class="err" role="alert">' . $H($noticeErr) . '</p>';
-    $body .= '<h2>Versión que muestra la web</h2><div class="card"><p>Ahora mismo: <strong>' . $H($cur) . '</strong>. Se muestran automáticamente las funciones y los idiomas que corresponden a esa versión. <a href="' . $H($siteBase) . '" target="_blank" rel="noopener">Ver la web</a></p>
-<form method="post" class="row" action="?s=zarpaftp">' . $csrfField . '<input type="hidden" name="do" value="version"><select name="version" aria-label="Versión">';
-    foreach ($versions as $v) $body .= '<option' . ($v === $cur ? ' selected' : '') . '>' . $H($v) . '</option>';
-    $body .= '</select><button>Aplicar versión</button></form>
-<form method="post" class="row" style="margin-top:12px" action="?s=zarpaftp">' . $csrfField . '<input type="hidden" name="do" value="addversion"><input name="newversion" placeholder="Nueva versión, p. ej. 1.7.0" pattern="\d+\.\d+\.\d+" aria-label="Nueva versión"><button class="alt">Añadir a la lista</button></form></div>
-<h2>Qué muestra cada versión</h2><div class="wrap"><table><thead><tr><th>Versión</th><th>Funciones nuevas</th><th>Idiomas nuevos</th><th></th></tr></thead><tbody>';
-    foreach ($versions as $v) {
-        $f = array_filter($meta['features'] ?? [], fn($x) => $x['since'] === $v);
-        $l = array_filter($langsMeta, fn($x) => $x['since'] === $v);
-        $fn = array_map(fn($x) => (load_lang('es')['features'][$x['id']][0] ?? $x['id']), $f);
-        $ln = array_map(fn($x) => (load_lang($x['code'])['name'] ?? $x['code']), $l);
-        $body .= '<tr' . ($v === $cur ? ' class="cur"' : '') . '><td>' . $H($v) . ($v === $cur ? ' (actual)' : '') . '</td><td>' . ($fn ? $H(implode(', ', $fn)) : '—') . '</td><td>' . ($ln ? $H(implode(', ', $ln)) : '—') .
-            '</td><td><a href="' . $H($siteBase) . '?v=' . $H($v) . '" target="_blank" rel="noopener">Vista previa</a></td></tr>';
-    }
-    $body .= '</tbody></table></div><p class="hint">Las funciones e idiomas de cada versión se definen en <code>zarpaftp/data/features.json</code> y <code>zarpaftp/data/languages.json</code> (campo <code>since</code>).</p>
+    $body .= '<h2>Versión de la web</h2><div class="card"><p>La web de ZarpaFTP muestra la versión <strong>1.0.0</strong> con todas las funciones y los ' . count(languages_for('1.0.0')) . ' idiomas. <a href="' . $H($siteBase) . '" target="_blank" rel="noopener">Ver la web</a></p></div>
 <h2>Precio de lanzamiento en España</h2><div class="card"><p>Días 1–7: 4,99 €. Días 8–14: 7,99 €. Días 15–30: 10,99 €. Desde el día 31: 14,99 €. La web cuenta días naturales en Europe/Madrid. Programa los mismos cambios en App Store Connect.</p>
 <form method="post" action="?s=zarpaftp">' . $csrfField . '<input type="hidden" name="do" value="prices"><label>Fecha del primer día de venta <input type="date" name="launch_date" value="' . $H($zc['launch_date']) . '"></label>
 <p class="hint">Deja la fecha vacía para mostrar la campaña como próxima.</p><button>Guardar fecha</button></form></div>

@@ -8,6 +8,40 @@ date_default_timezone_set('Europe/Madrid');
 $lc = promo_lang();
 $P = site_section($lc, 'promo');
 $p = fn(string $k) => (string)($P[$k] ?? '');
+// Reseña desde la propia app: se identifica con la clave de licencia canjeada (no con el enlace personal). Respuesta en JSON.
+if ((string)($_REQUEST['json'] ?? '') === '1') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $out = fn(array $d) => print(json_encode($d, JSON_UNESCAPED_UNICODE));
+    $lic = trim((string)($_REQUEST['license'] ?? ''));
+    $jr = null;
+    if ($lic !== '' && strlen($lic) < 600 && extension_loaded('pdo_sqlite')) {
+        try { $q = promo_db()->prepare('SELECT * FROM redemptions WHERE license=?'); $q->execute([$lic]); $jr = $q->fetch() ?: null; } catch (Throwable $e) { $jr = null; }
+    }
+    if ($jr === null) { $out(['ok' => false, 'message' => $p('v_bad')]); exit; }
+    $jdb = promo_db();
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+        $rating = (int)($_POST['rating'] ?? 0);
+        $title = trim(preg_replace('/\s+/u', ' ', (string)($_POST['title'] ?? '')) ?? '');
+        $text = trim((string)($_POST['body'] ?? ''));
+        $name = trim(preg_replace('/\s+/u', ' ', (string)($_POST['name'] ?? '')) ?? '');
+        if (promo_rate('review', 20)) { $out(['ok' => false, 'message' => $p('e_wait')]); exit; }
+        if ($rating < 1 || $rating > 5 || $title === '' || $text === '' || mb_strlen($title) > 100 || mb_strlen($text) > 2000 || mb_strlen($name) > 40) { $out(['ok' => false, 'message' => $p('v_err')]); exit; }
+        $now = time();
+        $jdb->prepare("INSERT INTO reviews(redemption,rating,title,body,name,status,created,updated) VALUES(?,?,?,?,?,'pending',?,?)
+            ON CONFLICT(redemption) DO UPDATE SET rating=excluded.rating,title=excluded.title,body=excluded.body,name=excluded.name,status='pending',updated=excluded.updated")
+            ->execute([$jr['id'], $rating, $title, $text, $name, $now, $now]);
+        $out(['ok' => true, 'message' => $p('v_saved_h')]);
+        exit;
+    }
+    $cr = $jdb->prepare('SELECT rating,title,body,name FROM reviews WHERE redemption=?'); $cr->execute([$jr['id']]);
+    $cr = $cr->fetch() ?: ['rating' => 0, 'title' => '', 'body' => '', 'name' => ''];
+    $labels = [];
+    foreach (['v_h1', 'v_intro', 'v_rating', 'v_title', 'v_text', 'v_name', 'v_name_hint', 'v_send'] as $k) $labels[$k] = $p($k);
+    $out(['ok' => true, 'review' => ['rating' => (int)$cr['rating'], 'title' => (string)$cr['title'], 'body' => (string)$cr['body'], 'name' => (string)$cr['name']], 'labels' => $labels]);
+    exit;
+}
+
 $token = (string)($_GET['r'] ?? '');
 $red = null;
 if (preg_match('/^[0-9a-f]{32}$/D', $token) && extension_loaded('pdo_sqlite')) {

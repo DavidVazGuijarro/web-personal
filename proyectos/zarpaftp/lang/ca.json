@@ -220,5 +220,6 @@
  "cur": "{n} €",
  "dec": ",",
  "campaign": "Preu de llançament a Espanya",
+ "expected": "Data prevista de llançament: 1 de gener de 2027",
  "days": "Dies"
 }

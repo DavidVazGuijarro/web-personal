@@ -45,6 +45,9 @@
   "f_note": "Używam Twojej wiadomości wyłącznie po to, aby Ci odpowiedzieć.",
   "meta_home": "David Vaz Guijarro, programista z Badalony. Tworzę aplikacje na Maca: Órbita, edytor kodu dla PHP i HTML, oraz ZarpaFTP, klient FTP i SFTP.",
   "meta_proj": "Aplikacje na Maca autorstwa Davida Vaza Guijarro: Órbita (edytor kodu PHP, HTML, JavaScript) i ZarpaFTP (klient FTP, SFTP i FTPS).",
+  "nf_h": "Nie znaleziono strony",
+  "nf_p": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+  "nf_btn": "Wróć na stronę główną",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "Miesięczne klucze Pro są co jakiś czas sprawdzane na serwerze Órbity, który otrzymuje tylko klucz (identyfikuje subskrypcję). Klucze podarowane do testów są powiązane z kodem urządzenia: skrótem identyfikatora sprzętowego Twojego Maca, który nie opuszcza Twojego Maca, chyba że wyślesz go deweloperowi, aby otrzymać klucz. Ten klucz zawiera podany przez Ciebie adres e-mail.",
   "pv_h5": "Strona internetowa",
   "pv_p5": "Strona nie używa reklamowych plików cookie ani narzędzi śledzących. Serwer może tymczasowo przechowywać dzienniki techniczne i stosuje limit na adres IP przy tworzeniu sesji płatności, aby zapobiegać nadużyciom.",
+  "pv_h6": "Darmowe licencje i recenzje",
+  "pv_p6": "Jeśli odbierzesz darmową licencję, przechowujemy Twój adres e-mail, kod urządzenia (skrót działający tylko z Órbitą), język i datę. Używamy ich, aby wygenerować licencję, pomóc Ci ją odzyskać i jednorazowo poprosić Cię e-mailem o recenzję, 7 dni po odebraniu licencji. Twój adres e-mail nigdy nie jest publikowany ani udostępniany osobom trzecim; recenzja pokazuje tylko wybrane przez Ciebie imię. Możesz poprosić o usunięcie danych, korzystając z kontaktu na tej stronie.",
   "pv_hc": "Kontakt",
   "pv_contact": "W sprawach prywatności skontaktuj się z",
   "pv_back": "Wróć do Órbity",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Zrealizuj licencję Pro",
-  "r_intro": "Wpisz kod kampanii, swój adres e-mail i kod urządzenia swojego Maca. Otrzymasz bezterminowy klucz Pro powiązany z tym Makiem.",
-  "r_code": "Kod kampanii",
+  "r_intro": "Podaj swój adres e-mail i kod urządzenia swojego Maca. Jeśli masz kod kampanii, dodaj go; jeśli nie, zostaw pole puste. Otrzymasz bezterminowy klucz Pro przypisany do tego Maca.",
+  "r_code": "Kod kampanii (opcjonalnie)",
   "r_email": "Adres e-mail",
   "r_device": "Kod urządzenia",
   "r_hint": "Znajdziesz go w Órbita, w Ustawienia › Licencja.",
@@ -211,7 +216,9 @@
   "ok_mail": "Wysłaliśmy ją też e-mailem.",
   "ok_review": "Gdy już wypróbujesz aplikację, chętnie poznamy Twoją opinię.",
   "ok_review_btn": "Napisz recenzję",
-  "priv": "Przechowujemy Twój e-mail i kod urządzenia wyłącznie po to, by wygenerować licencję i powiązać ją z Twoją recenzją. Nigdy nie publikujemy Twojego e-maila.",
+  "priv": "Przechowujemy Twój adres e-mail i kod urządzenia, aby wygenerować licencję, pomóc Ci ją odzyskać w razie utraty oraz jednorazowo poprosić Cię e-mailem o recenzję, 7 dni po jej odebraniu. Nigdy nie publikujemy Twojego adresu e-mail.",
+  "rm_subject": "Co sądzisz o Órbicie?",
+  "rm_body": "Cześć,\n\ntydzień temu odebrałeś licencję Pro Órbity. Jeśli już ją wypróbowałeś, napiszesz nam, co o niej sądzisz? Twoja szczera opinia bardzo nam pomaga, dobra czy zła:\n\n{review}\n\nTo jedyny taki e-mail, jaki Ci wyślemy. Twój adres e-mail nigdy nie jest publikowany.\n\nDavid",
   "v_h1": "Twoja recenzja Órbita",
   "v_intro": "Dziękujemy za wypróbowanie Órbita. Napisz szczerze, co o niej sądzisz.",
   "v_rating": "Ocena",
@@ -233,13 +240,17 @@
   "gift_top": "Rozdajemy {n} licencji Pro na zawsze",
   "gift_p": "Zrealizuj kod kampanii i odbierz licencję Pro za darmo, bez płatności i karty. Jest powiązana z Twoim Makiem i nigdy nie wygasa.",
   "gift_btn": "Odbierz darmową licencję",
+  "gift_s1": "Zainstaluj Órbitę i otwórz Ustawienia › Licencja.",
+  "gift_s2": "Wpisz swój adres e-mail i kliknij „Pobierz moją darmową licencję”.",
+  "gift_s3": "Órbita od razu aktywuje licencję Pro i wysyła ją także e-mailem. Jeśli wolisz, możesz ją odebrać na tej stronie.",
   "gift_tag": "Darmowe licencje",
   "in_h2": "Jak zainstalować",
   "in_s1": "Otwórz Orbita.dmg i przeciągnij Órbita do folderu Aplikacje.",
   "in_s2": "Uruchom ją z folderu Aplikacje. Jeśli macOS poinformuje, że nie może jej zweryfikować, przejdź do Ustawienia systemowe › Prywatność i ochrona, przewiń do komunikatu o Órbita i kliknij „Otwórz mimo to”.",
   "in_s3": "W macOS 14 lub starszym działa też kliknięcie prawym przyciskiem › Otwórz. Wystarczy to zrobić raz: Órbita nie jest jeszcze notaryzowana przez Apple.",
-  "in_vh": "Sprawdź pobrany plik",
+  "in_vh": "Sprawdź pobrany plik (opcjonalnie)",
   "in_vp": "Aby upewnić się, że plik nie został zmieniony, porównaj te sumy kontrolne z sumami swojej kopii. W Terminalu:",
-  "soon": "Wkrótce"
+  "soon": "Wkrótce",
+  "expected": "Planowana data premiery: 1 stycznia 2027"
  }
 }

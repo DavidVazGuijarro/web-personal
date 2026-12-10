@@ -220,5 +220,6 @@
  "cur": "€{n}",
  "dec": ".",
  "campaign": "Launch pricing in Spain",
+ "expected": "Expected release date: January 1, 2027",
  "days": "Days"
 }

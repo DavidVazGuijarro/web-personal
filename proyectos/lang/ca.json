@@ -45,6 +45,9 @@
   "f_note": "Només faig servir el teu missatge per respondre't.",
   "meta_home": "David Vaz Guijarro, desenvolupador a Badalona. Creo apps per a Mac: Órbita, un editor de codi per a PHP i HTML, i ZarpaFTP, un client FTP i SFTP.",
   "meta_proj": "Apps per a Mac de David Vaz Guijarro: Órbita (editor de codi PHP, HTML, JavaScript) i ZarpaFTP (client FTP, SFTP i FTPS).",
+  "nf_h": "Pàgina no trobada",
+  "nf_p": "La pàgina que cerques no existeix o s'ha mogut.",
+  "nf_btn": "Tornar a l'inici",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "Les claus Pro mensuals es comproven de tant en tant amb el servidor d'Órbita, que només rep la clau (identifica la subscripció). Les claus regalades per provar l'app estan lligades a un codi de dispositiu: un hash de l'identificador de maquinari del teu Mac que no surt del teu Mac, tret que l'enviïs al desenvolupador per rebre una clau. Aquesta clau conté el correu que indiquis.",
   "pv_h5": "Web",
   "pv_p5": "El web no fa servir galetes publicitàries ni eines de seguiment. El servidor pot conservar temporalment registres tècnics i aplica un límit per adreça IP en crear sessions de pagament per evitar abusos.",
+  "pv_h6": "Llicències gratuïtes i ressenyes",
+  "pv_p6": "Si bescanvies una llicència gratuïta, guardem el teu correu, el codi de dispositiu (un hash que només serveix per a Órbita), l'idioma i la data. Els fem servir per generar la llicència, ajudar-te a recuperar-la i demanar-te una ressenya per correu una sola vegada, 7 dies després de bescanviar-la. El teu correu mai es publica ni es cedeix a tercers; la ressenya només mostra el nom que triïs. Pots demanar-nos que esborrem les teves dades amb el contacte d'aquesta pàgina.",
   "pv_hc": "Contacte",
   "pv_contact": "Per a qüestions de privacitat, contacta amb",
   "pv_back": "Tornar a Órbita",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Canvia la teva llicència Pro",
-  "r_intro": "Introdueix el codi de la campanya, el teu correu i el codi de dispositiu del teu Mac. Rebràs una clau Pro sense caducitat, lligada a aquest Mac.",
-  "r_code": "Codi de campanya",
+  "r_intro": "Escriu el teu correu i el codi de dispositiu del teu Mac. Si t'han donat un codi de campanya, afegeix-lo; si no, deixa-ho en blanc. Rebràs una clau Pro sense caducitat, lligada a aquest Mac.",
+  "r_code": "Codi de campanya (opcional)",
   "r_email": "Correu electrònic",
   "r_device": "Codi de dispositiu",
   "r_hint": "El trobaràs a Òrbita, a Configuració › Llicència.",
@@ -211,7 +216,9 @@
   "ok_mail": "També te l'hem enviat per correu.",
   "ok_review": "Quan l'hagis provat, ens encantarà saber què et sembla.",
   "ok_review_btn": "Escriure una ressenya",
-  "priv": "Guardem el teu correu i el codi de dispositiu només per generar la llicència i associar-la a la teva ressenya. Mai publiquem el teu correu.",
+  "priv": "Guardem el teu correu i el codi de dispositiu per generar la teva llicència, ajudar-te a recuperar-la si la perds i demanar-te una ressenya per correu una sola vegada, 7 dies després de bescanviar-la. Mai publiquem el teu correu.",
+  "rm_subject": "Què et sembla Órbita?",
+  "rm_body": "Hola,\n\nFa una setmana vas bescanviar la teva llicència Pro d'Órbita. Si ja l'has provada, ens expliques què et sembla? La teva opinió sincera ens ajuda molt, sigui bona o dolenta:\n\n{review}\n\nÉs l'únic correu d'aquest tipus que t'enviarem. El teu correu mai es publica.\n\nDavid",
   "v_h1": "La teva ressenya d'Òrbita",
   "v_intro": "Gràcies per provar Òrbita. Explica'ns amb sinceritat què t'ha semblat.",
   "v_rating": "Valoració",
@@ -233,13 +240,17 @@
   "gift_top": "Regalem {n} llicències Pro per a tota la vida",
   "gift_p": "Canvia el codi d'una campanya i rep la teva llicència Pro gratis, sense pagar ni donar targeta. Queda lligada al teu Mac i no caduca.",
   "gift_btn": "Canviar la meva llicència gratis",
+  "gift_s1": "Instal·la Órbita i obre Ajustos › Llicència.",
+  "gift_s2": "Escriu el teu correu i prem «Obtenir la meva llicència gratuïta».",
+  "gift_s3": "Órbita activa la teva llicència Pro a l'instant i te l'envia també per correu. Si ho prefereixes, pots bescanviar-la en aquesta web.",
   "gift_tag": "Llicències gratis",
   "in_h2": "Com instal·lar-la",
   "in_s1": "Obre Orbita.dmg i arrossega Órbita a la carpeta Aplicacions.",
   "in_s2": "Obre-la des d'Aplicacions. Si el macOS diu que no la pot verificar, ves a Configuració del Sistema › Privadesa i seguretat, baixa fins a l'avís d'Órbita i prem «Obre igualment».",
   "in_s3": "A macOS 14 o anterior també val clic dret › Obre. Només cal fer-ho la primera vegada: Órbita encara no està notaritzada per Apple.",
-  "in_vh": "Comprova la baixada",
+  "in_vh": "Comprova la baixada (opcional)",
   "in_vp": "Per verificar que el fitxer no s'ha alterat, compara aquestes sumes amb les de la teva còpia. Al Terminal:",
-  "soon": "Properament"
+  "soon": "Properament",
+  "expected": "Data prevista de llançament: 1 de gener de 2027"
  }
 }

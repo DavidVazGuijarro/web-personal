@@ -6,7 +6,7 @@ const SITE_URL = 'https://davidvazguijarro.es';
 const CONTACT_TO = 'vazguijarro@gmail.com';   // Destino del formulario de contacto.
 const SITE_LANGS = ['es' => 'Español', 'en' => 'English', 'ca' => 'Català', 'de' => 'Deutsch', 'fr' => 'Français', 'it' => 'Italiano', 'gl' => 'Galego', 'pt' => 'Português', 'nl' => 'Nederlands', 'pl' => 'Polski', 'ru' => 'Русский', 'tr' => 'Türkçe', 'ja' => '日本語', 'zh' => '简体中文'];
 
-function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+if (!function_exists('h')) { function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); } }
 
 /** Edad actual (nacido el 31/01/1999), calculada en hora de Madrid. */
 function site_age(): int {
@@ -60,21 +60,70 @@ function site_ld(array $data): string {
     return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>' . "\n";
 }
 
+/** Idiomas que la web de ZarpaFTP tiene activos ahora (según la versión que muestra); si no se puede leer, solo español e inglés. */
+function site_zarpa_langs(): array {
+    static $langs = null;
+    if ($langs !== null) return $langs;
+    $dir = __DIR__ . '/zarpaftp/data';
+    $cfg = json_decode((string)@file_get_contents(is_file($dir . '/config.json') ? $dir . '/config.json' : $dir . '/config.example.json'), true);
+    $all = json_decode((string)@file_get_contents($dir . '/languages.json'), true);
+    $version = is_array($cfg) ? (string)($cfg['version'] ?? '1.0.0') : '1.0.0';
+    $langs = ['es', 'en'];
+    foreach (is_array($all) ? $all : [] as $l) {
+        $c = (string)($l['code'] ?? '');
+        if ($c !== '' && isset(SITE_LANGS[$c]) && version_compare($version, (string)($l['since'] ?? '999'), '>=') && is_file(__DIR__ . '/zarpaftp/lang/' . $c . '.json')) $langs[] = $c;
+    }
+    return $langs = array_values(array_unique($langs));
+}
+
+/** Ruta de la web de ZarpaFTP en el idioma pedido; si ZarpaFTP aún no lo tiene, en inglés. */
+function site_zarpa_path(string $lang): string {
+    if (!in_array($lang, site_zarpa_langs(), true)) $lang = 'en';
+    return '/proyectos/zarpaftp/' . ($lang === 'es' ? '' : $lang . '/');
+}
+
 function site_projects(string $lang, array $S): array {
-    $zarpaLang = $lang === 'es' ? '' : $lang . '/';
     return [
         ['name' => 'ZarpaFTP', 'img' => '/proyectos/zarpaftp/assets/zarpaftp.webp', 'text' => $S['zarpa_p'],
-         'url' => '/proyectos/zarpaftp/' . $zarpaLang],
+         'url' => site_zarpa_path($lang)],
         ['name' => 'Órbita', 'img' => '/proyectos/orbita/assets/orbita.webp', 'text' => $S['orbita_p'],
-         'url' => '/proyectos/orbita/' . $zarpaLang],
+         'url' => '/proyectos/orbita/' . ($lang === 'es' ? '' : $lang . '/')],
     ];
+}
+
+/** Idioma para una página de error: prefijo /xx/ de la URL, ?lang= o Accept-Language; si nada coincide, inglés. */
+function site_error_lang(): string {
+    $uri = (string)parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    if (preg_match('~^/proyectos/(?:orbita|zarpaftp)/([a-z]{2})(?:/|$)~', $uri, $m) && isset(SITE_LANGS[$m[1]])) return $m[1];
+    $q = (string)($_GET['lang'] ?? '');
+    if (isset(SITE_LANGS[$q])) return $q;
+    foreach (explode(',', (string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')) as $part) {
+        $tag = strtolower(trim(explode(';', $part)[0]));
+        $base = substr($tag, 0, 2);
+        if (isset(SITE_LANGS[$base])) return $base;
+    }
+    return 'en';
+}
+
+/** Página 404 traducida (estado 404, sin indexar) y fin del script. */
+function site_not_found(?string $lang = null): never {
+    $lang = $lang !== null && isset(SITE_LANGS[$lang]) ? $lang : site_error_lang();
+    $S = site_strings($lang);
+    http_response_code(404);
+    header('Cache-Control: no-store');
+    $GLOBALS['site_noindex'] = true;
+    site_page_start($lang, '/proyectos/', (string)$S['nf_h'] . ' · ' . $S['name'], (string)$S['nf_p'], $S);
+    ?><section class="hero compact"><div class="wrap"><h1><?= h($S['nf_h']) ?></h1><p class="lead"><?= h($S['nf_p']) ?></p><p><a class="btn" href="<?= h(site_url('/', $lang)) ?>"><?= h($S['nf_btn']) ?></a></p></div></section>
+<?php
+    site_page_end($lang, $S);
+    exit;
 }
 
 function site_page_start(string $lang, string $path, string $title, string $desc, array $S): void {
     $canon = SITE_URL . $path;
     ?><!doctype html>
 <html lang="<?= h(site_html_lang($lang)) ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= h($title) ?></title><meta name="description" content="<?= h($desc) ?>">
+<?php if (!empty($GLOBALS['site_noindex'])): ?><meta name="robots" content="noindex"><?php endif; ?><title><?= h($title) ?></title><meta name="description" content="<?= h($desc) ?>">
 <link rel="canonical" href="<?= h($canon . ($lang === 'es' ? '' : '?lang=' . $lang)) ?>">
 <?php foreach (SITE_LANGS as $lc => $nm): ?><link rel="alternate" hreflang="<?= h($lc) ?>" href="<?= h($canon . ($lc === 'es' ? '' : '?lang=' . $lc)) ?>">
 <?php endforeach; ?><link rel="alternate" hreflang="x-default" href="<?= h($canon) ?>">
@@ -86,7 +135,7 @@ function site_page_start(string $lang, string $path, string $title, string $desc
     ['@type' => 'Person', '@id' => SITE_URL . '/#yo', 'name' => $S['name'], 'jobTitle' => $S['role'], 'url' => SITE_URL . '/', 'sameAs' => ['https://x.com/davidvaz1999'], 'homeLocation' => ['@type' => 'Place', 'name' => 'Badalona, Barcelona, España']],
 ]]) ?><?php elseif ($path === '/proyectos/'): ?><?= site_ld(['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'CollectionPage', 'name' => $title, 'description' => $desc, 'url' => $canon, 'inLanguage' => site_html_lang($lang), 'mainEntity' => ['@type' => 'ItemList', 'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'ZarpaFTP', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . '/proyectos/zarpaftp/' . ($lang === 'es' ? '' : $lang . '/')]],
+        ['@type' => 'ListItem', 'position' => 1, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'ZarpaFTP', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . site_zarpa_path($lang)]],
         ['@type' => 'ListItem', 'position' => 2, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'Órbita', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . '/proyectos/orbita/' . ($lang === 'es' ? '' : $lang . '/')]],
     ]]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => [

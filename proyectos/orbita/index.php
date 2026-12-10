@@ -8,7 +8,7 @@ const ORBITA_BASE = '/proyectos/orbita';
 $code = (string)($_GET['lang'] ?? 'es');
 $page = ($_GET['page'] ?? '') === 'privacidad' ? 'privacidad' : '';
 $notFound = !isset(SITE_LANGS[$code]);
-if ($notFound) { http_response_code(404); $code = 'es'; $page = ''; }
+if ($notFound) site_not_found();
 $L = site_section($code, 'orbita');
 $cur = (string)($L['cur'] ?? '{n} €'); $dec = (string)($L['dec'] ?? ',');
 $money = fn(float $v) => str_replace('{n}', number_format($v, 2, $dec, ''), $cur);
@@ -64,10 +64,10 @@ $langsel = function () use ($code, $page): void { ?>
 if ($page === 'privacidad'): ?>
 <header><a class="brand" href="<?= h(ourl($code)) ?>"><img src="<?= ORBITA_BASE ?>/assets/orbita.webp" alt="">Órbita</a><nav><?php $langsel(); ?></nav></header>
 <main class="legal"><h1><?= h($f('pv_title')) ?></h1><p class="upd"><?= h($f('pv_upd')) ?></p>
-<?php for ($i = 1; $i <= 5; $i++): ?><h2><?= h($f("pv_h$i")) ?></h2><p><?= h($f("pv_p$i")) ?></p>
+<?php for ($i = 1; $i <= 6; $i++): ?><h2><?= h($f("pv_h$i")) ?></h2><p><?= h($f("pv_p$i")) ?></p>
 <?php endfor; ?><h2><?= h($f('pv_hc')) ?></h2><p><?= h($f('pv_contact')) ?> <a href="https://x.com/davidvaz1999" rel="noopener">@davidvaz1999</a>.</p>
 <p><a href="<?= h(ourl($code)) ?>"><?= h($f('pv_back')) ?></a></p></main>
-<footer><a href="<?= h(ourl($code)) ?>" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="/proyectos/"><?= h($f('foot_projects')) ?></a></footer>
+<footer><a href="<?= h(ourl($code)) ?>" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="<?= h(site_url('/proyectos/', $code)) ?>"><?= h($f('foot_projects')) ?></a></footer>
 </body></html>
 <?php exit; endif; ?>
 <?php $left = promo_campaign_left(); $PG = $left > 0 ? site_section($code, 'promo') : []; $giftUrl = promo_url($code, 'canjear');
@@ -94,13 +94,13 @@ if ($left > 0): ?><a class="giftbar" href="<?= h($giftUrl) ?>"><svg width="18" h
 <?php $sums = promo_dmg_sums(); if ($sums !== null): $PI = site_section($code, 'promo'); ?>
 <section class="section install" id="instalar"><h2><?= h((string)$PI['in_h2']) ?></h2>
 <ol class="steps"><li><?= h((string)$PI['in_s1']) ?></li><li><?= h((string)$PI['in_s2']) ?></li></ol><p class="muted"><?= h((string)$PI['in_s3']) ?></p>
-<h3><?= h((string)$PI['in_vh']) ?></h3><p><?= h((string)$PI['in_vp']) ?></p>
+<details class="verify"><summary><?= h((string)$PI['in_vh']) ?></summary><p><?= h((string)$PI['in_vp']) ?></p>
 <dl class="sums"><dt>SHA-256</dt><dd><code><?= h($sums['sha256']) ?></code></dd><dt>MD5</dt><dd><code><?= h($sums['md5']) ?></code></dd></dl>
 <pre class="cmd"><code>shasum -a 256 ~/Downloads/Orbita.dmg
-md5 ~/Downloads/Orbita.dmg</code></pre></section>
+md5 ~/Downloads/Orbita.dmg</code></pre></details></section>
 <?php endif; ?>
 <section class="section" id="niveles"><h2><?= h($f('p_h2')) ?></h2><p><?= h($f('p_intro')) ?></p>
-<?php if ($left > 0): ?><div class="giftcard"><div><div class="tag"><?= h((string)$PG['gift_tag']) ?></div><h3><?= h(str_replace('{n}', (string)$left, (string)$PG['gift_top'])) ?></h3><p><?= h((string)$PG['gift_p']) ?></p></div><a class="btn primary" href="<?= h($giftUrl) ?>"><?= h((string)$PG['gift_btn']) ?></a></div><?php endif; ?>
+<?php if ($left > 0): ?><div class="giftcard"><div><div class="tag"><?= h((string)$PG['gift_tag']) ?></div><h3><?= h(str_replace('{n}', (string)$left, (string)$PG['gift_top'])) ?></h3><p><?= h((string)$PG['gift_p']) ?></p><ol class="giftsteps"><li><?= h((string)$PG['gift_s1']) ?></li><li><?= h((string)$PG['gift_s2']) ?></li><li><?= h((string)$PG['gift_s3']) ?></li></ol></div><a class="btn primary" href="<?= h($giftUrl) ?>"><?= h((string)$PG['gift_btn']) ?></a></div><?php endif; ?>
 <div class="plans"><article class="plan featured"><h3>Pro</h3><div class="price"><?= h($money(12.99)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['pro_l1','pro_l2','pro_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul><a class="btn primary" href="<?= h($withLang('#vida')) ?>"><?= h($f('pro_cta')) ?></a></article>
 <article class="plan"><h3>Free</h3><div class="price"><?= h($money0(0)) ?></div><div class="once"><?= h($f('forever')) ?></div><ul><?php foreach (['free_l1','free_l2','free_l3'] as $k): ?><li><?= h($f($k)) ?></li><?php endforeach; ?></ul></article></div>
 <div id="comparar" class="comparison"><table><thead><tr><th><?= h($f('cmp_feature')) ?></th><th>Pro</th><th>Free</th></tr></thead><tbody>
@@ -113,9 +113,9 @@ md5 ~/Downloads/Orbita.dmg</code></pre></section>
 <section class="section faq" id="preguntas"><h2><?= h($f('faq_h2')) ?></h2><div>
 <?php for ($i = 1; $i <= 7; $i++): if ($i === 5) continue; ?><details><summary><?= h($f("q$i")) ?></summary><p<?= $i === 2 ? ' id="install"' : '' ?>><?= h($f("a$i")) ?></p></details>
 <?php endfor; ?></div></section>
-<section class="project-pair" id="proyectos"><h2><?= h($f('more_h')) ?></h2><article class="project-tile"><img src="<?= ORBITA_BASE ?>/assets/zarpaftp.webp" alt="" width="72" height="72"><div><h3>ZarpaFTP</h3><p><?= h($f('zarpa_p')) ?></p></div><?php $zUrl = promo_zarpa_url($code); if ($zUrl !== null): ?><a class="btn" href="<?= h($zUrl) ?>"><?= h($f('zarpa_cta')) ?> →</a><?php else: ?><span class="btn soon" aria-disabled="true"><?= h((string)(site_section($code, 'promo')['soon'] ?? '')) ?></span><?php endif; ?></article></section>
+<section class="project-pair" id="proyectos"><h2><?= h($f('more_h')) ?></h2><article class="project-tile"><img src="<?= ORBITA_BASE ?>/assets/zarpaftp.webp" alt="" width="72" height="72"><div><h3>ZarpaFTP</h3><p><?= h($f('zarpa_p')) ?></p><?php $zUrl = promo_zarpa_url($code); if ($zUrl === null): ?><p><strong><?= h((string)(site_section($code, 'promo')['expected'] ?? '')) ?></strong></p><?php endif; ?></div><?php if ($zUrl !== null): ?><a class="btn" href="<?= h($zUrl) ?>"><?= h($f('zarpa_cta')) ?> →</a><?php else: ?><a class="btn" href="<?= h(site_zarpa_path($code)) ?>"><?= h((string)(site_section($code, 'promo')['soon'] ?? '')) ?> →</a><?php endif; ?></article></section>
 </main>
-<footer><a href="#" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="<?= h(ourl($code, 'privacidad')) ?>"><?= h($f('foot_privacy')) ?></a><a href="/proyectos/"><?= h($f('foot_projects')) ?></a><a href="https://x.com/davidvaz1999">X · @davidvaz1999</a></footer>
+<footer><a href="#" class="brand"><img alt="" src="<?= ORBITA_BASE ?>/assets/orbita.webp">Órbita</a><span><?= h($f('rights')) ?></span><a href="<?= h(ourl($code, 'privacidad')) ?>"><?= h($f('foot_privacy')) ?></a><a href="<?= h(site_url('/proyectos/', $code)) ?>"><?= h($f('foot_projects')) ?></a><a href="https://x.com/davidvaz1999">X · @davidvaz1999</a></footer>
 <?php
 $html = "<!doctype html>\n<html lang=\"" . site_html_lang($code) . "\">\n  <head>\n    <title>" . $f('code_title') . "</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script defer src=\"app.js\"></script>\n  </head>\n  <body>\n    <h1>" . $f('code_h') . "</h1>\n    <button>" . $f('code_btn') . "</button>\n  </body>\n</html>";
 $css = "body {\n  display: grid;\n  place-content: center;\n  min-height: 100vh;\n  background: #17172a;\n  color: #eeeaff;\n  font-family: system-ui;\n}\n\nbutton {\n  background: #85ecff;\n  border-radius: 12px;\n}";

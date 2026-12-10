@@ -1,4 +1,5 @@
 Options -Indexes
+ErrorDocument 404 /proyectos/404.php
 <FilesMatch "^(_site\.php|\.htaccess)$">
   Require all denied
 </FilesMatch>

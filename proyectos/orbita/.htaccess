@@ -25,8 +25,8 @@ RewriteRule ^index\.html$ /proyectos/orbita/ [R=301,L]
 
 # /, /privacidad  y  /<idioma>/, /<idioma>/privacidad
 RewriteRule ^privacidad/?$ index.php?page=privacidad [L,QSA]
-RewriteRule ^(canjear|resena)/?$ $1.php [L,QSA]
-RewriteRule ^([a-z]{2})/(canjear|resena)/?$ $2.php?lang=$1 [L,QSA]
+RewriteRule ^(canjear|resena|novedades)/?$ $1.php [L,QSA]
+RewriteRule ^([a-z]{2})/(canjear|resena|novedades)/?$ $2.php?lang=$1 [L,QSA]
 RewriteRule ^([a-z]{2})/?$ index.php?lang=$1 [L,QSA]
 RewriteRule ^([a-z]{2})/privacidad/?$ index.php?lang=$1&page=privacidad [L,QSA]
 

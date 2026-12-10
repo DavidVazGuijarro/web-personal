@@ -45,6 +45,9 @@
   "f_note": "I only use your message to reply to you.",
   "meta_home": "David Vaz Guijarro, developer in Badalona. I build Mac apps: Órbita, a code editor for PHP and HTML, and ZarpaFTP, an FTP and SFTP client.",
   "meta_proj": "Mac apps by David Vaz Guijarro: Órbita (PHP, HTML and JavaScript code editor) and ZarpaFTP (FTP, SFTP and FTPS client).",
+  "nf_h": "Page not found",
+  "nf_p": "The page you are looking for does not exist or has moved.",
+  "nf_btn": "Back to home",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "Monthly Pro keys are checked from time to time against the Órbita server, which only receives the key (it identifies the subscription). Keys gifted for testing are tied to a device code: a hash of your Mac's hardware identifier that stays on your Mac and is shared only if you send it to the developer to receive a key. That key contains the email address you provided.",
   "pv_h5": "Website",
   "pv_p5": "The website uses no advertising cookies or trackers. Server logs may be retained temporarily. Checkout requests are rate limited by IP.",
+  "pv_h6": "Free licences and reviews",
+  "pv_p6": "If you redeem a free licence, we keep your email, your device code (a hash that only works with Órbita), your language and the date. We use them to generate the licence, help you recover it and ask you for a review by email just once, 7 days after you redeem it. Your email is never published or shared with third parties; a review only shows the name you choose. You can ask us to delete your data using the contact on this page.",
   "pv_hc": "Contact",
   "pv_contact": "For privacy questions, contact",
   "pv_back": "Back to Órbita",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Redeem your Pro license",
-  "r_intro": "Enter the campaign code, your email and your Mac's device code. You'll get a Pro key with no expiry, tied to that Mac.",
-  "r_code": "Campaign code",
+  "r_intro": "Enter your email and your Mac's device code. If you were given a campaign code, add it; otherwise leave it blank. You'll get a Pro key with no expiry, tied to that Mac.",
+  "r_code": "Campaign code (optional)",
   "r_email": "Email address",
   "r_device": "Device code",
   "r_hint": "You can find it in Órbita, under Settings › License.",
@@ -211,7 +216,9 @@
   "ok_mail": "We've also sent it to you by email.",
   "ok_review": "Once you've tried it, we'd love to hear what you think.",
   "ok_review_btn": "Write a review",
-  "priv": "We keep your email and device code only to generate the license and link it to your review. We never publish your email.",
+  "priv": "We keep your email and your device code to generate your licence, help you recover it if you lose it, and ask you for a review by email just once, 7 days after you redeem it. We never publish your email.",
+  "rm_subject": "How are you finding Órbita?",
+  "rm_body": "Hi,\n\nA week ago you redeemed your Órbita Pro licence. If you have tried it by now, would you tell us what you think? Your honest opinion helps a lot, good or bad:\n\n{review}\n\nThis is the only email of this kind we will send you. Your email is never published.\n\nDavid",
   "v_h1": "Your Órbita review",
   "v_intro": "Thanks for trying Órbita. Tell us honestly what you think.",
   "v_rating": "Rating",
@@ -233,13 +240,17 @@
   "gift_top": "We're giving away {n} lifetime Pro licenses",
   "gift_p": "Redeem a campaign code and get your Pro license for free, with no payment or card. It's tied to your Mac and never expires.",
   "gift_btn": "Redeem my free license",
+  "gift_s1": "Install Órbita and open Settings › License.",
+  "gift_s2": "Enter your email and click “Get my free licence”.",
+  "gift_s3": "Órbita activates your Pro licence right away and also emails it to you. If you prefer, you can redeem it on this website.",
   "gift_tag": "Free licenses",
   "in_h2": "How to install",
   "in_s1": "Open Orbita.dmg and drag Órbita to the Applications folder.",
   "in_s2": "Open it from Applications. If macOS says it cannot verify the app, go to System Settings › Privacy & Security, scroll to the Órbita notice and click “Open Anyway”.",
   "in_s3": "On macOS 14 or earlier, right-click › Open also works. You only need to do this the first time: Órbita is not yet notarized by Apple.",
-  "in_vh": "Check your download",
+  "in_vh": "Check your download (optional)",
   "in_vp": "To verify the file has not been altered, compare these checksums with those of your copy. In Terminal:",
-  "soon": "Coming soon"
+  "soon": "Coming soon",
+  "expected": "Expected release date: January 1, 2027"
  }
 }

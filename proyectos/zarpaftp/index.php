@@ -12,7 +12,16 @@ if (isset($_GET['v']) && ver_ok((string)$_GET['v']) && !empty($_SESSION['admin']
 $code = (string)($_GET['lang'] ?? 'es');
 $page = (string)($_GET['page'] ?? '');
 $langs = languages_for($version);
-if (!in_array($code, $langs, true)) { http_response_code(404); $code = 'es'; $page = '404'; }
+if (!in_array($code, $langs, true)) {
+    // Idioma que existe pero aún no está activo en esta versión: al inglés (conservando la página) en vez de un 404.
+    $known = array_column(read_json(DATA . '/languages.json'), 'code');
+    if (in_array($code, $known, true) && in_array('en', $langs, true) && in_array($page, ['', 'soporte', 'privacidad'], true)) {
+        header('Location: ' . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/en/' . $page, true, 302);
+        exit;
+    }
+    require_once dirname(__DIR__) . '/_site.php';
+    site_not_found();
+}
 $L = load_lang($code);
 if (!$L) { http_response_code(500); exit('Idioma no disponible'); }
 
@@ -34,7 +43,7 @@ function url_for(string $base, string $lc, string $page, string $vq): string {
 }
 
 $pageName = $page === 'soporte' ? 'soporte' : ($page === 'privacidad' ? 'privacidad' : '');
-$title = $L['t']; $desc = fill(ver_ge($version, '1.2.0') ? $L['d_pro'] : $L['d_free'], $ctx);
+$title = $L['t']; $desc = fill($L['d_pro'], $ctx);
 if ($pageName === 'soporte') { $title = $L['sup_t'] . ' — ZarpaFTP'; $desc = $L['sup_p']; }
 if ($pageName === 'privacidad') { $title = $L['pv_t'] . ' — ZarpaFTP'; $desc = $L['pv'][0][1]; }
 if ($page === '404') { $title = 'ZarpaFTP'; }
@@ -77,7 +86,7 @@ endif; ?>
 <?php foreach ($L['pv'] as [$a, $b]): ?><h2><?= h($a) ?></h2><p><?= h($b) ?></p><?php endforeach; ?></div></section>
 <?php else: ?>
 <section class="hero"><svg class="orbit" aria-hidden="true" viewBox="0 0 1350 680" fill="none"><g transform="rotate(-16 675 340)" stroke="#8974e8" stroke-opacity=".29"><ellipse cx="675" cy="340" rx="705" ry="206"/><ellipse cx="675" cy="340" rx="756" ry="242" stroke-dasharray="3 8"/></g><defs><radialGradient id="ball" cx=".28" cy=".2" r=".82"><stop stop-color="#f8eeff"/><stop offset=".48" stop-color="#9976ff"/><stop offset="1" stop-color="#4330bb"/></radialGradient></defs><circle cx="1150" cy="61" r="17" fill="url(#ball)"/><circle cx="165" cy="352" r="10" fill="url(#ball)"/><path fill="#9277ef" d="M225 95q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15M1090 292q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12"/></svg><div class="wrap"><img class="appicon" src="<?= h($base) ?>/assets/zarpaftp.webp" alt="ZarpaFTP" width="90" height="90"><h1><?= h($L['h1']) ?></h1><p class="sub"><?= h($L['sub']) ?></p>
-<p><?php if ($storeReady): ?><a class="btn" href="<?= h($c['appstore']) ?>"><?= h($L['cta']) ?></a><?php else: ?><a class="btn" href="#precios"><?= h($L['campaign']) ?></a><?php endif; ?></p><p class="price"><?= h(fill($L['price'], $ctx)) ?></p></div></section>
+<p><?php if ($storeReady): ?><a class="btn" href="<?= h($c['appstore']) ?>"><?= h($L['cta']) ?></a><?php else: ?><a class="btn" href="#precios"><?= h($L['campaign']) ?></a><?php endif; ?></p><?php if (!$storeReady && !empty($L['expected'])): ?><p class="price"><strong><?= h($L['expected']) ?></strong></p><?php endif; ?><p class="price"><?= h(fill($L['price'], $ctx)) ?></p></div></section>
 <section id="precios"><div class="wrap"><h2><?= h($L['campaign']) ?></h2>
 <ol class="price-grid"><?php foreach (LAUNCH_PRICES as $day => $value): ?><li<?= $stage === $day ? ' aria-current="true"' : '' ?>><span><?= h($L['days']) ?> <?= [1=>'1–7',8=>'8–14',15=>'15–30',31=>'31+'][$day] ?></span><strong><?= h(fmt_price($value, $L)) ?></strong></li><?php endforeach; ?></ol></div></section>
 <section id="funciones"><div class="wrap"><h2><?= h($L['fh']) ?></h2><div class="grid">
@@ -92,10 +101,10 @@ endif; ?>
 <?php foreach ($meta['faq'] as $q): if (!ver_ge($version, $q['since']) || empty($L['faq'][$q['id']])) continue; [$a, $b] = $L['faq'][$q['id']]; ?>
 <details><summary><?= h($a) ?></summary><p><?= h(fill($b, $ctx)) ?></p></details><?php endforeach; ?></div></section>
 <?php if (!empty($c['orbita'])): ?>
-<section id="proyectos" class="project-pair"><div><h2><?= h($L['proj_h']) ?></h2><article class="project-tile"><img src="<?= h($base) ?>/assets/orbita.webp" alt="" width="72" height="72"><div><h3>Órbita</h3><p><?= h($L['proj_p']) ?></p></div><a class="btn" href="<?= h(rtrim($c['orbita'], '/') . ($code === 'en' ? '/en/' : '/')) ?>" rel="noopener"><?= h($L['proj_cta']) ?> →</a></article></div></section>
+<section id="proyectos" class="project-pair"><div><h2><?= h($L['proj_h']) ?></h2><article class="project-tile"><img src="<?= h($base) ?>/assets/orbita.webp" alt="" width="72" height="72"><div><h3>Órbita</h3><p><?= h($L['proj_p']) ?></p></div><a class="btn" href="<?= h(rtrim($c['orbita'], '/') . '/' . ($code === 'es' ? '' : $code . '/')) ?>" rel="noopener"><?= h($L['proj_cta']) ?> →</a></article></div></section>
 <?php endif; ?>
 <?php endif; ?>
 </main>
-<footer><div class="wrap foot"><span><?= h($L['foot']) ?> · <a href="/proyectos/">davidvazguijarro.es</a> · <a href="https://x.com/davidvaz1999" rel="noopener">@davidvaz1999</a></span><span><a href="<?= h(url_for($base, $code, 'privacidad', $vq)) ?>"><?= h($L['pr']) ?></a> · <a href="<?= h(url_for($base, $code, 'soporte', $vq)) ?>"><?= h($L['su']) ?></a></span></div></footer>
+<footer><div class="wrap foot"><span><?= h($L['foot']) ?> · <a href="/proyectos/<?= $code === 'es' ? '' : '?lang=' . h($code) ?>">davidvazguijarro.es</a> · <a href="https://x.com/davidvaz1999" rel="noopener">@davidvaz1999</a></span><span><a href="<?= h(url_for($base, $code, 'privacidad', $vq)) ?>"><?= h($L['pr']) ?></a> · <a href="<?= h(url_for($base, $code, 'soporte', $vq)) ?>"><?= h($L['su']) ?></a></span></div></footer>
 <script>document.addEventListener("click",function(e){document.querySelectorAll(".langsel[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>
 </body></html>

@@ -45,6 +45,9 @@
   "f_note": "Só uso a túa mensaxe para responderche.",
   "meta_home": "David Vaz Guijarro, desenvolvedor en Badalona. Creo apps para Mac: Órbita, un editor de código para PHP e HTML, e ZarpaFTP, un cliente FTP e SFTP.",
   "meta_proj": "Apps para Mac de David Vaz Guijarro: Órbita (editor de código PHP, HTML, JavaScript) e ZarpaFTP (cliente FTP, SFTP e FTPS).",
+  "nf_h": "Páxina non atopada",
+  "nf_p": "A páxina que buscas non existe ou foi movida.",
+  "nf_btn": "Volver ao inicio",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "As claves Pro mensuais compróbanse de cando en vez co servidor de Órbita, que só recibe a clave (identifica a subscrición). As claves agasalladas para probar a app están ligadas a un código de dispositivo: un hash do identificador de hardware do teu Mac que non sae do teu Mac, salvo que llo envíes ao desenvolvedor para recibir unha clave. Esa clave contén o correo que indiques.",
   "pv_h5": "Web",
   "pv_p5": "A web non usa cookies publicitarias nin ferramentas de seguimento. O servidor pode conservar temporalmente rexistros técnicos e aplica un límite por enderezo IP ao crear sesións de pagamento para evitar abusos.",
+  "pv_h6": "Licenzas gratuítas e recensións",
+  "pv_p6": "Se canxeas unha licenza gratuíta, gardamos o teu correo, o código de dispositivo (un hash que só serve para Órbita), o idioma e a data. Usámolos para xerar a licenza, axudarte a recuperala e pedirche unha recensión por correo unha soa vez, 7 días despois de canxeala. O teu correo nunca se publica nin se cede a terceiros; a recensión só mostra o nome que elixas. Podes pedirnos que borremos os teus datos co contacto desta páxina.",
   "pv_hc": "Contacto",
   "pv_contact": "Para cuestións de privacidade, contacta con",
   "pv_back": "Volver a Órbita",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Canxea a túa licenza Pro",
-  "r_intro": "Introduce o código da campaña, o teu correo e o código de dispositivo do teu Mac. Recibirás unha clave Pro sen caducidade, ligada a ese Mac.",
-  "r_code": "Código de campaña",
+  "r_intro": "Escribe o teu correo e o código de dispositivo do teu Mac. Se che deron un código de campaña, engádeo; se non, déixao en branco. Recibirás unha clave Pro sen caducidade, ligada a ese Mac.",
+  "r_code": "Código de campaña (opcional)",
   "r_email": "Correo electrónico",
   "r_device": "Código de dispositivo",
   "r_hint": "Atoparase en Órbita, en Axustes › Licenza.",
@@ -211,7 +216,9 @@
   "ok_mail": "Tamén cha enviamos por correo.",
   "ok_review": "Cando a probes, encantaranos saber que che parece.",
   "ok_review_btn": "Escribir unha recensión",
-  "priv": "Gardamos o teu correo e o código de dispositivo só para xerar a licenza e asociala á túa recensión. Nunca publicamos o teu correo.",
+  "priv": "Gardamos o teu correo e o código de dispositivo para xerar a túa licenza, axudarte a recuperala se a perdes e pedirche unha recensión por correo unha soa vez, 7 días despois de canxeala. Nunca publicamos o teu correo.",
+  "rm_subject": "Que che parece Órbita?",
+  "rm_body": "Ola,\n\nHai unha semana canxeaches a túa licenza Pro de Órbita. Se xa a probaches, cóntasnos que che parece? A túa opinión sincera axúdanos moito, sexa boa ou mala:\n\n{review}\n\nÉ o único correo deste tipo que che enviaremos. O teu correo nunca se publica.\n\nDavid",
   "v_h1": "A túa recensión de Órbita",
   "v_intro": "Grazas por probar Órbita. Cóntanos con sinceridade que che pareceu.",
   "v_rating": "Valoración",
@@ -233,13 +240,17 @@
   "gift_top": "Regalamos {n} licenzas Pro para toda a vida",
   "gift_p": "Canxea o código dunha campaña e recibe a túa licenza Pro de balde, sen pagar nin dar tarxeta. Queda ligada ao teu Mac e non caduca.",
   "gift_btn": "Canxear a miña licenza de balde",
+  "gift_s1": "Instala Órbita e abre Axustes › Licenza.",
+  "gift_s2": "Escribe o teu correo e preme «Obter a miña licenza gratuíta».",
+  "gift_s3": "Órbita activa a túa licenza Pro ao momento e envíacha tamén por correo. Se prefires, podes canxeala nesta web.",
   "gift_tag": "Licenzas de balde",
   "in_h2": "Como instalala",
   "in_s1": "Abre Orbita.dmg e arrastra Órbita ao cartafol Aplicacións.",
   "in_s2": "Ábrea desde Aplicacións. Se macOS di que non a pode verificar, vai a Axustes do Sistema › Privacidade e seguranza, baixa ata o aviso de Órbita e preme «Abrir igualmente».",
   "in_s3": "En macOS 14 ou anterior tamén vale clic dereito › Abrir. Só fai falta a primeira vez: Órbita aínda non está notarizada por Apple.",
-  "in_vh": "Comproba a descarga",
+  "in_vh": "Comproba a descarga (opcional)",
   "in_vp": "Para verificar que o ficheiro non foi alterado, compara estas sumas coas da túa copia. No Terminal:",
-  "soon": "Proximamente"
+  "soon": "Proximamente",
+  "expected": "Data prevista de lanzamento: 1 de xaneiro de 2027"
  }
 }

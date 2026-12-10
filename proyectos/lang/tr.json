@@ -45,6 +45,9 @@
   "f_note": "Mesajınızı yalnızca size yanıt vermek için kullanıyorum.",
   "meta_home": "David Vaz Guijarro, Badalona'da geliştirici. Mac uygulamaları yapıyorum: PHP ve HTML için kod editörü Órbita ve FTP ile SFTP istemcisi ZarpaFTP.",
   "meta_proj": "David Vaz Guijarro'nun Mac uygulamaları: Órbita (PHP, HTML, JavaScript kod editörü) ve ZarpaFTP (FTP, SFTP ve FTPS istemcisi).",
+  "nf_h": "Sayfa bulunamadı",
+  "nf_p": "Aradığınız sayfa mevcut değil veya taşınmış.",
+  "nf_btn": "Ana sayfaya dön",
   "rights": "© 2026 David Vaz Guijarro"
  },
  "orbita": {
@@ -151,6 +154,8 @@
   "pv_p4": "Aylık Pro anahtarları zaman zaman Órbita sunucusunda denetlenir; sunucu yalnızca anahtarı alır (abonelik bununla tanımlanır). Uygulamayı denemeniz için hediye edilen anahtarlar bir cihaz koduna bağlıdır: Mac'inizin donanım kimliğinin, siz anahtar almak için geliştiriciye göndermedikçe Mac'inizden çıkmayan bir özeti. Bu anahtar, belirttiğiniz e-posta adresini içerir.",
   "pv_h5": "Web sitesi",
   "pv_p5": "Web sitesi reklam çerezleri veya izleme araçları kullanmaz. Sunucu teknik kayıtları geçici olarak saklayabilir ve kötüye kullanımı önlemek için ödeme oturumu oluşturmada IP adresi başına sınır uygular.",
+  "pv_h6": "Ücretsiz lisanslar ve yorumlar",
+  "pv_p6": "Ücretsiz bir lisans alırsan e-postanı, cihaz kodunu (yalnızca Órbita ile çalışan bir karma), dilini ve tarihi saklarız. Bunları lisansı oluşturmak, geri almana yardımcı olmak ve lisansı aldıktan 7 gün sonra e-postayla yalnızca bir kez yorum istemek için kullanırız. E-postan asla yayımlanmaz ve üçüncü kişilerle paylaşılmaz; yorumda yalnızca seçtiğin ad görünür. Bu sayfadaki iletişim bilgisiyle verilerinin silinmesini isteyebilirsin.",
   "pv_hc": "İletişim",
   "pv_contact": "Gizlilik soruları için şu kişiyle iletişime geçin:",
   "pv_back": "Órbita'ya dön",
@@ -192,8 +197,8 @@
  },
  "promo": {
   "r_h1": "Pro lisansını kullan",
-  "r_intro": "Kampanya kodunu, e-posta adresini ve Mac'inin cihaz kodunu gir. Süresiz, o Mac'e bağlı bir Pro anahtarı alacaksın.",
-  "r_code": "Kampanya kodu",
+  "r_intro": "E-posta adresini ve Mac'inin cihaz kodunu gir. Sana bir kampanya kodu verildiyse ekle, verilmediyse boş bırak. Bu Mac'e bağlı, süresiz bir Pro anahtarı alacaksın.",
+  "r_code": "Kampanya kodu (isteğe bağlı)",
   "r_email": "E-posta adresi",
   "r_device": "Cihaz kodu",
   "r_hint": "Órbita'da Ayarlar › Lisans bölümünde bulabilirsin.",
@@ -211,7 +216,9 @@
   "ok_mail": "Ayrıca e-postayla da gönderdik.",
   "ok_review": "Denedikten sonra ne düşündüğünü duymaktan memnun oluruz.",
   "ok_review_btn": "Yorum yaz",
-  "priv": "E-postanı ve cihaz kodunu yalnızca lisansı oluşturmak ve yorumunla ilişkilendirmek için saklarız. E-postanı asla yayımlamayız.",
+  "priv": "E-postanı ve cihaz kodunu, lisansını oluşturmak, kaybedersen geri almana yardımcı olmak ve lisansı aldıktan 7 gün sonra e-postayla yalnızca bir kez yorum istemek için saklıyoruz. E-postanı asla yayımlamıyoruz.",
+  "rm_subject": "Órbita'yı nasıl buldun?",
+  "rm_body": "Merhaba,\n\nBir hafta önce Órbita Pro lisansını aldın. Denediysen bize ne düşündüğünü anlatır mısın? İster iyi ister kötü, dürüst görüşün bize çok yardımcı olur:\n\n{review}\n\nBu türden sana göndereceğimiz tek e-posta bu. E-postan asla yayımlanmaz.\n\nDavid",
   "v_h1": "Órbita yorumun",
   "v_intro": "Órbita'yı denediğin için teşekkürler. Ne düşündüğünü dürüstçe anlat.",
   "v_rating": "Puan",
@@ -233,13 +240,17 @@
   "gift_top": "{n} ömür boyu Pro lisansı hediye ediyoruz",
   "gift_p": "Bir kampanya kodunu kullan ve Pro lisansını ödeme ya da kart olmadan ücretsiz al. Mac'ine bağlıdır ve asla sona ermez.",
   "gift_btn": "Ücretsiz lisansımı al",
+  "gift_s1": "Órbita'yı kur ve Ayarlar › Lisans bölümünü aç.",
+  "gift_s2": "E-postanı yaz ve «Ücretsiz lisansımı al» düğmesine bas.",
+  "gift_s3": "Órbita Pro lisansını hemen etkinleştirir ve sana e-posta ile de gönderir. İstersen bu web sitesinden de alabilirsin.",
   "gift_tag": "Ücretsiz lisanslar",
   "in_h2": "Nasıl kurulur",
   "in_s1": "Orbita.dmg dosyasını açın ve Órbita’yı Uygulamalar klasörüne sürükleyin.",
   "in_s2": "Uygulamalar klasöründen açın. macOS uygulamayı doğrulayamadığını söylerse Sistem Ayarları › Gizlilik ve Güvenlik bölümüne gidin, Órbita uyarısına kadar kaydırın ve “Yine de Aç”a tıklayın.",
   "in_s3": "macOS 14 ve öncesinde sağ tık › Aç da işe yarar. Yalnızca ilk seferde gerekir: Órbita henüz Apple tarafından notarize edilmedi.",
-  "in_vh": "İndirmeyi doğrulayın",
+  "in_vh": "İndirmeyi doğrulayın (isteğe bağlı)",
   "in_vp": "Dosyanın değiştirilmediğini doğrulamak için bu sağlama toplamlarını kendi kopyanızınkilerle karşılaştırın. Terminal’de:",
-  "soon": "Çok yakında"
+  "soon": "Çok yakında",
+  "expected": "Planlanan çıkış tarihi: 1 Ocak 2027"
  }
 }

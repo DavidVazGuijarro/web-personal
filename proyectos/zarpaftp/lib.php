@@ -16,6 +16,8 @@ function cfg(): array {
         $c = read_json(DATA . (is_file(DATA . '/config.json') ? '/config.json' : '/config.example.json'), []);
         $c += ['version' => '1.0.0', 'versions' => ['1.0.0'], 'launch_date' => '',
                'appstore' => '', 'orbita' => 'https://davidvazguijarro.es/proyectos/orbita/', 'site_url' => 'https://davidvazguijarro.es/proyectos/zarpaftp', 'admin_hash' => ''];
+        // ZarpaFTP se lanza como 1.0.0 con todas las funciones e idiomas: se ignora cualquier versión antigua guardada.
+        $c['version'] = '1.0.0'; $c['versions'] = ['1.0.0'];
     }
     return $c;
 }

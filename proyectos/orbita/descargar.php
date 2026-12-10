@@ -15,7 +15,7 @@ try {
     elseif ($v === '') $r = release_current($db);
 } catch (Throwable $e) { $r = null; }
 $path = is_array($r) ? release_dir() . '/' . $r['file'] : '';
-if ($r === null || !is_file($path)) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo 'No disponible'; exit; }
+if ($r === null || !is_file($path)) { require dirname(__DIR__) . '/_site.php'; site_not_found(); }
 
 $name = ($_GET['v'] ?? '') === '' ? 'Orbita.dmg' : $r['file'];
 header('Content-Type: application/x-apple-diskimage');
