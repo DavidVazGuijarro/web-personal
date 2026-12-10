@@ -191,7 +191,7 @@
  "pv": [
   [
    "Summary",
-   "ZarpaFTP does not collect, store or share personal data. It contains no analytics, advertising or third-party tracking services."
+   "ZarpaFTP has no ads, analytics or tracking. Network requests depend on the features you use."
   ],
   [
    "What is stored on your Mac",
@@ -199,7 +199,15 @@
   ],
   [
    "What is sent and where",
-   "Your files and credentials are sent only to the server you choose to connect to. They never pass through any server of mine."
+   "Files are transferred to the server you choose. If you configure a cloud backup, it is sent to your selected destination."
+  ],
+  [
+   "Website monitor",
+   "To check domain expiry, ZarpaFTP sends the domain to rdap.org and any registry it redirects the query to. If you enable email checks, it queries Cloudflare DNS for the domain’s MX, SPF and DMARC records."
+  ],
+  [
+   "Updates",
+   "Automatic and manual update checks send the app identifier and your Mac’s region code to Apple."
   ],
   [
    "Folder access",

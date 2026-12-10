@@ -191,7 +191,7 @@
  "pv": [
   [
    "Samenvatting",
-   "ZarpaFTP verzamelt, bewaart of deelt geen persoonsgegevens. Het bevat geen analyse, reclame of tracking van derden."
+   "ZarpaFTP bevat geen advertenties, gebruiksanalyses of trackers. De netwerkverbindingen hangen af van de functies die je gebruikt."
   ],
   [
    "Wat op je Mac wordt bewaard",
@@ -199,7 +199,15 @@
   ],
   [
    "Wat wordt verzonden en waarheen",
-   "Je bestanden en inloggegevens worden alleen verzonden naar de server waarmee je ervoor kiest te verbinden. Ze gaan nooit via een server van mij."
+   "Bestanden worden overgedragen naar de server die je kiest. Stel je een cloudback-up in, dan wordt die naar de gekozen bestemming gestuurd."
+  ],
+  [
+   "Websitebewaking",
+   "Om de vervaldatum te controleren stuurt ZarpaFTP de domeinnaam naar rdap.org en naar het register waarnaar de aanvraag wordt doorgestuurd. Als je de e-mailcontrole inschakelt, vraagt de app de MX-, SPF- en DMARC-records van het domein op via de DNS-dienst van Cloudflare."
+  ],
+  [
+   "Updates",
+   "Bij automatische en handmatige updatecontroles stuurt de app de app-ID en de regiocode van je Mac naar Apple."
   ],
   [
    "Toegang tot mappen",

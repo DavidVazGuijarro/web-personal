@@ -191,7 +191,7 @@
  "pv": [
   [
    "Resum",
-   "ZarpaFTP no recull, emmagatzema ni comparteix dades personals. No conté analítiques, publicitat ni serveis de seguiment de tercers."
+   "ZarpaFTP no inclou publicitat, analítica ni seguiment. Les connexions depenen de les funcions que utilitzis."
   ],
   [
    "Què es desa al teu Mac",
@@ -199,7 +199,15 @@
   ],
   [
    "Què s'envia i on",
-   "Els teus fitxers i credencials s'envien únicament al servidor al qual decideixes connectar-te. No passen per cap servidor meu."
+   "Els fitxers es transfereixen al servidor que tries. Si configures una còpia al núvol, s’envia a la destinació que indiques."
+  ],
+  [
+   "Monitor de llocs web",
+   "Per comprovar el venciment del domini, ZarpaFTP envia el domini a rdap.org i al registre al qual es redirigeixi la consulta. Si actives la comprovació del correu, consulta els registres MX, SPF i DMARC del domini mitjançant el DNS de Cloudflare."
+  ],
+  [
+   "Actualitzacions",
+   "Les comprovacions automàtiques i manuals envien a Apple l’identificador de l’app i el codi de regió del Mac."
   ],
   [
    "Accés a carpetes",

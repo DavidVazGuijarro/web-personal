@@ -191,7 +191,7 @@
  "pv": [
   [
    "Riepilogo",
-   "ZarpaFTP non raccoglie, memorizza né condivide dati personali. Non contiene analisi, pubblicità né servizi di tracciamento di terze parti."
+   "ZarpaFTP non contiene pubblicità, strumenti di analisi dell’utilizzo o tracciamento. Le connessioni dipendono dalle funzioni che usi."
   ],
   [
    "Che cosa viene salvato sul tuo Mac",
@@ -199,7 +199,15 @@
   ],
   [
    "Che cosa viene inviato e dove",
-   "I tuoi file e le credenziali vengono inviati solo al server a cui decidi di connetterti. Non passano mai da un mio server."
+   "I file vengono trasferiti al server che scegli. Se configuri un backup nel cloud, viene inviato alla destinazione indicata."
+  ],
+  [
+   "Monitoraggio dei siti",
+   "Per verificare la scadenza, ZarpaFTP invia il dominio a rdap.org e al registro a cui viene reindirizzata la richiesta. Se attivi i controlli della posta, l’app interroga il DNS di Cloudflare per i record MX, SPF e DMARC del dominio."
+  ],
+  [
+   "Aggiornamenti",
+   "La ricerca automatica o manuale di aggiornamenti invia ad Apple l’identificativo dell’app e il codice dell’area geografica del Mac."
   ],
   [
    "Accesso alle cartelle",

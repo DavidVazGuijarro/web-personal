@@ -191,7 +191,7 @@
  "pv": [
   [
    "Özet",
-   "ZarpaFTP kişisel veri toplamaz, saklamaz veya paylaşmaz. Analiz, reklam veya üçüncü taraf izleme hizmeti içermez."
+   "ZarpaFTP reklam, kullanım analizi veya izleme aracı içermez. Ağ bağlantıları kullandığınız özelliklere bağlıdır."
   ],
   [
    "Mac'inizde nelerin saklandığı",
@@ -199,7 +199,15 @@
   ],
   [
    "Neler nereye gönderilir",
-   "Dosyalarınız ve kimlik bilgileriniz yalnızca bağlanmayı seçtiğiniz sunucuya gönderilir. Hiçbir zaman benim herhangi bir sunucumdan geçmez."
+   "Dosyalar seçtiğiniz sunucuya aktarılır. Bulut yedeklemesi ayarlarsanız yedek belirttiğiniz hedefe gönderilir."
+  ],
+  [
+   "Site izleme",
+   "ZarpaFTP, alan adının süresini denetlemek için alan adını rdap.org hizmetine ve sorgunun yönlendirildiği kayıt kuruluşuna gönderir. E-posta denetimini açarsanız alan adının MX, SPF ve DMARC kayıtları Cloudflare DNS üzerinden sorgulanır."
+  ],
+  [
+   "Güncellemeler",
+   "Otomatik ve elle yapılan güncelleme denetimlerinde uygulama kimliği ve Mac’in bölge kodu Apple’a gönderilir."
   ],
   [
    "Klasör erişimi",
