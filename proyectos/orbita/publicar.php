@@ -33,12 +33,19 @@ if ($id !== false) {
     if ($err === null && $notes !== '') $db->prepare('UPDATE releases SET notes=? WHERE id=?')->execute([$notes, (int)$id]);
     $action = 'actualizada';
 } else {
-    $err = release_add($db, (string)$f['tmp_name'], $version, $build, $notes, true);
+    $err = release_add($db, (string)$f['tmp_name'], $version, $build, $notes, false);
     $action = 'creada';
 }
 if ($err !== null) out(400, ['ok' => false, 'error' => $err]);
 if ($sig !== '') $db->prepare('UPDATE releases SET ed_signature=? WHERE version=?')->execute([$sig, $version]);
-// Si era una versión ya existente, se marca como actual igualmente.
-$db->beginTransaction(); $db->exec('UPDATE releases SET current=0');
-$db->prepare('UPDATE releases SET current=1 WHERE version=?')->execute([$version]); $db->commit();
-out(200, ['ok' => true, 'version' => $version, 'accion' => $action, 'firma' => $sig !== '']);
+// Solo pasa a ser la «actual» si es la versión más alta (subir una 1.0.1 teniendo la 1.1.0 no la retrocede).
+$highest = $version;
+foreach ($db->query('SELECT version FROM releases')->fetchAll(PDO::FETCH_COLUMN) as $v) if (version_compare((string)$v, $highest, '>')) $highest = (string)$v;
+$hasCurrent = (int)$db->query('SELECT COUNT(*) FROM releases WHERE current=1')->fetchColumn() > 0;
+$isCurrent = false;
+if ($highest === $version || !$hasCurrent) {
+    $db->beginTransaction(); $db->exec('UPDATE releases SET current=0');
+    $db->prepare('UPDATE releases SET current=1 WHERE version=?')->execute([$version]); $db->commit();
+    $isCurrent = true;
+}
+out(200, ['ok' => true, 'version' => $version, 'accion' => $action, 'firma' => $sig !== '', 'actual' => $isCurrent]);
