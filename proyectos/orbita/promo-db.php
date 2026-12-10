@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS reviews(redemption INTEGER PRIMARY KEY, rating INTEGE
     // source: campaign (canje) o manual (regalo del panel); asked: fecha del correo que pide la reseña (0 = aún no).
     if (!in_array('source', $cols, true)) $db->exec("ALTER TABLE redemptions ADD COLUMN source TEXT NOT NULL DEFAULT 'campaign'");
     if (!in_array('asked', $cols, true)) $db->exec('ALTER TABLE redemptions ADD COLUMN asked INTEGER NOT NULL DEFAULT 0');
+    // Firma EdDSA de Sparkle del DMG de cada versión (vacía = no se ofrece por actualización automática).
+    $rcols = array_column($db->query('PRAGMA table_info(releases)')->fetchAll(), 'name');
+    if (!in_array('ed_signature', $rcols, true)) $db->exec("ALTER TABLE releases ADD COLUMN ed_signature TEXT NOT NULL DEFAULT ''");
     return $db;
 }
 

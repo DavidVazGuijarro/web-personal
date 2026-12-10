@@ -16,6 +16,9 @@ RewriteEngine On
 # Instalador: si no hay un archivo físico, lo sirve el script desde la carpeta privada (versión actual)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^Orbita\.dmg$ descargar.php [L]
+# Actualizaciones automáticas (Sparkle): lista de versiones y descarga de una versión concreta
+RewriteRule ^appcast\.xml$ appcast.php [L]
+RewriteRule ^descargas/Orbita-([0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?)\.dmg$ descargar.php?v=$1 [L,QSA]
 
 # Antiguas URLs estáticas -> nuevas
 RewriteRule ^privacidad\.html$ /proyectos/orbita/privacidad [R=301,L]
