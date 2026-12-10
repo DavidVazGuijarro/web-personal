@@ -16,6 +16,15 @@ $given = (string)($_POST['token'] ?? '');
 if ($token === '' || strlen($token) < 24) out(503, ['ok' => false, 'error' => 'Falta release_token (mínimo 24 caracteres) en orbita-private.php.']);
 if ($given === '' || !hash_equals($token, $given)) { usleep(400000); out(403, ['ok' => false, 'error' => 'Token no válido.']); }
 
+if (($_POST['accion'] ?? '') === 'estado') {
+    // Versión más alta publicada (la consulta release.sh antes de preguntar qué versión sacar).
+    $best = null;
+    foreach (promo_db()->query('SELECT version, build FROM releases')->fetchAll() as $r) {
+        if ($best === null || version_compare((string)$r['version'], (string)$best['version'], '>')) $best = $r;
+    }
+    out(200, ['ok' => true, 'mas_alta' => $best === null ? null : ['version' => (string)$best['version'], 'build' => (int)$best['build']]]);
+}
+
 $version = trim((string)($_POST['version'] ?? ''));
 $build = (int)($_POST['build'] ?? 0);
 $sig = trim((string)($_POST['sig'] ?? ''));
