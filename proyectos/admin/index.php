@@ -69,6 +69,16 @@ tr.cur td{background:#efeaff}
 code{font:12px/1.5 ui-monospace,monospace;word-break:break-all;display:block;background:#f3f2f9;padding:8px;border-radius:8px;margin-top:6px;user-select:all}
 p code{display:inline;padding:1px 5px}
 details summary{cursor:pointer;color:#493aa8}
+.vlist{display:grid;gap:14px}.vcard{background:#fff;border:1px solid #dcd9e8;border-radius:16px;padding:18px 20px}.vcard.cur{border-color:#8f7fe0;box-shadow:0 0 0 3px #efeaff}
+.vcard header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.vcard h3{margin:0;font-size:24px;letter-spacing:-.02em}.vtags{display:flex;gap:6px;flex-wrap:wrap}
+.tag.off{background:#efeff4;color:#59566c}
+.vmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px;margin:14px 0 4px}.vmeta dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#59566c}.vmeta dd{margin:2px 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+.vacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.vacts form{margin:0}.vhint{font-size:13px;color:#59566c}
+button.danger{color:#a12729}
+.vtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #ecebf3}
+.vtools details{flex:0 0 auto}.vtools details[open]{flex:1 1 100%}.vtools summary{list-style:none;display:inline-block;padding:7px 12px;border:1px solid #cfcae6;border-radius:99px;font-size:13.5px;font-weight:600;color:#35258a;background:#faf9ff}
+.vtools summary::-webkit-details-marker{display:none}.vtools summary:hover{background:#efeaff}.vtools details[open] summary{background:#e8e3ff}
+.vpanel{margin-top:10px;padding:14px 16px;border:1px solid #e3e0f1;border-radius:12px;background:#fcfcff}.vpanel label{margin:0 0 10px}.vpanel b{display:block;margin-top:8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#59566c}
 </style></head><body><main>' . $body . '</main></body></html>';
 }
 
@@ -379,15 +389,35 @@ if ($tab === 'versiones') {
         };
         $body .= '<h2>Órbita · instalador DMG (descarga directa)</h2><div class="card"><p class="muted">Enlace público fijo: <a href="https://davidvazguijarro.es/proyectos/orbita/Orbita.dmg" target="_blank" rel="noopener">davidvazguijarro.es/proyectos/orbita/Orbita.dmg</a>. Siempre entrega la versión marcada como actual; la web de Órbita pasa sola a «Descargar» y enseña sus sumas MD5 y SHA-256. Las apps instaladas avisan cuando la versión actual es más nueva que la suya. No subas un <code>Orbita.dmg</code> por FTP: si existe, tiene prioridad sobre este panel. Límite de subida del servidor: ' . $H($upMax) . ' por archivo (' . $H($postMax) . ' por envío).</p>
 <form method="post" action="?s=versiones" enctype="multipart/form-data" class="row">' . $csrfField . '<input type="hidden" name="do" value="upload"><label>Archivo .dmg<input type="file" name="dmg" accept=".dmg" required></label><label>Versión (p. ej. 1.0.1)<input name="version" maxlength="12" required pattern="[0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?"></label><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . $next . '" required></label><label>Firma de actualización automática (opcional)<input name="sig" maxlength="120" autocomplete="off"></label><label><span><input type="checkbox" name="current" value="1" checked style="width:auto"> Marcar como versión actual</span></label><button>Subir versión</button>' . $notesFields() . '</form></div>';
-        $body .= '<div class="wrap"><table><thead><tr><th>Versión</th><th>Compilación</th><th>Fecha</th><th>Tamaño</th><th>MD5</th><th>SHA-256</th><th>Descargas</th><th></th></tr></thead><tbody>';
+        $body .= '<h2>Versiones publicadas</h2><div class="vlist">';
+        $others = count($rows) > 1;
         foreach ($rows as $r) {
             $isCur = (int)$r['current'] === 1;
-            $acts = (!$isCur ? '<form method="post" action="?s=versiones" style="display:inline">' . $csrfField . '<input type="hidden" name="do" value="current"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Marcar actual</button></form><form method="post" action="?s=versiones" style="display:inline" onsubmit="return confirm(\'¿Eliminar esta versión y su archivo?\')">' . $csrfField . '<input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><button class="alt" style="padding:6px 10px;margin:2px">Eliminar</button></form>' : '');
-            $acts .= '<details style="margin:4px 2px"><summary style="cursor:pointer">Reemplazar DMG</summary><form method="post" action="?s=versiones" enctype="multipart/form-data" style="margin-top:6px">' . $csrfField . '<input type="hidden" name="do" value="replace"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><input type="file" name="dmg" accept=".dmg" required aria-label="Nuevo archivo .dmg"><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . (int)$r['build'] . '" required></label><button style="padding:6px 10px;margin:2px" onclick="return confirm(\'¿Sustituir el DMG de la versión ' . $H($r['version']) . '?\')">Sustituir</button></form></details>';
-            $body .= '<tr><td><strong>' . $H($r['version']) . '</strong> ' . ($isCur ? '<span class="tag paid">Actual</span>' : '') . '<details style="margin:4px 0"><summary style="cursor:pointer">Firma ' . (trim((string)($r['ed_signature'] ?? '')) !== '' ? '(guardada)' : '(falta)') . '</summary><form method="post" action="?s=versiones" style="margin-top:6px">' . $csrfField . '<input type="hidden" name="do" value="sig"><input type="hidden" name="id" value="' . (int)$r['id'] . '"><input name="sig" maxlength="120" value="' . $H((string)($r['ed_signature'] ?? '')) . '" aria-label="Firma EdDSA" autocomplete="off"><button style="padding:6px 10px;margin:2px">Guardar firma</button></form></details><details style="margin:4px 0"><summary style="cursor:pointer">Novedades</summary><form method="post" action="?s=versiones" style="margin-top:6px">' . $csrfField . '<input type="hidden" name="do" value="notes"><input type="hidden" name="id" value="' . (int)$r['id'] . '">' . $notesFields(release_notes_parse((string)$r['notes'])) . '<button style="padding:6px 10px;margin:2px">Guardar novedades</button></form></details></td><td>' . (int)$r['build'] . '</td><td>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</td><td>' . $H(release_fmt_size((int)$r['size'])) . '</td><td><small><code>' . $H($r['md5']) . '</code></small></td><td><small><code style="word-break:break-all">' . $H($r['sha256']) . '</code></small></td><td>' . (int)$r['downloads'] . '</td><td>' . $acts . '</td></tr>';
+            $id = (int)$r['id'];
+            $hasSig = trim((string)($r['ed_signature'] ?? '')) !== '';
+            $nt = release_notes_parse((string)$r['notes']);
+            $hasNotes = false;
+            foreach ($nt as $lang) foreach ((array)$lang as $list) if (!empty($list)) $hasNotes = true;
+            $tags = ($isCur ? '<span class="tag paid">Actual</span>' : '')
+                . ($hasSig ? '<span class="tag paid">Firmada</span>' : '<span class="tag unverified">Sin firma</span>')
+                . ($hasNotes ? '<span class="tag">Con novedades</span>' : '<span class="tag off">Sin novedades</span>');
+            $acts = '';
+            if (!$isCur) {
+                $acts .= '<form method="post" action="?s=versiones">' . $csrfField . '<input type="hidden" name="do" value="current"><input type="hidden" name="id" value="' . $id . '"><button>Marcar como actual</button></form>'
+                    . '<form method="post" action="?s=versiones" onsubmit="return confirm(\'¿Eliminar la versión ' . $H($r['version']) . ' y su archivo?\')">' . $csrfField . '<input type="hidden" name="do" value="delete"><input type="hidden" name="id" value="' . $id . '"><button class="alt danger">Eliminar</button></form>';
+            } else {
+                $acts .= '<span class="vhint">' . ($others ? 'Es la versión actual. Para eliminarla, marca antes otra como actual.' : 'Es la única versión publicada.') . '</span>';
+            }
+            $tools = '<details><summary>Reemplazar DMG</summary><div class="vpanel"><form method="post" action="?s=versiones" enctype="multipart/form-data">' . $csrfField . '<input type="hidden" name="do" value="replace"><input type="hidden" name="id" value="' . $id . '"><label>Nuevo archivo .dmg<input type="file" name="dmg" accept=".dmg" required></label><label>Compilación<input type="number" name="build" min="1" max="999999" value="' . (int)$r['build'] . '" required></label><button onclick="return confirm(\'¿Sustituir el DMG de la versión ' . $H($r['version']) . '?\')">Sustituir</button></form></div></details>'
+                . '<details><summary>Firma de actualización</summary><div class="vpanel"><form method="post" action="?s=versiones">' . $csrfField . '<input type="hidden" name="do" value="sig"><input type="hidden" name="id" value="' . $id . '"><label>Firma EdDSA (Sparkle)<input name="sig" maxlength="120" value="' . $H((string)($r['ed_signature'] ?? '')) . '" autocomplete="off"></label><button>Guardar firma</button></form></div></details>'
+                . '<details><summary>Novedades</summary><div class="vpanel"><form method="post" action="?s=versiones">' . $csrfField . '<input type="hidden" name="do" value="notes"><input type="hidden" name="id" value="' . $id . '">' . $notesFields($nt) . '<button>Guardar novedades</button></form></div></details>'
+                . '<details><summary>Huellas del archivo</summary><div class="vpanel"><b>MD5</b><code>' . $H($r['md5']) . '</code><b>SHA-256</b><code>' . $H($r['sha256']) . '</code></div></details>';
+            $body .= '<article class="vcard' . ($isCur ? ' cur' : '') . '"><header><h3>' . $H($r['version']) . '</h3><div class="vtags">' . $tags . '</div></header>'
+                . '<dl class="vmeta"><div><dt>Compilación</dt><dd>' . (int)$r['build'] . '</dd></div><div><dt>Publicada</dt><dd>' . $H(date('d/m/Y H:i', (int)$r['created'])) . '</dd></div><div><dt>Tamaño</dt><dd>' . $H(release_fmt_size((int)$r['size'])) . '</dd></div><div><dt>Descargas</dt><dd>' . (int)$r['downloads'] . '</dd></div></dl>'
+                . '<div class="vacts">' . $acts . '</div><div class="vtools">' . $tools . '</div></article>';
         }
-        if (!$rows) $body .= '<tr><td colspan="8" class="muted">Todavía no has subido ninguna versión.</td></tr>';
-        $body .= '</tbody></table></div>';
+        if (!$rows) $body .= '<p class="muted">Todavía no has subido ninguna versión.</p>';
+        $body .= '</div>';
         $body .= '<h2>Órbita · Mac App Store</h2><div class="card"><p class="muted">Cuando Órbita esté en la App Store, la propia app consulta a Apple si hay una versión nueva y avisa; no hace falta registrar nada aquí.</p></div>';
     }
     adminPage('Versiones', $body);
