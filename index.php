@@ -8,7 +8,7 @@ if ($form['status'] === 'ok' && ($_POST['website'] ?? '') === '') {
     header('Location: ' . site_url('/', $lang) . (strpos(site_url('/', $lang), '?') === false ? '?' : '&') . 'sent=1#contacto', true, 303);
     exit;
 }
-if ($form['status'] === '' && in_array($_GET['reason'] ?? '', ['general', 'zarpaftp', 'orbita', 'work', 'other'], true)) $form['reason'] = (string)$_GET['reason'];
+if ($form['status'] === '' && in_array($_GET['reason'] ?? '', ['general', 'zarpaftp', 'orbita', 'nami', 'work', 'other'], true)) $form['reason'] = (string)$_GET['reason'];
 site_page_start($lang, '/', $S['name'] . ' · ' . $S['role'], $S['meta_home'], $S);
 ?>
 <section class="hero"><div class="wrap">

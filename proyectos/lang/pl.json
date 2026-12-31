@@ -23,6 +23,7 @@
   "proj_lead": "Nad czym teraz pracuję.",
   "zarpa_p": "Natywny klient SFTP, FTPS i FTP na Maca. Szybki, przejrzysty i dostępny w 14 językach.",
   "orbita_p": "Natywny edytor kodu na Maca z Gitem, SFTP i SQLite. Bez reklam.",
+  "nami_p": "Kalendarz menstruacyjny na iPhone’a i Androida z trybem pary.",
   "open": "Otwórz",
   "contact_h": "Kontakt",
   "contact_p": "Możesz napisać do mnie stąd:",
@@ -31,6 +32,7 @@
    "general": "Pytanie ogólne",
    "zarpaftp": "ZarpaFTP",
    "orbita": "Órbita",
+   "nami": "Nami",
    "work": "Współpraca lub praca",
    "other": "Inne"
   },

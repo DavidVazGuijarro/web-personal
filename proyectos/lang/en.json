@@ -23,6 +23,7 @@
   "proj_lead": "What I'm building right now.",
   "zarpa_p": "A native SFTP, FTPS and FTP client for Mac. Fast, clear and available in 14 languages.",
   "orbita_p": "A native code editor for Mac with Git, SFTP and SQLite. No ads.",
+  "nami_p": "Period tracker for iPhone and Android, with partner mode.",
   "open": "Open",
   "contact_h": "Contact",
   "contact_p": "You can write to me here:",
@@ -31,6 +32,7 @@
    "general": "General enquiry",
    "zarpaftp": "ZarpaFTP",
    "orbita": "Órbita",
+   "nami": "Nami",
    "work": "Collaboration or work",
    "other": "Other"
   },

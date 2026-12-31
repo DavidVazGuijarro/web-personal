@@ -23,6 +23,7 @@
   "proj_lead": "Şu anda üzerinde çalıştıklarım.",
   "zarpa_p": "Mac için yerel SFTP, FTPS ve FTP istemcisi. Hızlı, anlaşılır ve 14 dilde kullanılabilir.",
   "orbita_p": "Git, SFTP ve SQLite içeren, Mac için yerel kod editörü. Reklamsız.",
+  "nami_p": "iPhone ve Android için partner modlu regl takvimi.",
   "open": "Aç",
   "contact_h": "İletişim",
   "contact_p": "Bana buradan yazabilirsiniz:",
@@ -31,6 +32,7 @@
    "general": "Genel soru",
    "zarpaftp": "ZarpaFTP",
    "orbita": "Órbita",
+   "nami": "Nami",
    "work": "İş birliği veya iş",
    "other": "Diğer"
   },

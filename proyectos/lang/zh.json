@@ -23,6 +23,7 @@
   "proj_lead": "我目前正在做的项目。",
   "zarpa_p": "适用于 Mac 的原生 SFTP、FTPS 和 FTP 客户端。快速、清晰，支持 14 种语言。",
   "orbita_p": "适用于 Mac 的原生代码编辑器，集成 Git、SFTP 和 SQLite。无广告。",
+  "nami_p": "适用于 iPhone 和 Android 的经期日历，支持伴侣模式。",
   "open": "打开",
   "contact_h": "联系",
   "contact_p": "你可以通过这里给我留言：",
@@ -31,6 +32,7 @@
    "general": "一般咨询",
    "zarpaftp": "ZarpaFTP",
    "orbita": "Órbita",
+   "nami": "Nami",
    "work": "合作或工作",
    "other": "其他"
   },

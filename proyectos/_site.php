@@ -88,6 +88,8 @@ function site_projects(string $lang, array $S): array {
          'url' => site_zarpa_path($lang)],
         ['name' => 'Órbita', 'img' => '/proyectos/orbita/assets/orbita.webp', 'text' => $S['orbita_p'],
          'url' => '/proyectos/orbita/' . ($lang === 'es' ? '' : $lang . '/')],
+        ['name' => 'Nami', 'img' => '/proyectos/nami/assets/nami.webp', 'text' => $S['nami_p'],
+         'url' => site_url('/proyectos/nami/', $lang)],
     ];
 }
 
@@ -137,6 +139,7 @@ function site_page_start(string $lang, string $path, string $title, string $desc
     ['@type' => 'CollectionPage', 'name' => $title, 'description' => $desc, 'url' => $canon, 'inLanguage' => site_html_lang($lang), 'mainEntity' => ['@type' => 'ItemList', 'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'ZarpaFTP', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . site_zarpa_path($lang)]],
         ['@type' => 'ListItem', 'position' => 2, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'Órbita', 'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'macOS', 'url' => SITE_URL . '/proyectos/orbita/' . ($lang === 'es' ? '' : $lang . '/')]],
+        ['@type' => 'ListItem', 'position' => 3, 'item' => ['@type' => 'SoftwareApplication', 'name' => 'Nami', 'applicationCategory' => 'HealthApplication', 'operatingSystem' => 'iOS, Android', 'url' => SITE_URL . site_url('/proyectos/nami/', $lang)]],
     ]]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => $S['name'], 'item' => SITE_URL . '/'],
@@ -214,7 +217,7 @@ function contact_handle(string $lang): array {
 
     $line = fn($v, int $max): string => mb_substr(trim((string)preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v)), 0, $max);
     $reason = (string)($_POST['reason'] ?? 'general');
-    $r['reason'] = in_array($reason, ['general', 'zarpaftp', 'orbita', 'work', 'other'], true) ? $reason : 'general';
+    $r['reason'] = in_array($reason, ['general', 'zarpaftp', 'orbita', 'nami', 'work', 'other'], true) ? $reason : 'general';
     $r['name'] = $line($_POST['name'] ?? '', 100);
     $r['email'] = $line($_POST['email'] ?? '', 150);
     $r['message'] = mb_substr(trim((string)preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)($_POST['message'] ?? ''))), 0, 3000);
@@ -225,7 +228,7 @@ function contact_handle(string $lang): array {
     if ($r['name'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($r['message']) < 10) { $r['status'] = 'invalid'; return $r; }
     if (!contact_rate_ok()) { $r['status'] = 'wait'; return $r; }
 
-    $label = ['general' => 'General', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Órbita', 'work' => 'Colaboración', 'other' => 'Otro'][$r['reason']];
+    $label = ['general' => 'General', 'zarpaftp' => 'ZarpaFTP', 'orbita' => 'Órbita', 'nami' => 'Nami', 'work' => 'Colaboración', 'other' => 'Otro'][$r['reason']];
     $subject = '=?UTF-8?B?' . base64_encode('Contacto web [' . $label . ']: ' . $r['name']) . '?=';
     $body = "Motivo: {$label}\nNombre: {$r['name']}\nCorreo: {$r['email']}\nIdioma de la web: {$lang}\n\n{$r['message']}\n";
     $headers = implode("\r\n", [

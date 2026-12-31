@@ -23,6 +23,7 @@
   "proj_lead": "いま取り組んでいるものです。",
   "zarpa_p": "Mac向けネイティブのSFTP・FTPS・FTPクライアント。高速でわかりやすく、14言語に対応しています。",
   "orbita_p": "Git、SFTP、SQLiteを備えたMac向けネイティブのコードエディタ。広告なし。",
+  "nami_p": "iPhoneとAndroid向けの生理カレンダー。パートナーモード付き。",
   "open": "開く",
   "contact_h": "お問い合わせ",
   "contact_p": "こちらからご連絡いただけます：",
@@ -31,6 +32,7 @@
    "general": "一般的なお問い合わせ",
    "zarpaftp": "ZarpaFTP",
    "orbita": "Órbita",
+   "nami": "Nami",
    "work": "共同制作・お仕事",
    "other": "その他"
   },
